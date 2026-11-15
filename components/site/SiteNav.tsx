@@ -26,7 +26,9 @@ export default function SiteNav() {
   useEffect(() => {
     const hero = document.getElementById("top");
     if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setOnHero(e.isIntersecting), { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
+    // a light hero (data-tone="light") keeps the light pill from the start
+    const lightHero = hero.dataset.tone === "light";
+    const io = new IntersectionObserver(([e]) => setOnHero(e.isIntersecting && !lightHero), { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
     io.observe(hero);
     return () => io.disconnect();
   }, []);

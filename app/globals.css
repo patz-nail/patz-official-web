@@ -148,3 +148,34 @@ body {
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
+
+/* ---- candidates (/try) ---- */
+.font-serif-kr {
+  font-family: "Noto Serif KR Variable", "Noto Serif KR", "AppleMyungjo", serif;
+}
+@keyframes ed-in {
+  from { opacity: 0; filter: blur(12px); transform: translateY(0.35em) scale(0.92); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes ed-drop {
+  0% { opacity: 0; transform: translateY(-0.5em) scale(1.08); filter: blur(10px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ed-pop {
+  from { opacity: 0; scale: 0.2; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes haze-clear {
+  from { filter: saturate(0.35) brightness(1.25) blur(6px); opacity: 0.6; }
+  to { filter: none; opacity: 1; }
+}
+@keyframes warp-in {
+  0% { opacity: 0; transform: translateY(0.4em) skewX(-18deg) scaleY(1.6); filter: blur(8px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pulse-run {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1000; }
+}
