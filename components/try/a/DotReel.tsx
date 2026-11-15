@@ -98,10 +98,10 @@ export default function DotReel() {
         <span className="absolute top-3 right-4 font-mono text-[11px] tracking-[0.18em] text-brand-ink/45">128 BPM</span>
         <div className="pt-6 md:pt-0">
           <p className="font-mono text-[12px] tracking-[0.14em] text-brand-pink">사장님</p>
-          <h2 className="mt-3 font-serif-kr text-[38px] leading-[1.12] font-[500] tracking-[-0.04em] break-keep md:text-[60px]">
+          <h2 className="mt-3 text-[38px] leading-[1.12] font-[700] tracking-[-0.06em] break-keep md:text-[60px]">
             서울에서 영업 중인
             <br />
-            네일샵 <span className="font-sans font-[800] tabular-nums">6,081</span>곳
+            네일샵 <span className="font-[800] tabular-nums">6,081</span>곳
           </h2>
           <p className="mt-6 max-w-[420px] text-[17px] leading-[1.65] break-keep text-iron-600">
             파츠는 원장님의 디자인을 취향이 맞는 손님 앞에 놓고, 예약 요청까지 받아 드려요.

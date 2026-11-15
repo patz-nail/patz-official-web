@@ -27,7 +27,7 @@ const FINISHES: Finish[] = [
 ];
 const CYCLE_MS = 2800;
 
-export default function HeroTip() {
+export default function HeroTip({ tone = "dark", big = false }: { tone?: "dark" | "light"; big?: boolean }) {
   const mount = useRef<HTMLDivElement>(null);
   const target = useRef(0);
   const [active, setActive] = useState(0);
@@ -252,12 +252,12 @@ export default function HeroTip() {
 
   return (
     <div className="flex flex-col items-center">
-      <div ref={mount} aria-hidden="true" className="relative h-[300px] w-full max-w-[520px] md:h-[440px]">
+      <div ref={mount} aria-hidden="true" className={big ? "relative h-[320px] w-full md:h-[500px]" : "relative h-[300px] w-full max-w-[520px] md:h-[440px]"}>
         {noGL && (
           <div className="absolute top-1/2 left-1/2 h-[200px] w-[124px] -translate-x-1/2 -translate-y-1/2 -rotate-[18deg] rounded-[50%_50%_44%_44%/62%_62%_38%_38%] bg-[linear-gradient(160deg,#fff_0%,#f2c4bb_35%,#e8175d_100%)] shadow-[inset_0_8px_20px_rgb(255_255_255/0.6)] md:h-[280px] md:w-[172px]" />
         )}
       </div>
-      <div role="radiogroup" aria-label="네일 질감" className="mt-2 inline-flex flex-wrap justify-center gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15 backdrop-blur-md">
+      <div role="radiogroup" aria-label="네일 질감" className={`mt-2 inline-flex flex-wrap justify-center gap-1 rounded-full p-1 backdrop-blur-md ${tone === "light" ? "bg-brand-ink/5 ring-1 ring-brand-ink/10" : "bg-white/10 ring-1 ring-white/15"}`}>
         {FINISHES.map((f, k) => (
           <button
             key={f.key}
@@ -269,7 +269,7 @@ export default function HeroTip() {
               setActive(k);
             }}
             className={`press h-9 rounded-full px-4 text-[13px] font-semibold transition-colors md:h-10 md:text-[14px] ${
-              k === active ? "bg-white text-brand-ink" : "text-white/70 hover:text-white"
+              k === active ? (tone === "light" ? "bg-brand-ink text-white" : "bg-white text-brand-ink") : tone === "light" ? "text-iron-500 hover:text-brand-ink" : "text-white/70 hover:text-white"
             }`}
           >
             {f.label}

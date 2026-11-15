@@ -150,8 +150,13 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
 /* ---- candidates (/try) ---- */
-.font-serif-kr {
-  font-family: "Noto Serif KR Variable", "Noto Serif KR", "AppleMyungjo", serif;
+/* A & B: Pretendard everywhere (mono labels excepted), letter-spacing a touch tighter */
+.font-pretendard {
+  letter-spacing: -0.02em;
+}
+.font-pretendard,
+.font-pretendard :not(.font-mono) {
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, sans-serif;
 }
 @keyframes ed-in {
   from { opacity: 0; filter: blur(12px); transform: translateY(0.35em) scale(0.92); }

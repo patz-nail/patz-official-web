@@ -15,12 +15,12 @@ export default function CandidateA() {
   return (
     <>
       <SiteNav />
-      <main className="bg-[#f6f3ee]">
+      <main className="font-pretendard bg-[#f6f3ee]">
         <HeroEditorial />
         <section id="guest" aria-labelledby="flow-a" className="px-5 py-20 md:px-10 md:py-28">
           <div className="mx-auto flex max-w-[1280px] flex-col items-center text-center">
             <p className="font-mono text-[12px] tracking-[0.14em] text-brand-pink">예약 한 건의 흐름</p>
-            <h2 id="flow-a" className="mt-3 font-serif-kr text-[36px] leading-[1.15] font-[500] tracking-[-0.04em] break-keep text-brand-ink md:text-[60px]">
+            <h2 id="flow-a" className="mt-3 text-[36px] leading-[1.15] font-[700] tracking-[-0.06em] break-keep text-brand-ink md:text-[60px]">
               고르고, 요청하고, 확정까지
             </h2>
             <div className="mt-14">
@@ -34,7 +34,9 @@ export default function CandidateA() {
         <OpenChat />
         <FaqSection />
       </main>
-      <SiteFooter />
+      <div className="font-pretendard">
+        <SiteFooter />
+      </div>
     </>
   );
 }

@@ -36,7 +36,7 @@ export default function HeroField() {
           <span className="h-1.5 w-1.5 rounded-full bg-brand-pink" />
           {OPEN_CHAT_URL ? "오픈채팅방이 열렸어요" : "오픈채팅방이 곧 열려요"}
         </a>
-        <h1 className="mt-8 font-serif-kr text-[12vw] leading-[1.06] font-[500] tracking-[-0.035em] break-keep [text-shadow:0_2px_30px_rgb(60_20_50/0.25)] md:text-[96px]">
+        <h1 className="mt-8 text-[12vw] leading-[1.06] font-[700] tracking-[-0.06em] break-keep [text-shadow:0_2px_30px_rgb(60_20_50/0.25)] md:text-[96px]">
           {LINES.map((line) => (
             <span key={line} className="block">
               {[...line].map((ch) => {

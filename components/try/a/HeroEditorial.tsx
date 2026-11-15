@@ -170,7 +170,7 @@ export default function HeroEditorial() {
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <h1 className="font-serif-kr text-[13vw] leading-[1.02] font-[500] tracking-[-0.04em] break-keep md:text-[104px]">
+          <h1 className="text-[13vw] leading-[1.02] font-[700] tracking-[-0.06em] break-keep md:text-[104px]">
             <span className="block">
               <Letters text={LINE1} delay={150} />
             </span>

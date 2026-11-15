@@ -15,11 +15,11 @@ export default function CandidateB() {
   return (
     <>
       <SiteNav />
-      <main className="bg-[linear-gradient(180deg,#fbeef2_0%,#fbf8f8_40%)]">
+      <main className="font-pretendard bg-[linear-gradient(180deg,#fbeef2_0%,#fbf8f8_40%)]">
         <HeroField />
         <section id="guest" aria-labelledby="flow-b" className="px-5 py-20 md:px-10 md:py-28">
           <div className="mx-auto flex max-w-[1280px] flex-col items-center text-center">
-            <h2 id="flow-b" className="font-serif-kr text-[34px] leading-[1.15] font-[500] tracking-[-0.035em] break-keep text-brand-ink md:text-[56px]">
+            <h2 id="flow-b" className="text-[34px] leading-[1.15] font-[700] tracking-[-0.06em] break-keep text-brand-ink md:text-[56px]">
               마음에 드는 디자인 하나면
               <br />
               예약까지 이어져요
@@ -35,7 +35,9 @@ export default function CandidateB() {
         <OpenChat />
         <FaqSection />
       </main>
-      <SiteFooter />
+      <div className="font-pretendard">
+        <SiteFooter />
+      </div>
     </>
   );
 }
