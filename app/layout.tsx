@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
 
-const TITLE = "PATZ — 내 취향 네일 탐색, 이젠 파츠로 쉽게";
+const TITLE = "파츠 PATZ — 내 취향 네일 찾기 & 네일샵 예약 관리";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,6 +23,10 @@ export const metadata: Metadata = {
     "파츠",
     "PATZ",
     "네일 앱",
+    "네일샵 예약",
+    "네일샵 예약 관리",
+    "네일샵 입점",
+    "네일샵 노쇼",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -81,8 +85,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
         />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
+        />
       </head>
-      <body className="min-h-full bg-white text-brand-ink">{children}</body>
+      <body className="min-h-full bg-pearl text-brand-ink">{children}</body>
     </html>
   );
 }

@@ -4,7 +4,9 @@
    rejected by Turbopack and silently dropped by next build). */
 
 :root {
-  --background: #ffffff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --background: #fbf8f8;
   --foreground: #15173d;
 }
 
@@ -17,6 +19,12 @@
   --color-brand-pink: #e8175d;
   --color-brand-pill: #e28ca9;
   --color-brand-blush: #f1e9e9;
+  /* Rebrand: soft pink pill (n8n-style light CTA) + page canvas */
+  --color-brand-soft: #ffccdc;
+  --color-canvas: #fafafa;
+  --color-pearl: #fbf8f8;
+  --color-nude: #f2ddd7;
+  --color-panel: #efeff1;
 
   /* Cool Gray (cool neutrals from Figma) */
   --color-cool-50: #f9f9fb;
@@ -38,10 +46,12 @@
   --color-iron-950: #131316;
 
   --font-sans:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Wanted Sans Variable", "Wanted Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji",
     sans-serif;
+  --font-mono:
+    "SF Mono", ui-monospace, Menlo, "JetBrains Mono", monospace;
 }
 
 html {
@@ -56,3 +66,85 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Rebrand: faint dot grid used on the page canvas and on dark flow cards */
+.dot-grid {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(#d9d9de 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dot-grid-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+
+@keyframes test-in { from { opacity: 0; filter: blur(8px); transform: scale(0.97); } to { opacity: 1; filter: none; transform: none; } }
+
+/* Hero word finishes: each nail style as a text fill */
+.tx-french, .tx-chrome, .tx-aurora, .tx-marble, .tx-syrup {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* nude bed with a white tip along the top */
+.tx-french { background-image: linear-gradient(180deg, #ffffff 0 34%, #f6d5d1 36%, #eab3ae 100%); }
+/* chrome: banded silver with a slow travelling sheen */
+.tx-chrome {
+  background-image: linear-gradient(100deg, #5b6077 0%, #ffffff 14%, #8a90a8 26%, #f4f6fc 40%, #474b60 54%, #ffffff 68%, #9399b0 84%, #5b6077 100%);
+  background-size: 220% 100%;
+  animation: tx-sheen 3.2s linear infinite;
+}
+/* aurora: iridescent shift */
+.tx-aurora {
+  background-image: linear-gradient(90deg, #ff9ad5, #c3a6ff, #8fdcff, #a9ffd9, #ffd1f0, #ff9ad5);
+  background-size: 300% 100%;
+  animation: tx-sheen 6s linear infinite;
+}
+/* marble: milky stone with fine veins */
+.tx-marble {
+  background-image:
+    repeating-linear-gradient(118deg, transparent 0 14px, rgb(92 84 118 / 0.7) 15px 16.5px, transparent 17.5px 31px),
+    repeating-linear-gradient(64deg, transparent 0 23px, rgb(150 140 170 / 0.6) 24px 25px, transparent 26px 44px),
+    linear-gradient(135deg, #fbfafc, #d9d4e2 40%, #ffffff 55%, #c9c2d6 75%, #f4f2f7);
+}
+/* syrup gel: clear pink with a glossy band */
+.tx-syrup {
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.65) 0 14%, transparent 30%),
+    linear-gradient(180deg, #ff8fb1, #e8175d 62%, #a10f43);
+}
+@keyframes tx-sheen { to { background-position: -220% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Pressable feedback (Emil: 0.97 on :active, transform only) */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Corner tick marks for fact cards (n8n-style crosshairs) */
+.ticks {
+  position: relative;
+}
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 9px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 9px no-repeat;
+  opacity: 0.35;
+}
+.ticks::before { top: -5px; left: -5px; }
+.ticks::after { bottom: -5px; right: -5px; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }

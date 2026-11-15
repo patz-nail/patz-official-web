@@ -1,19 +1,22 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Problem from "@/components/Problem";
-import PainPoints from "@/components/PainPoints";
-import Features from "@/components/Features";
-import Faq from "@/components/Faq";
-import FinalCta from "@/components/FinalCta";
-import Footer from "@/components/Footer";
+import SiteNav from "@/components/site/SiteNav";
+import SiteHero from "@/components/site/SiteHero";
+import AudienceSplit from "@/components/site/AudienceSplit";
+import TasteTest from "@/components/site/TasteTest";
+import GuestSection from "@/components/site/GuestSection";
+import PartnerSection from "@/components/site/PartnerSection";
+import OpenChat from "@/components/site/OpenChat";
+import FaqSection from "@/components/site/FaqSection";
+import SiteFooter from "@/components/site/SiteFooter";
 import {
   SITE_URL,
   SITE_NAME,
   SITE_NAME_KO,
   SITE_DESCRIPTION,
   APP_STORE_URL,
+  BUSINESS,
+  INSTAGRAM_URL,
+  LOGO_MARK,
 } from "@/lib/constants";
-import { LOGO_NAV_WORDMARK } from "@/lib/figma-assets";
 import { FAQ_ITEMS } from "@/lib/faq";
 
 // Structured data (JSON-LD). Drives rich results for search engines and gives
@@ -28,8 +31,16 @@ const jsonLd = {
       name: SITE_NAME,
       alternateName: SITE_NAME_KO,
       url: SITE_URL,
-      logo: `${SITE_URL}${LOGO_NAV_WORDMARK}`,
-      sameAs: ["https://www.instagram.com/patz.kr/"],
+      logo: `${SITE_URL}${LOGO_MARK}`,
+      sameAs: [INSTAGRAM_URL],
+      // Business details join the graph once they are filled in lib/constants.ts.
+      ...(BUSINESS.name && { legalName: BUSINESS.name }),
+      ...(BUSINESS.ceo && { founder: { "@type": "Person", name: BUSINESS.ceo } }),
+      ...(BUSINESS.regNo && { taxID: BUSINESS.regNo }),
+      ...(BUSINESS.tel && { telephone: BUSINESS.tel }),
+      ...(BUSINESS.address && {
+        address: { "@type": "PostalAddress", streetAddress: BUSINESS.address, addressCountry: "KR" },
+      }),
     },
     {
       "@type": "WebSite",
@@ -59,6 +70,17 @@ const jsonLd = {
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#partner`,
+      name: "파츠 사장님 센터",
+      serviceType: "네일샵 예약 관리",
+      description:
+        "네일샵이 예약 요청 승인, 선결제, 스케줄, 메뉴판 사진 상품 등록, 매주 정산을 한 곳에서 처리하는 서비스예요.",
+      areaServed: { "@type": "City", name: "서울" },
+      provider: { "@id": `${SITE_URL}/#organization` },
+      url: `${SITE_URL}/#partner`,
+    },
+    {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,
       mainEntity: FAQ_ITEMS.map((item) => ({
@@ -80,19 +102,19 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Nav />
-      <main>
-        <Hero />
-        <Problem />
-        <PainPoints />
-        <Features />
-        <Faq />
-      </main>
-      {/* CTA + footer share one continuous dark gradient panel (Figma 1502:3627) */}
-      <div className="bg-gradient-to-b from-brand-ink to-[#040021]">
-        <FinalCta />
-        <Footer />
+      <div>
+        <SiteNav />
+        <main>
+          <SiteHero />
+          <AudienceSplit />
+          <TasteTest />
+          <GuestSection />
+          <PartnerSection />
+          <OpenChat />
+          <FaqSection />
+        </main>
       </div>
+      <SiteFooter />
     </>
   );
 }
