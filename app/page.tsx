@@ -29,7 +29,15 @@ const jsonLd = {
       alternateName: SITE_NAME_KO,
       url: SITE_URL,
       logo: `${SITE_URL}${LOGO_NAV_WORDMARK}`,
-      sameAs: ["https://www.instagram.com/patz.kr/"],
+      legalName: "피버샌클럽",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "방배로 21",
+        addressLocality: "서초구",
+        addressRegion: "서울특별시",
+        addressCountry: "KR",
+      },
+      sameAs: ["https://www.instagram.com/patz.kr/", APP_STORE_URL],
     },
     {
       "@type": "WebSite",

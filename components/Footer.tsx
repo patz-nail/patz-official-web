@@ -2,10 +2,10 @@
 import { LOGO_FOOTER } from "@/lib/figma-assets";
 
 const NAV_LINKS: { label: string; href: string }[] = [
-  { label: "서비스", href: "#service" },
-  { label: "지원", href: "#support" },
+  { label: "서비스", href: "/#service" },
+  { label: "지원", href: "/#support" },
   { label: "팀", href: "#" },
-  { label: "블로그", href: "#" },
+  { label: "블로그", href: "/guide" },
 ];
 
 export default function Footer() {

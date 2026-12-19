@@ -1,33 +1,18 @@
 import { ImageResponse } from "next/og";
+import { loadOgFont, OG_INK, OG_MUTED, OG_PINK, OG_SIZE } from "@/lib/og";
 
 // Static, branded 1200×630 social card for the home page. Next injects it as
 // og:image and (via the summary_large_image card) twitter:image automatically.
 export const alt = "PATZ — 내 취향 네일 탐색, 이젠 파츠로 쉽게";
-export const size = { width: 1200, height: 630 };
+export const size = OG_SIZE;
 export const contentType = "image/png";
 
-// Pretendard (same family the site ships) so the Korean headline renders. Loaded
-// at build time; if the fetch fails we fall back to a Latin-only card rather than
-// breaking the build or emitting tofu glyphs.
-const FONT_URL =
-  "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/public/static/Pretendard-Bold.otf";
-
-async function loadFont(): Promise<ArrayBuffer | null> {
-  try {
-    const res = await fetch(FONT_URL);
-    if (!res.ok) return null;
-    return await res.arrayBuffer();
-  } catch {
-    return null;
-  }
-}
-
-const INK = "#15173d";
-const PINK = "#e8175d";
-const MUTED = "#b9c0d4";
+const INK = OG_INK;
+const PINK = OG_PINK;
+const MUTED = OG_MUTED;
 
 export default async function OpengraphImage() {
-  const font = await loadFont();
+  const font = await loadOgFont();
   const korean = font !== null;
 
   return new ImageResponse(

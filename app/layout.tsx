@@ -60,6 +60,16 @@ export const metadata: Metadata = {
   category: "lifestyle",
   verification: {
     google: "-Om2dw0OsiuOyHV-FAeqhdbjJ9YQdcaE-yG-ek3Nrfk",
+    // Naver Search Advisor + Bing Webmaster Tools. Set the codes in the hosting
+    // env (see .env.example); a tag is only emitted when its code is set.
+    other: {
+      ...(process.env.NAVER_SITE_VERIFICATION && {
+        "naver-site-verification": process.env.NAVER_SITE_VERIFICATION,
+      }),
+      ...(process.env.BING_SITE_VERIFICATION && {
+        "msvalidate.01": process.env.BING_SITE_VERIFICATION,
+      }),
+    },
   },
 };
 
