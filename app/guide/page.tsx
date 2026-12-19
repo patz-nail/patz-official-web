@@ -11,7 +11,10 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/guide" },
+  alternates: {
+    canonical: "/guide",
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "PATZ 네일 가이드" }] },
+  },
   openGraph: { type: "website", url: "/guide", title: TITLE, description: DESCRIPTION },
 };
 

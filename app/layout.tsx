@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "PATZ 네일 가이드" }],
+    },
   },
   openGraph: {
     type: "website",
