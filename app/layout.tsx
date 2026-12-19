@@ -63,12 +63,11 @@ export const metadata: Metadata = {
   category: "lifestyle",
   verification: {
     google: "-Om2dw0OsiuOyHV-FAeqhdbjJ9YQdcaE-yG-ek3Nrfk",
-    // Naver Search Advisor + Bing Webmaster Tools. Set the codes in the hosting
-    // env (see .env.example); a tag is only emitted when its code is set.
+    // Site verification codes are public (they ship in the page <head>), so they
+    // live in code like Google's. Bing was verified by importing from Search
+    // Console; BING_SITE_VERIFICATION is only needed if that is ever redone.
     other: {
-      ...(process.env.NAVER_SITE_VERIFICATION && {
-        "naver-site-verification": process.env.NAVER_SITE_VERIFICATION,
-      }),
+      "naver-site-verification": "59b49f9c5e75a369d10501bf502d421f528767b7",
       ...(process.env.BING_SITE_VERIFICATION && {
         "msvalidate.01": process.env.BING_SITE_VERIFICATION,
       }),
