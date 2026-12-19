@@ -10,7 +10,7 @@ import { APP_STORE_URL } from "@/lib/constants";
 const NAV_LINKS: { label: string; href: string }[] = [
   { label: "서비스", href: "/#service" },
   { label: "지원", href: "/#support" },
-  { label: "팀", href: "#" },
+  { label: "팀", href: "/team" },
   { label: "블로그", href: "/guide" },
 ];
 

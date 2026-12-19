@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    { url: `${SITE_URL}/team`, lastModified: "2026-12-19", changeFrequency: "yearly", priority: 0.5 },
     // Nail MBTI quiz (proxied from its own Vercel project; canonical is patz.kr).
     { url: `${SITE_URL}/nail-mbti`, changeFrequency: "monthly", priority: 0.6 },
   ];
