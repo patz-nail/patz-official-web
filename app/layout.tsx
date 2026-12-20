@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "네일샵 예약",
     "네일샵 예약 관리",
     "네일샵 입점",
-    "네일샵 노쇼",
+    "네일샵 입점",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -91,15 +91,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="h-full antialiased">
+    <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
       <body className="min-h-full bg-pearl text-brand-ink">{children}</body>

@@ -2,7 +2,7 @@ import Cta from "./Cta";
 import { OPEN_CHAT_URL } from "@/lib/constants";
 
 const BUBBLES = [
-  { t: "이번 주 PICK 프렌치 너무 예뻐요", me: false },
+  { t: "이달의 아트 프렌치 너무 예뻐요", me: false },
   { t: "저 그거 지난주에 했어요!", me: true },
   { t: "어느 샵인지 알려 주실 수 있나요?", me: false },
 ];

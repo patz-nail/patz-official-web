@@ -1,16 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 // Shared pieces for the generated Open Graph cards (home + guides).
 
-// Pretendard (same family the site ships) so Korean text renders. Loaded at build
-// time; callers fall back to Latin-only copy when the fetch fails rather than
-// breaking the build or emitting tofu glyphs.
-const FONT_URL =
-  "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/public/static/Pretendard-Bold.otf";
-
-export async function loadOgFont(): Promise<ArrayBuffer | null> {
+// Pretendard (same family the site ships) so Korean text renders. Read from the repo:
+// a copy downloaded at build time was cached corrupted twice and broke the build.
+// Callers fall back to Latin-only copy when this returns null.
+export async function loadOgFont(): Promise<Buffer | null> {
   try {
-    const res = await fetch(FONT_URL);
-    if (!res.ok) return null;
-    return await res.arrayBuffer();
+    return await readFile(join(process.cwd(), "assets/fonts/Pretendard-Bold.otf"));
   } catch {
     return null;
   }

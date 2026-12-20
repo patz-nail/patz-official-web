@@ -35,7 +35,7 @@ export default function SiteFooter() {
       title: "사장님",
       links: [
         { label: "사장님 센터", href: "/#partner" },
-        { label: "입점 신청", href: PARTNER_SIGNUP_URL },
+        { label: "입점 신청", href: "/?who=owner#apply" },
       ],
     },
     {

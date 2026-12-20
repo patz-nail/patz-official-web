@@ -1,12 +1,11 @@
 import { GUEST_FAQ, PARTNER_FAQ, type FaqItem } from "@/lib/faq";
 
-// Both lists are rendered in full (native <details>, no JS) so every answer is in
+// Each visitor sees their own side (data-for). Both lists are rendered in full (native <details>, no JS) so every answer is in
 // the HTML for search and answer engines; FAQPage JSON-LD mirrors the same data.
-function List({ title, items }: { title: string; items: FaqItem[] }) {
+function List({ items }: { items: FaqItem[] }) {
   return (
     <div>
-      <h3 className="text-[15px] font-semibold text-iron-500">{title}</h3>
-      <div className="mt-5 divide-y divide-brand-ink/10 border-y border-brand-ink/10">
+      <div className="divide-y divide-brand-ink/10 border-y border-brand-ink/10">
         {items.map((f) => (
           <details key={f.q} className="group">
             <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-[16px] font-semibold text-brand-ink md:text-[17px]">
@@ -27,13 +26,15 @@ function List({ title, items }: { title: string; items: FaqItem[] }) {
 export default function FaqSection() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 px-5 pb-24 md:px-10 md:pb-40">
-      <div className="mx-auto max-w-[1280px]">
-        <h2 id="faq-title" className="text-[40px] font-[450] tracking-[-0.05em] text-brand-ink md:text-[80px]">
+      <div className="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
+        <h2 id="faq-title" className="text-[40px] leading-[1.08] font-[450] tracking-[-0.05em] break-keep text-brand-ink md:text-[72px]">
           자주 묻는 질문
         </h2>
-        <div className="mt-10 grid gap-14 md:mt-14 md:grid-cols-2 md:gap-12">
-          <List title="손님" items={GUEST_FAQ} />
-          <List title="사장님" items={PARTNER_FAQ} />
+        <div data-for="guest">
+          <List items={GUEST_FAQ} />
+        </div>
+        <div data-for="owner">
+          <List items={PARTNER_FAQ} />
         </div>
       </div>
     </section>

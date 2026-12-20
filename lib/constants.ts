@@ -23,6 +23,8 @@ export const LOGO_WORDMARK_WHITE = "/brand/patz-wordmark-white.svg";
 
 // Not decided yet — leave null and every button shows '곧 열려요'. Fill in one place when ready.
 export const PARTNER_SIGNUP_URL: string | null = null;
+// 입점 신청서(components/who/Apply.tsx)를 받을 주소. null이면 어디에도 보내지 않고 준비 중이라고 알려요.
+export const PARTNER_APPLY_ENDPOINT: string | null = null;
 export const OPEN_CHAT_URL: string | null = null;
 
 export const INSTAGRAM_URL = "https://www.instagram.com/patz.kr/";

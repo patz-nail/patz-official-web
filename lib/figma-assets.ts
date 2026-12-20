@@ -35,6 +35,14 @@ export const SCREEN_LOCATION = F("ad9188e439ef0c61f80e935b96eeab19f0127274.png")
 // Community screen reuses the onboarding base (e83714df...) with an overlay.
 export const SCREEN_COMMUNITY_OVERLAY = F("5bdb0ce623c74df6a4723b5e792bb01ca04cd30c.png");
 
+// Guest app screens, captured from app 2.0.1 with sample data (public/app/).
+export const APP_TASTE = "/app/guest-taste.webp";
+export const APP_HOME = "/app/guest-home.webp";
+export const APP_EXPLORE = "/app/guest-explore.webp";
+export const APP_FILTER = "/app/guest-filter.webp";
+export const APP_SHOP = "/app/guest-shop.webp";
+export const APP_TIMES = "/app/guest-times.webp";
+
 // The PainPoints hero reuses the Features SCREEN_HOME + SCREEN_SEARCH screens inside
 // the shared PhoneMockup frame (rotated/overlapped), so no dedicated assets are needed.
 

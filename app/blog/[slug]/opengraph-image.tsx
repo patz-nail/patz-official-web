@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { POSTS, TONES, getPost } from "@/lib/blog";
+import { loadOgFont } from "@/lib/og";
 
 // 글마다 다른 1200×630 공유 이미지 (카톡·인스타·검색 미리보기). 화면의 표지와 같은 색 결.
 export const alt = "파츠 노트";
@@ -10,20 +11,9 @@ export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
 }
 
-const FONT_URL = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/public/static/Pretendard-Bold.otf";
-
-async function loadFont(): Promise<ArrayBuffer | null> {
-  try {
-    const res = await fetch(FONT_URL);
-    return res.ok ? await res.arrayBuffer() : null;
-  } catch {
-    return null;
-  }
-}
-
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
-  const font = await loadFont();
+  const font = await loadOgFont();
   const t = TONES[post?.tone ?? "ink"];
   const title = font && post ? post.title : "PATZ Blog";
 

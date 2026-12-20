@@ -1,6 +1,7 @@
+import Gate from "@/components/who/Gate";
+import Apply from "@/components/who/Apply";
 import SiteNav from "@/components/site/SiteNav";
 import SiteHero from "@/components/site/SiteHero";
-import AudienceSplit from "@/components/site/AudienceSplit";
 import TasteTest from "@/components/site/TasteTest";
 import GuestSection from "@/components/site/GuestSection";
 import PartnerSection from "@/components/site/PartnerSection";
@@ -76,7 +77,7 @@ const jsonLd = {
       name: "파츠 사장님 센터",
       serviceType: "네일샵 예약 관리",
       description:
-        "네일샵이 예약 요청 승인, 선결제, 스케줄, 메뉴판 사진 상품 등록, 매주 정산을 한 곳에서 처리하는 서비스예요.",
+        "네일샵이 예약 요청 승인, 스케줄, 상품 관리, 정산을 한 곳에서 처리하는 서비스예요.",
       areaServed: { "@type": "City", name: "서울" },
       provider: { "@id": `${SITE_URL}/#organization` },
       url: `${SITE_URL}/#partner`,
@@ -103,15 +104,20 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Gate ask="once" />
       <div>
         <SiteNav />
         <main>
-          <SiteHero />
-          <AudienceSplit />
-          <TasteTest />
-          <GuestSection />
-          <PartnerSection />
-          <OpenChat />
+          <div data-for="guest">
+            <SiteHero />
+            <TasteTest />
+            <GuestSection />
+            <OpenChat />
+          </div>
+          <div data-for="owner">
+            <PartnerSection />
+            <Apply />
+          </div>
           <FaqSection />
         </main>
       </div>

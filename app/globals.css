@@ -46,7 +46,7 @@
   --color-iron-950: #131316;
 
   --font-sans:
-    "Wanted Sans Variable", "Wanted Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji",
     sans-serif;
@@ -66,6 +66,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* One typeface, one tracking: Pretendard at -2% on every page, over any utility class. */
+body, body * { letter-spacing: -0.02em; }
 
 /* Rebrand: faint dot grid used on the page canvas and on dark flow cards */
 .dot-grid {
@@ -150,14 +153,6 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
 /* ---- candidates (/try) ---- */
-/* A & B: Pretendard everywhere (mono labels excepted), letter-spacing a touch tighter */
-.font-pretendard {
-  letter-spacing: -0.02em;
-}
-.font-pretendard,
-.font-pretendard :not(.font-mono) {
-  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, sans-serif;
-}
 @keyframes ed-in {
   from { opacity: 0; filter: blur(12px); transform: translateY(0.35em) scale(0.92); }
   to { opacity: 1; filter: blur(0); transform: none; }

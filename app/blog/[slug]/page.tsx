@@ -204,7 +204,7 @@ export default async function PostPage({ params }: Props) {
             <p className="text-[20px] font-bold tracking-[-0.02em]" style={{ wordBreak: "keep-all" }}>
               {forPartner ? "예약 받기부터 정산까지, 사장님 센터 하나로" : "내 취향 네일, 파츠에서 찾고 바로 예약 요청해요"}
             </p>
-            <p className="mt-2 text-[14px] text-white/70">{forPartner ? "입점 신청은 휴대폰 번호와 사업자 정보면 돼요." : "앱은 무료예요. 취향을 고르면 매주 디자인을 추천해 줘요."}</p>
+            <p className="mt-2 text-[14px] text-white/70">{forPartner ? "사업자등록번호와 미용업 신고증이면 신청할 수 있어요." : "앱은 무료예요. 취향을 고르면 비슷한 디자인을 추천해 줘요."}</p>
           </div>
           <a href={forPartner ? PARTNER_SIGNUP_URL ?? "/#partner" : APP_STORE_URL} className="flex-none rounded-full bg-brand-pink px-6 py-3.5 text-[15px] font-bold hover:bg-brand-pink/90">
             {forPartner ? (PARTNER_SIGNUP_URL ? "입점 신청하기" : "사장님 센터 보기") : "파츠 앱 받기"}

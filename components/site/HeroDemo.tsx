@@ -12,7 +12,7 @@ import { NAILS } from "@/lib/nails";
 
 type Phase = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 // 0 idle · 1 one time picked · 2 two picked · 3 sending · 4 owner sees request
-// 5 owner picks 18:00 · 6 approved, travelling back · 7 guest can pay · 8 confirmed
+// 5 owner picks 6pm · 6 approved, travelling back · 7 guest can pay · 8 confirmed
 const STEPS: [Phase, number][] = [
   [1, 700],
   [2, 1200],
@@ -26,7 +26,7 @@ const STEPS: [Phase, number][] = [
 const LOOP_MS = 9200;
 
 const NAIL = NAILS[5]; // 누드 프렌치
-const TIMES = ["14:00", "16:30", "18:00"];
+const TIMES = ["오후 2:00", "오후 4:30", "오후 6:00"];
 
 function Frame({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -76,7 +76,7 @@ export default function HeroDemo() {
     };
   }, []);
 
-  const picked = (t: string) => (t === "16:30" && p >= 1) || (t === "18:00" && p >= 2);
+  const picked = (t: string) => (t === "오후 4:30" && p >= 1) || (t === "오후 6:00" && p >= 2);
   const travelling = p === 3 ? "out" : p === 6 ? "back" : null;
 
   return (
@@ -86,20 +86,20 @@ export default function HeroDemo() {
         <p className="text-[11px] font-semibold md:text-[14px]">예약 요청</p>
         <div className="mt-2 overflow-hidden rounded-[10px] md:mt-3 md:rounded-[12px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={NAIL.src} alt="" className="aspect-[4/3] w-full object-cover" />
+          <img src={NAIL.src} alt="" className="aspect-[16/10] w-full object-cover" />
         </div>
         <p className="mt-1.5 text-[10px] font-semibold md:mt-2 md:text-[13px]">{NAIL.label}</p>
-        <p className="mt-2 text-[9px] text-iron-500 md:mt-3 md:text-[11px]">희망 시간 (최대 3개)</p>
-        <div className="mt-1 grid grid-cols-3 gap-1 md:mt-1.5 md:gap-1.5">
+        <p className="mt-2 text-[9px] text-iron-500 md:mt-3 md:text-[11px]">희망 시간 {p >= 2 ? 2 : p}/3</p>
+        <div className="mt-1 grid grid-cols-2 gap-1 md:mt-1.5 md:gap-1.5">
           {TIMES.map((t) => {
             const on = picked(t);
-            const approved = p >= 7 && t === "18:00";
+            const approved = p >= 7 && t === "오후 6:00";
             return (
               <span
                 key={t}
                 className={`rounded-[6px] py-1 text-center text-[9px] font-semibold transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] md:rounded-[8px] md:py-1.5 md:text-[11px] ${
-                  approved ? "bg-brand-pink text-white" : on ? (p >= 7 ? "bg-pearl text-iron-400" : "bg-brand-ink text-white") : "bg-pearl text-iron-500"
-                } ${(t === "16:30" && p === 1) || (t === "18:00" && p === 2) ? "scale-95" : ""}`}
+                  approved ? "bg-brand-pink text-white" : on ? (p >= 7 ? "bg-pearl text-iron-400" : "bg-brand-pink text-white") : "bg-pearl text-iron-500"
+                } ${(t === "오후 4:30" && p === 1) || (t === "오후 6:00" && p === 2) ? "scale-95" : ""}`}
               >
                 {t}
               </span>
@@ -109,12 +109,12 @@ export default function HeroDemo() {
 
         <div className="mt-auto">
           {p <= 2 && (
-            <span className={`flex h-8 items-center justify-center rounded-full text-[10px] font-semibold transition-colors md:h-10 md:text-[13px] ${p === 2 ? "bg-brand-ink text-white" : "bg-pearl text-iron-400"}`}>
+            <span className={`flex h-8 items-center justify-center rounded-[9px] md:rounded-[12px] text-[10px] font-semibold transition-colors md:h-10 md:text-[13px] ${p === 2 ? "bg-brand-pink text-white" : "bg-pearl text-iron-400"}`}>
               예약 요청 보내기
             </span>
           )}
           {(p >= 3 && p <= 6) && (
-            <span className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-pearl text-[9px] font-medium text-iron-600 md:h-10 md:gap-2 md:text-[12px]">
+            <span className="flex h-8 items-center justify-center gap-1.5 rounded-[9px] md:rounded-[12px] bg-pearl text-[9px] font-medium text-iron-600 md:h-10 md:gap-2 md:text-[12px]">
               <span className="grid h-5 w-5 place-items-center rounded-full bg-brand-ink md:h-6 md:w-6">
                 <ThinkingOrb state="working" size={20} theme="dark" speed={1.2} aria-label="확인 기다리는 중" />
               </span>
@@ -123,12 +123,12 @@ export default function HeroDemo() {
           )}
           {p === 7 && (
             <div className="[animation:test-in_260ms_var(--ease-out)_both]">
-              <p className="mb-1.5 text-center text-[9px] text-iron-500 md:text-[11px]">18:00 승인! 30분 안에 결제하면 확정돼요</p>
-              <span className="flex h-8 items-center justify-center rounded-full bg-brand-pink text-[10px] font-semibold text-white md:h-10 md:text-[13px]">결제하기</span>
+              <p className="mb-1.5 text-center text-[9px] text-iron-500 md:text-[11px]">결제하면 예약이 확정돼요</p>
+              <span className="flex h-8 items-center justify-center rounded-[9px] md:rounded-[12px] bg-brand-pink text-[10px] font-semibold text-white md:h-10 md:text-[13px]">결제하기</span>
             </div>
           )}
           {p === 8 && (
-            <span className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#e3f5eb] text-[10px] font-semibold text-[#0f8a4f] [animation:test-in_260ms_var(--ease-out)_both] md:h-10 md:text-[13px]">
+            <span className="flex h-8 items-center justify-center gap-1.5 rounded-[9px] md:rounded-[12px] bg-[#e3f5eb] text-[10px] font-semibold text-[#0f8a4f] [animation:test-in_260ms_var(--ease-out)_both] md:h-10 md:text-[13px]">
               <Check /> 예약 확정
             </span>
           )}
@@ -175,19 +175,19 @@ export default function HeroDemo() {
             </div>
             <p className="mt-2 text-[9px] text-iron-500 md:text-[10px]">희망 시간 중 하나를 골라요</p>
             <div className="mt-1 grid grid-cols-2 gap-1 md:gap-1.5">
-              {["16:30", "18:00"].map((t) => (
+              {["오후 4:30", "오후 6:00"].map((t) => (
                 <span
                   key={t}
                   className={`rounded-[6px] py-1 text-center text-[9px] font-semibold transition-[background-color,color,transform] duration-200 md:rounded-[8px] md:text-[11px] ${
-                    t === "18:00" && p >= 5 ? "bg-brand-ink text-white" : "bg-white text-iron-500"
-                  } ${t === "18:00" && p === 5 ? "scale-95" : ""}`}
+                    t === "오후 6:00" && p >= 5 ? "bg-white text-brand-pink shadow-[inset_0_0_0_1.5px_#e8175d]" : "bg-white text-iron-500"
+                  } ${t === "오후 6:00" && p === 5 ? "scale-95" : ""}`}
                 >
                   {t}
                 </span>
               ))}
             </div>
             <span
-              className={`mt-2 flex h-7 items-center justify-center gap-1 rounded-full text-[10px] font-semibold transition-colors md:h-8 md:text-[12px] ${
+              className={`mt-2 flex h-7 items-center justify-center gap-1 rounded-[9px] md:rounded-[12px] text-[10px] font-semibold transition-colors md:h-8 md:text-[12px] ${
                 p >= 6 ? "bg-[#e3f5eb] text-[#0f8a4f]" : p === 5 ? "bg-brand-pink text-white" : "bg-white text-iron-400"
               }`}
             >
@@ -196,7 +196,7 @@ export default function HeroDemo() {
                   <Check /> 승인 완료
                 </>
               ) : (
-                "승인"
+                p === 5 ? "오후 6:00으로 승인" : "승인"
               )}
             </span>
           </div>

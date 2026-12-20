@@ -5,7 +5,7 @@ import { POSTS, type BlogCategory } from "@/lib/blog";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
 
 const TITLE = "파츠 노트 — 네일 고르기 & 네일샵 운영 가이드";
-const DESC = "젤네일 유지 기간, 타샵 제거, 예약금 환불처럼 네일 받기 전에 궁금한 것과, 노쇼·예약 관리처럼 네일샵 운영에 필요한 것을 정리한 파츠 블로그예요.";
+const DESC = "젤네일 유지 기간, 타샵 제거, 사진으로 예약하기처럼 네일 받기 전에 궁금한 것과, 예약 관리처럼 네일샵 운영에 필요한 것을 정리한 파츠 블로그예요.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 const GROUPS: { cat: BlogCategory; title: string; sub: string }[] = [
-  { cat: "손님", title: "네일 받기 전에", sub: "디자인 고르기부터 예약·환불까지" },
-  { cat: "사장님", title: "네일샵 운영", sub: "노쇼, 예약 관리, 스케줄" },
+  { cat: "손님", title: "네일 받기 전에", sub: "디자인 고르기부터 예약까지" },
+  { cat: "사장님", title: "네일샵 운영", sub: "예약 관리, 스케줄" },
 ];
 
 export default function BlogIndex() {

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Partner feature tabs. Each tab plays its signup video (same clips as the shop
-// web's 입점 page); when a clip ends the next tab takes over, and the bar shows progress.
+// Partner feature tabs. Each tab plays a clip recorded from the owner app
+// (`video` is the path without extension: .mp4 plus a .jpg poster); when a clip ends the next tab takes over, and the bar shows progress.
 export type PartnerTab = { key: string; label: string; title: string; points: string[]; video: string };
 
 export default function PartnerTabs({ tabs }: { tabs: PartnerTab[] }) {
@@ -41,12 +41,11 @@ export default function PartnerTabs({ tabs }: { tabs: PartnerTab[] }) {
               className={`press relative overflow-hidden rounded-2xl px-5 py-4 text-left transition-colors ${k === i ? "bg-white/10" : "hover:bg-white/5"}`}
             >
               <span className="flex items-baseline gap-3">
-                <span className="font-mono text-[11px] text-white/40">0{k + 1}</span>
                 <span className={`text-[17px] font-semibold md:text-[18px] ${k === i ? "text-white" : "text-white/55"}`}>{t.label}</span>
               </span>
               {/* Inactive details stay in the HTML (hidden) so crawlers read every feature */}
               {(
-                <span className={`mt-3 pl-7 ${k === i ? "block" : "hidden"}`}>
+                <span className={`mt-3 ${k === i ? "block" : "hidden"}`}>
                   <span className="block text-[15px] leading-[1.6] font-medium text-white/90 break-keep">{t.title}</span>
                   <span className="mt-2 flex flex-col gap-1.5">
                     {t.points.map((p) => (
@@ -66,11 +65,12 @@ export default function PartnerTabs({ tabs }: { tabs: PartnerTab[] }) {
         </div>
       </div>
 
-      <div id="ptab-panel" role="tabpanel" aria-labelledby={`ptab-${tab.key}`} className="overflow-hidden rounded-[24px] bg-white p-2 md:rounded-[28px] md:p-3">
+      <div id="ptab-panel" role="tabpanel" aria-labelledby={`ptab-${tab.key}`} className="flex items-center justify-center rounded-[24px] bg-white/[0.06] px-6 py-10 md:rounded-[28px] md:py-14">
         <video
           ref={video}
           key={tab.video}
-          src={tab.video}
+          src={`${tab.video}.mp4`}
+          poster={`${tab.video}.jpg`}
           muted
           playsInline
           autoPlay
@@ -81,7 +81,7 @@ export default function PartnerTabs({ tabs }: { tabs: PartnerTab[] }) {
             if (v.duration) setProgress(v.currentTime / v.duration);
           }}
           onEnded={() => go((i + 1) % tabs.length)}
-          className="aspect-[1120/1000] w-full rounded-[18px] bg-canvas object-cover md:rounded-[20px]"
+          className="aspect-[402/874] w-[240px] rounded-[12.5%/5.8%] bg-white object-cover object-top shadow-[0_0_0_7px_#05061a,0_0_0_8px_rgb(255_255_255/0.14),0_40px_80px_-24px_rgb(0_0_0/0.7)] md:w-[300px]"
         />
       </div>
     </div>

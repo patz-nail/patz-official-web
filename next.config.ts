@@ -29,6 +29,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Only `next dev` reads this: lets a phone on the same Wi-Fi open the preview.
+  allowedDevOrigins: ["192.168.*.*", "172.*.*.*", "10.*.*.*"],
   async rewrites() {
     return [
       {
