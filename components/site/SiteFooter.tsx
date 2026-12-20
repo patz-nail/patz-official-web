@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   APP_STORE_URL,
   BUSINESS,
@@ -27,6 +28,7 @@ export default function SiteFooter() {
         { label: "손님 기능", href: "/#guest" },
         { label: "자주 묻는 질문", href: "/#faq" },
         { label: "블로그", href: "/blog" },
+        { label: "네일 가이드", href: "/guide" },
       ],
     },
     {
@@ -41,6 +43,7 @@ export default function SiteFooter() {
       links: [
         { label: "오픈채팅", href: OPEN_CHAT_URL },
         { label: "인스타그램", href: INSTAGRAM_URL },
+        { label: "팀 소개", href: "/team" },
       ],
     },
   ];
@@ -50,12 +53,12 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-[1280px]">
         <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div>
-            <a href="/#top" aria-label="파츠 홈" className="inline-flex items-center gap-2">
+            <Link href="/#top" aria-label="파츠 홈" className="inline-flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_MARK} alt="" aria-hidden="true" className="h-8 w-8 rounded-[8px] ring-1 ring-white/15" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_WORDMARK_WHITE} alt="PATZ" className="h-5 w-auto" />
-            </a>
+            </Link>
             <p className="mt-4 max-w-[280px] text-[14px] leading-[1.7] break-keep text-white/55">
               네일 취향이 예약이 되는 곳
             </p>

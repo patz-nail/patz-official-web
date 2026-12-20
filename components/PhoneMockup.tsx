@@ -11,17 +11,19 @@ import { PHONE_CHROME, PHONE_CAMERA } from "@/lib/figma-assets";
 type Props = {
   screen: string;
   overlay?: string;
+  /** Describes the app screen; omit to treat the mockup as decorative. */
+  alt?: string;
   className?: string;
 };
 
-export default function PhoneMockup({ screen, overlay, className = "" }: Props) {
+export default function PhoneMockup({ screen, overlay, alt, className = "" }: Props) {
   return (
     <div className={`relative aspect-[400/815] ${className}`}>
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={screen}
-          alt=""
-          aria-hidden="true"
+          alt={alt ?? ""}
+          aria-hidden={alt ? undefined : true}
           className="absolute object-cover"
           style={{
             left: "4.375%",

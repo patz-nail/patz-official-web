@@ -21,6 +21,7 @@ type Block = {
   phoneFirst: boolean;
   screen: string;
   overlay?: string;
+  alt: string;
   gap: number;
 };
 
@@ -42,6 +43,7 @@ const BLOCKS: Block[] = [
     ],
     phoneFirst: true,
     screen: SCREEN_ONBOARDING,
+    alt: "파츠 앱 온보딩 화면: 좋아하는 네일 디자인을 골라 취향을 분석",
     gap: 180,
   },
   {
@@ -64,6 +66,7 @@ const BLOCKS: Block[] = [
     bullets: ["취향 기반 맞춤 디자인 추천", "매주 업데이트되는 이번 주 PICK"],
     phoneFirst: false,
     screen: SCREEN_HOME,
+    alt: "파츠 앱 홈 화면: 취향 기반 네일 디자인 큐레이션과 이번 주 PICK",
     gap: 180,
   },
   {
@@ -86,6 +89,7 @@ const BLOCKS: Block[] = [
     bullets: ["젤네일·프렌치·마블·오로라 등 세부 필터", "추천순&인기순으로 정렬"],
     phoneFirst: true,
     screen: SCREEN_SEARCH,
+    alt: "파츠 앱 검색 화면: 젤네일·프렌치·마블·오로라 등 세부 필터로 네일 디자인 검색",
     gap: 150,
   },
   {
@@ -108,6 +112,7 @@ const BLOCKS: Block[] = [
     bullets: ["위치 기반 거리순 정렬", "샵별 디자인 및 영업 정보를 한눈에"],
     phoneFirst: false,
     screen: SCREEN_LOCATION,
+    alt: "파츠 앱 지도 화면: 내 주변 네일샵을 거리순으로 확인",
     gap: 180,
   },
   {
@@ -125,6 +130,7 @@ const BLOCKS: Block[] = [
     phoneFirst: true,
     screen: SCREEN_ONBOARDING,
     overlay: SCREEN_COMMUNITY_OVERLAY,
+    alt: "파츠 앱 커뮤니티 화면: 네일 자랑·질문·연습 모델 모집 피드",
     gap: 150,
   },
 ];
@@ -188,6 +194,7 @@ function FeatureBlock({ block }: { block: Block }) {
     <PhoneMockup
       screen={block.screen}
       overlay={block.overlay}
+      alt={block.alt}
       className="w-[280px] md:w-[400px] shrink-0"
     />
   );

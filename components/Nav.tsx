@@ -1,16 +1,17 @@
 // Brief: briefs/01-nav-hero.md
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ICON_APPLE, LOGO_NAV_WORDMARK } from "@/lib/figma-assets";
 import { LOGO_NAV_MARK } from "@/lib/constants";
 import { APP_STORE_URL } from "@/lib/constants";
 
 const NAV_LINKS: { label: string; href: string }[] = [
-  { label: "서비스", href: "#service" },
-  { label: "지원", href: "#support" },
-  { label: "팀", href: "#" },
-  { label: "블로그", href: "#" },
+  { label: "서비스", href: "/#service" },
+  { label: "지원", href: "/#support" },
+  { label: "팀", href: "/team" },
+  { label: "블로그", href: "/guide" },
 ];
 
 export default function Nav() {
@@ -29,8 +30,8 @@ export default function Nav() {
     <header className="fixed top-0 left-0 right-0 z-50 h-14 md:h-16 w-full border-b border-white/10 bg-brand-ink/70 backdrop-blur-md supports-[backdrop-filter]:bg-brand-ink/60">
       <div className="mx-auto flex h-14 md:h-16 w-full max-w-[1440px] items-center justify-between px-5 md:px-[120px]">
         {/* Logo (droplet mark: /4x/Vector.svg, 55×44 → keep 1.25 ratio; wordmark #F1E9E9, reads on dark) */}
-        <a
-          href="#hero"
+        <Link
+          href="/#hero"
           className="flex items-center gap-[4px]"
           aria-label="patz home"
         >
@@ -45,7 +46,7 @@ export default function Nav() {
             alt="patz"
             className="h-3 w-[38px] md:h-4 md:w-[51px]"
           />
-        </a>
+        </Link>
 
         {/* Center menu (desktop) */}
         <nav aria-label="주요 메뉴" className="hidden md:block">

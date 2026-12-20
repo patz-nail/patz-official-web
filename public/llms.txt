@@ -35,9 +35,22 @@
 - **어느 지역에서 쓸 수 있나요?** 현재 서울 전역에서 사용 가능하며 서비스 지역을 넓혀가고 있습니다.
 - **무료인가요?** 네, 핵심 기능은 모두 무료입니다.
 
+## 네일 가이드
+
+- [젤네일이란? 일반 매니큐어와 차이, 유지 기간과 관리법](https://patz.kr/guide/gel-nail)
+- [프렌치 네일 종류와 디자인 고르는 법](https://patz.kr/guide/french-nail)
+- [마블 네일이란? 분위기별 컬러 조합 추천](https://patz.kr/guide/marble-nail)
+- [오로라 네일이란? 빛에 따라 색이 바뀌는 네일](https://patz.kr/guide/aurora-nail)
+- [실패 없는 네일샵 고르는 법 체크리스트](https://patz.kr/guide/how-to-choose-nail-salon)
+- [손톱 모양 종류 총정리: 라운드, 오벌, 스퀘어, 아몬드](https://patz.kr/guide/nail-shapes)
+- [네일 용어 정리: 네일샵 가기 전 알아두면 좋은 말](https://patz.kr/guide/nail-glossary)
+
 ## 링크
 
 - 홈페이지: https://patz.kr
+- 네일 가이드: https://patz.kr/guide
+- 팀 소개: https://patz.kr/team
+- 네일 취향 테스트(Nail MBTI): https://patz.kr/nail-mbti
 - App Store 다운로드: https://apps.apple.com/kr/app/%ED%8C%8C%EC%B8%A0-patz/id6771630858
 - 인스타그램: https://www.instagram.com/patz.kr/
 

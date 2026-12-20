@@ -33,7 +33,7 @@ const jsonLd = {
       alternateName: SITE_NAME_KO,
       url: SITE_URL,
       logo: `${SITE_URL}${LOGO_MARK}`,
-      sameAs: [INSTAGRAM_URL],
+      sameAs: [INSTAGRAM_URL, APP_STORE_URL],
       // Business details join the graph once they are filled in lib/constants.ts.
       ...(BUSINESS.name && { legalName: BUSINESS.name }),
       ...(BUSINESS.ceo && { founder: { "@type": "Person", name: BUSINESS.ceo } }),

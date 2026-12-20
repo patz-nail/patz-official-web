@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "PATZ 네일 가이드" }],
+    },
   },
   openGraph: {
     type: "website",
@@ -64,6 +67,15 @@ export const metadata: Metadata = {
   category: "lifestyle",
   verification: {
     google: "-Om2dw0OsiuOyHV-FAeqhdbjJ9YQdcaE-yG-ek3Nrfk",
+    // Site verification codes are public (they ship in the page <head>), so they
+    // live in code like Google's. Bing was verified by importing from Search
+    // Console; BING_SITE_VERIFICATION is only needed if that is ever redone.
+    other: {
+      "naver-site-verification": "59b49f9c5e75a369d10501bf502d421f528767b7",
+      ...(process.env.BING_SITE_VERIFICATION && {
+        "msvalidate.01": process.env.BING_SITE_VERIFICATION,
+      }),
+    },
   },
 };
 

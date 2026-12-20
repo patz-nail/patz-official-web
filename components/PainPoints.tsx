@@ -141,8 +141,7 @@ export default function PainPoints() {
               pair (device frames, tilt, and drop shadow baked in). */}
           <img
             src={HOME_SEARCH_MOCKUP}
-            alt=""
-            aria-hidden="true"
+            alt="파츠 앱 홈 화면과 네일 디자인 검색 화면"
             className="w-full max-w-[520px] md:w-[1000px] md:max-w-none"
           />
         </div>
