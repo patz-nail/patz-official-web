@@ -24,14 +24,15 @@ export default function SiteFooter() {
       title: "손님",
       links: [
         { label: "앱 다운로드", href: APP_STORE_URL },
-        { label: "손님 기능", href: "#guest" },
-        { label: "자주 묻는 질문", href: "#faq" },
+        { label: "손님 기능", href: "/#guest" },
+        { label: "자주 묻는 질문", href: "/#faq" },
+        { label: "블로그", href: "/blog" },
       ],
     },
     {
       title: "사장님",
       links: [
-        { label: "사장님 센터", href: "#partner" },
+        { label: "사장님 센터", href: "/#partner" },
         { label: "입점 신청", href: PARTNER_SIGNUP_URL },
       ],
     },
@@ -49,7 +50,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-[1280px]">
         <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div>
-            <a href="#top" aria-label="파츠 홈" className="inline-flex items-center gap-2">
+            <a href="/#top" aria-label="파츠 홈" className="inline-flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_MARK} alt="" aria-hidden="true" className="h-8 w-8 rounded-[8px] ring-1 ring-white/15" />
               {/* eslint-disable-next-line @next/next/no-img-element */}

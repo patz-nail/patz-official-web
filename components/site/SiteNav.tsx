@@ -14,6 +14,7 @@ const LINKS = [
   { label: "손님", href: "#guest" },
   { label: "사장님", href: "#partner" },
   { label: "자주 묻는 질문", href: "#faq" },
+  { label: "블로그", href: "/blog" },
   { label: "오픈채팅", href: OPEN_CHAT_URL ?? "#community" },
 ];
 

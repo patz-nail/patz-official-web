@@ -3,6 +3,7 @@ import TasteTest from "@/components/site/TasteTest";
 import PartnerSection from "@/components/site/PartnerSection";
 import OpenChat from "@/components/site/OpenChat";
 import FaqSection from "@/components/site/FaqSection";
+import BlogPicks from "@/components/blog/BlogPicks";
 import SiteFooter from "@/components/site/SiteFooter";
 import HeroField from "@/components/try/b/HeroField";
 import MorphPill from "@/components/try/MorphPill";
@@ -36,6 +37,7 @@ export default function CandidateB() {
         <FaqSection />
       </main>
       <div className="font-pretendard">
+        <BlogPicks />
         <SiteFooter />
       </div>
     </>

@@ -6,6 +6,7 @@ import GuestSection from "@/components/site/GuestSection";
 import PartnerSection from "@/components/site/PartnerSection";
 import OpenChat from "@/components/site/OpenChat";
 import FaqSection from "@/components/site/FaqSection";
+import BlogPicks from "@/components/blog/BlogPicks";
 import SiteFooter from "@/components/site/SiteFooter";
 import {
   SITE_URL,
@@ -114,6 +115,7 @@ export default function Home() {
           <FaqSection />
         </main>
       </div>
+      <BlogPicks />
       <SiteFooter />
     </>
   );

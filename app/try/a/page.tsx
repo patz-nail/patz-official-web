@@ -2,6 +2,7 @@ import SiteNav from "@/components/site/SiteNav";
 import TasteTest from "@/components/site/TasteTest";
 import OpenChat from "@/components/site/OpenChat";
 import FaqSection from "@/components/site/FaqSection";
+import BlogPicks from "@/components/blog/BlogPicks";
 import SiteFooter from "@/components/site/SiteFooter";
 import HeroEditorial from "@/components/try/a/HeroEditorial";
 import DotReel from "@/components/try/a/DotReel";
@@ -35,6 +36,7 @@ export default function CandidateA() {
         <FaqSection />
       </main>
       <div className="font-pretendard">
+        <BlogPicks />
         <SiteFooter />
       </div>
     </>

@@ -2,6 +2,7 @@ import SiteNav from "@/components/site/SiteNav";
 import TasteTest from "@/components/site/TasteTest";
 import OpenChat from "@/components/site/OpenChat";
 import FaqSection from "@/components/site/FaqSection";
+import BlogPicks from "@/components/blog/BlogPicks";
 import SiteFooter from "@/components/site/SiteFooter";
 import HeroCircuit from "@/components/try/c/HeroCircuit";
 import PulseNail from "@/components/try/c/PulseNail";
@@ -48,6 +49,7 @@ export default function CandidateC() {
           <FaqSection />
         </div>
       </main>
+      <BlogPicks />
       <SiteFooter />
     </>
   );

@@ -3,6 +3,7 @@ import TasteTest from "@/components/site/TasteTest";
 import PartnerSection from "@/components/site/PartnerSection";
 import OpenChat from "@/components/site/OpenChat";
 import FaqSection from "@/components/site/FaqSection";
+import BlogPicks from "@/components/blog/BlogPicks";
 import SiteFooter from "@/components/site/SiteFooter";
 import HeroPoster from "@/components/try/f/HeroPoster";
 import ServiceMotions from "@/components/try/ServiceMotions";
@@ -24,6 +25,7 @@ export default function CandidateF() {
         <OpenChat />
         <FaqSection />
       </main>
+      <BlogPicks />
       <SiteFooter />
     </div>
   );
