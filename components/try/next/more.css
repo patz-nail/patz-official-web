@@ -5,7 +5,7 @@
   --s-bg: var(--day); --s-fg: #15173d; --bg: var(--s-bg); --fg: var(--s-fg); --soft: color-mix(in srgb, var(--fg) 7%, var(--bg)); --line: color-mix(in srgb, var(--fg) 17%, transparent); --mute: color-mix(in srgb, var(--fg) 76%, var(--bg));
   transition: --s-bg 0.9s, --s-fg 0.6s; background: linear-gradient(var(--s-bg) 35%, color-mix(in srgb, var(--s-bg) 84%, var(--glow))) fixed; }
 html[data-who="owner"] .nx { --day: #f3f5fa; --dawn: #dbe3f3; --dusk: #2f3a74; --night: #15173d; --glow: #7f97d6; --up: #b4c3e6; --lo: #0c0e2a; --s-bg: var(--night); --s-fg: #fff; }
-html .nx.nx-s { --day: #fdf5f7; --dusk: #6b3a5c; --s-bg: var(--night); --s-fg: #fff; } html[data-who="owner"] .nx.nx-s { --day: #f3f5fa; --dusk: #2f3a74; }
+
 html .nx.nx[data-sky="night"] { --s-bg: var(--night); --s-fg: #fff; } html .nx.nx[data-sky="dusk"] { --s-bg: var(--dusk); --s-fg: #fff; }
 html .nx.nx[data-sky="dawn"] { --s-bg: var(--dawn); --s-fg: #15173d; } html .nx.nx[data-sky="day"] { --s-bg: var(--day); --s-fg: #15173d; }
 html[data-who="owner"] .nv { --nb: #262b59; --nf: #fff; --hot: #c3cbdf; }

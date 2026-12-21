@@ -38,17 +38,17 @@ Future nail-only releases require deploying only the nail repository.
 
 ## 리브랜딩 (`rebrand` 브랜치)
 
-- 홈(`/`)은 리브랜딩 디자인이고, 다음 디자인의 본판은 `/try/q`예요. R·S·T에서 고른 부분을 Q에 합쳤고, `/try/r` ~ `/try/t`는 비교용으로만 남아 있어요. `/try/g` ~ `/try/p`는 2026-12-20에 지웠어요.
+- 홈(`/`)은 2026-12-21에 시안 Q로 정했어요. 섹션 순서는 `app/page.tsx`, 섹션 코드는 `components/try/next`에 있어요. v1.0과 R, S, T는 지웠고 `git show 976d2e1`에서 다시 볼 수 있어요. 예전 `/try/...` 주소는 홈으로 넘어가요.
 - 글꼴은 모든 페이지가 Pretendard, 자간은 -2%예요. `app/globals.css`에서 한 번에 정하니 컴포넌트에 자간을 따로 쓰지 않아요.
 - 기능 목록은 `components/try/next/Every.tsx`에 있어요. 앱에서 이미 되는 것만 적고, 준비 중인 기능은 ‘곧 지원’을 붙여요. 카카오톡 알림톡은 나오는 날 표시를 떼요. 네이버 예약 자동 연동도 같은 표시예요.
 - **후기는 아직 예시예요.** `lib/reviews.ts`의 글은 지어낸 것이라 화면에 ‘예시’ 표시가 붙어요. 실제 사이트로 내보내기 전에 동의받은 진짜 후기로 바꾸고 `demo`를 지우거나, 섹션을 빼 주세요.
 - 팀 소개는 메인 스크롤에 없고, 상단 메뉴의 ‘팀’을 누르면 `/team`에서 보여요. 팀원 정보는 `lib/team.ts`에서 고쳐요. 블로그, 가이드, 팀, 404는 모두 `components/SubpageShell.tsx`의 같은 메뉴와 하단을 써요.
-- 메뉴와 하단 링크가 돌아가는 메인 주소는 `lib/constants.ts`의 `HOME_PATH` 하나예요. **Q를 정식 메인으로 옮길 때 `"/"`로 바꿔요.**
+- 메뉴와 하단 링크가 돌아가는 메인 주소는 `lib/constants.ts`의 `HOME_PATH` 하나예요.
 - 소식 탭(`/news`)의 글은 `lib/news.ts`에 추가해요. 실제로 있었던 일만 적고, 준비 중인 기능은 날짜를 비워 둬요.
 - 하단의 ‘카카오톡 문의’는 `lib/constants.ts`의 `KAKAO_CHAT_URL`로 연결돼요.
 - 입체 손과 아이콘(`public/3d/*.webp`)은 힉스필드로 만든 같은 재질의 그림이에요. 손 순서는 `More.tsx`의 `ASKS`에 있어요. 새로 만들 때는 배경을 투명하게 뽑아 정사각형 webp로 넣어요.
 - 본판에서는 앱 화면 녹화(`public/videos/app-*.mp4`)를 한 번씩만 써요. 같은 화면이 또 필요하면 `Motion.tsx`의 작은 그림을 써요.
-- 스크롤에 따라 바뀌는 배경색은 `/try/*/page.tsx`의 `data-bg`(day, dawn, dusk, night)로 정해요.
+- 스크롤에 따라 바뀌는 배경색은 `app/page.tsx`의 `data-bg`(day, dawn, dusk, night)로 정해요.
 - 손님과 사장님 화면은 메뉴의 손님 | 사장님 버튼으로 바꿔요(`components/who/WhoToggle.tsx`). 첫 질문 화면과 같은 아이콘(`WhoIcon.tsx`)을 써요.
 - 정산은 "정한 주기(주 또는 월)에 맞춰"라고 써요. 요일은 적지 않아요 (2026-12-20 결정).
 - ‘입점 바로가기’ 버튼은 모두 파츠 파트너 웹으로 가요(`lib/constants.ts`의 `PARTNER_SIGNUP_URL`).

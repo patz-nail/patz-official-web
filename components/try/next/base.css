@@ -18,8 +18,7 @@
 .fq.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 3.5rem; max-width: 85.5rem; margin-inline: auto; }
 .fq.is-split > * { width: 100%; margin: 0; }
 .fq:is(.is-split, .is-tabs) details { border-bottom: 1.5px solid color-mix(in srgb, currentColor 20%, transparent); }
-.fq.is-cards .fq-list { columns: 2; column-gap: 0.875rem; }
-.fq.is-cards details { break-inside: avoid; margin-bottom: 0.875rem; padding: 2px 1.375rem; border-radius: 1.125rem; background: #fff; color: #15173d; }
+
 .fq-h { font-size: clamp(2.125rem, 5.4vw, 4.75rem); }
-@media (max-width: 760px) { .fq.is-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .fq.is-cards .fq-list { columns: 1; } }
+@media (max-width: 760px) { .fq.is-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }  }
 @media (prefers-reduced-motion: reduce) { .rs * { animation-delay: 0s !important; transition-duration: 0.01ms !important; } }

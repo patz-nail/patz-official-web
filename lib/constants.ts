@@ -29,8 +29,7 @@ export const OPEN_CHAT_URL: string | null = null;
 export const KAKAO_CHAT_URL = "https://pf.kakao.com/_eJKTX/chat";
 
 // The main page every menu, footer and breadcrumb goes back to.
-// Change to "/" once Q becomes the main page.
-export const HOME_PATH = "/try/q";
+export const HOME_PATH = "/";
 
 // The same public documents the app and the App Store listing link to.
 export const LEGAL_LINKS = [

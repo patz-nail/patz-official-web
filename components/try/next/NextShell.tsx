@@ -11,32 +11,23 @@ import "./base.css";
 import "./next.css";
 import "./more.css";
 
-// Frame for Q–T: splash, question, then one side's page. Each candidate brings its own
-// menu, sections and ending; the facts (FAQ, application, business info) stay shared.
+// Frame of the main page: splash, question, then one side's page. app/page.tsx brings the sections.
 type Props = {
-  id: "q" | "r" | "s" | "t";
   theme: { bg: string; fg: string; ac: string };
   splash: ReactNode;
   after: number;
-  faq: "split" | "tabs" | "cards";
   guest: ReactNode;
   owner: ReactNode;
   end: { guest: ReactNode; owner: ReactNode };
-  index?: { guest: [string, string][]; owner: [string, string][] };
-  children?: ReactNode;
+  index: { guest: [string, string][]; owner: [string, string][] };
 };
 
-const INDEX: NonNullable<Props["index"]> = {
-  guest: [["top", "처음"], ["guest", "이용 방법"], ["ask", "예약 요청"], ["faq", "질문"]],
-  owner: [["partner", "처음"], ["feat", "기능"], ["gather", "예약 모으기"], ["fit", "우리 샵에 맞을까"], ["join", "입점 방법"], ["faq-owner", "질문"]],
-};
-
-export default function NextShell({ id, theme, splash, after, faq, guest, owner, end, index = INDEX, children }: Props) {
+export default function NextShell({ theme, splash, after, guest, owner, end, index }: Props) {
   const v = { "--b0": theme.bg, "--f0": theme.fg, "--ac": theme.ac } as CSSProperties;
   return (
-    <div className={`rs nx nx-${id}`} style={v}>
+    <div className={"rs nx nx-q"} style={v}>
       <Gate bg={theme.bg} fg={theme.fg} after={after} ask="once" />
-      <div className={`spl spl-${id}`} aria-hidden="true">{splash}</div>
+      <div className={"spl spl-q"} aria-hidden="true">{splash}</div>
       <Nav />
       <main>
         <div data-for="guest">{guest}</div>
@@ -44,14 +35,13 @@ export default function NextShell({ id, theme, splash, after, faq, guest, owner,
           {owner}
           <div data-bg="night"><Apply /></div>
         </div>
-        <div data-for="guest" data-bg="day"><Faq look={faq} who="guest" /></div>
-        <div data-for="owner" data-bg="night"><Faq look={faq} who="owner" /></div>
-        <div data-for="guest" data-bg={id === "s" ? "night" : "day"}>{end.guest}</div>
+        <div data-for="guest" data-bg="day"><Faq who="guest" /></div>
+        <div data-for="owner" data-bg="night"><Faq who="owner" /></div>
+        <div data-for="guest" data-bg="day">{end.guest}</div>
         <div data-for="owner" data-bg="night">{end.owner}</div>
         <Sky />
         <IndexPill who="guest" items={index.guest} />
         <IndexPill who="owner" items={index.owner} />
-        {children}
       </main>
       <SiteFooter />
       <ChatHelper />

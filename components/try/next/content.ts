@@ -19,11 +19,6 @@ export const STEPS: Record<Side, Step[]> = {
     { k: "정산", t: "정한 주기에 맞춰 들어와요", b: "주마다 받을지 달마다 받을지 고르면, 그 주기에 따라 정산금이 들어와요.", tags: ["주마다, 달마다", "월별 매출", "상품별 매출", "요일별 예약"], video: "payout", alt: "월별 매출과 상품별 매출 화면" },
   ],
 };
-export const SCREENS: Record<Side, string[]> = {
-  guest: [APP_TASTE, APP_HOME, APP_TIMES, APP_EXPLORE, APP_SHOP],
-  owner: ["menu", "approve", "schedule", "payout"].map((n) => `/videos/app-${n}.jpg`),
-};
-
 // How it goes without PATZ, and with it.
 export const VERSUS: Record<Side, { k: string; old: string; now: string }[]> = {
   guest: [

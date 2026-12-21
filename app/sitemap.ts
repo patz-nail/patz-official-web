@@ -5,7 +5,7 @@ import { GUIDES } from "@/lib/guides";
 
 // Fixed dates, not `new Date()`: a lastModified that changes on every build tells
 // crawlers every page changed and gets ignored. Bump these when content changes.
-const HOME_UPDATED = "2026-12-19";
+const HOME_UPDATED = "2026-12-21";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestGuide = GUIDES.map((g) => g.updated).sort().at(-1) ?? HOME_UPDATED;

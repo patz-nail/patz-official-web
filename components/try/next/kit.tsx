@@ -192,51 +192,6 @@ export const AppIcon = ({ className = "" }: { className?: string }) => (
   <img src={LOGO_MARK} alt="파츠 앱 아이콘" className={`nx-icon ${className}`} />
 );
 
-// Follows the pointer. A [data-cur] area gives it words.
-export function Cursor({ look }: { look: "pill" | "ring" }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [say, setSay] = useState("");
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || still()) return;
-    // a popover sits in the browser's top layer, above the opening question and the application popup
-    const top = () => {
-      if (el.matches(":popover-open")) el.hidePopover();
-      el.showPopover();
-    };
-    top();
-    window.addEventListener("patz-layer", top);
-    let raf = 0;
-    let x = 0, y = 0, tx = 0, ty = 0;
-    const tick = () => {
-      const dx = tx - x;
-      x += dx * 0.24;
-      y += (ty - y) * 0.24;
-      el.style.transform = `translate(${x}px, ${y}px)`;
-      raf = Math.abs(dx) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
-    };
-    const move = (e: PointerEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!el.dataset.live) { x = tx; y = ty; el.dataset.live = "1"; }
-      const t = e.target as Element;
-      setSay(t.closest<HTMLElement>("[data-cur]")?.dataset.cur ?? "");
-      el.toggleAttribute("data-hot", !!t.closest("a, button, summary"));
-      raf ||= requestAnimationFrame(tick);
-    };
-    const out = () => delete el.dataset.live;
-    window.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", out);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("patz-layer", top);
-      window.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", out);
-    };
-  }, []);
-  return <div ref={ref} popover="manual" className={`cur is-${look}`} data-say={say || undefined} aria-hidden="true"><span>{look === "pill" && say}</span></div>;
-}
-
 const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 const FRAG = `precision mediump float;uniform vec2 r,m;uniform float t;uniform vec3 c0,c1,c2,c3;
 float w(vec2 p,float s){return .5+.5*sin(p.x*s+sin(p.y*s*.8+t*.5)*1.4+t*.35);}
