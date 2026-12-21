@@ -11,9 +11,9 @@ export type NewsItem = {
 };
 
 export const NEWS: NewsItem[] = [
-  { title: "네이버 예약 자동 연동", body: "네이버에서 받은 예약이 파츠 달력에 자동으로 등록됩니다.", icon: "calendar" },
+  { title: "네이버 예약 자동 연동", body: "네이버에서 받은 예약이 파츠 일정에 자동으로 등록됩니다.", icon: "calendar" },
   { title: "카카오톡 알림톡 예약 안내", body: "예약 확정, 방문 하루 전, 예약 시간 변경을 손님에게 카카오톡으로 알립니다.", icon: "bell" },
   { title: "파츠 앱 2.0.1 업데이트", body: "일부 화면의 디자인을 개선했습니다.", date: "2026-12-13", icon: "check", link: { label: "앱 업데이트하기", href: APP_STORE_URL } },
-  { title: "블로그 ‘파츠 노트’ 오픈", body: "네일 정보와 네일샵 운영 방법을 글로 소개합니다.", date: "2026-11-17", icon: "form", link: { label: "블로그 보기", href: "/blog" } },
+  { title: "파츠 블로그 오픈", body: "네일 정보와 네일샵 운영 방법을 글로 소개합니다.", date: "2026-11-17", icon: "form", link: { label: "블로그 보기", href: "/blog" } },
   { title: "파츠 앱 출시", body: "앱스토어에서 무료로 다운로드할 수 있습니다.", date: "2026-05-27", icon: "open", link: { label: "앱 받기", href: APP_STORE_URL } },
 ];

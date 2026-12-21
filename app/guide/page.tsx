@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import SubpageShell, { Breadcrumbs, JsonLd } from "@/components/SubpageShell";
+import { Frame, JsonLd } from "@/components/SubpageShell";
+import { ReadCta } from "@/components/blog/BlogParts";
+import { GuideTile } from "@/components/blog/GuideParts";
 import { GUIDES } from "@/lib/guides";
-import { HOME_PATH, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 
 const TITLE = "네일 가이드";
 const DESCRIPTION =
@@ -45,31 +47,29 @@ const jsonLd = {
   ],
 };
 
+const GROUPS = [
+  { group: "디자인", title: "디자인별 가이드" },
+  { group: "기본 정보", title: "네일 받기 전에 볼 가이드" },
+];
+
 export default function GuideIndexPage() {
   return (
-    <SubpageShell here="/blog">
+    <Frame here="/blog" read>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ name: "홈", href: HOME_PATH }, { name: "블로그", href: "/blog" }, { name: TITLE }]} />
-      <h1 className="mt-6 text-[1.875rem] font-bold leading-[1.3] tracking-[-0.02em] text-iron-900 md:text-[2.75rem]">
-        {TITLE}
-      </h1>
-      <p className="mt-4 break-keep text-[1rem] leading-[1.7] text-iron-600 md:text-[1.125rem]">
-        {DESCRIPTION}
-      </p>
-      <ul className="mt-10 flex flex-col divide-y divide-iron-200 border-y border-iron-200">
-        {GUIDES.map((g) => (
-          <li key={g.slug}>
-            <Link href={`/guide/${g.slug}`} className="group block py-6">
-              <h2 className="break-keep text-[1.1875rem] font-bold leading-[1.4] text-iron-900 group-hover:text-brand-pink md:text-[1.375rem]">
-                {g.title}
-              </h2>
-              <p className="mt-2 break-keep text-[0.9375rem] leading-[1.6] text-iron-500 md:text-[1rem]">
-                {g.description}
-              </p>
-            </Link>
-          </li>
+      <main className="bl">
+        <header>
+          <Link href="/blog" className="bp-back">파츠 블로그</Link>
+          <h1>{TITLE}</h1>
+          <p>{DESCRIPTION}</p>
+        </header>
+        {GROUPS.map((g) => (
+          <section key={g.group}>
+            <h2>{g.title}</h2>
+            <div className={`gd-tiles${g.group === "기본 정보" ? " is-wide" : ""}`}>{GUIDES.filter((x) => x.group === g.group).map((x) => <GuideTile key={x.slug} guide={x} />)}</div>
+          </section>
         ))}
-      </ul>
-    </SubpageShell>
+        <ReadCta />
+      </main>
+    </Frame>
   );
 }

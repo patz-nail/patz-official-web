@@ -161,13 +161,22 @@ export function Nav({ base = "", here }: { base?: string; here?: string }) {
       <div className="nv-end">
         <button type="button" className="nv-more" aria-expanded={open} aria-label={open ? "메뉴 닫기" : "메뉴 열기"} onClick={() => setOpen((o) => !o)}><i /><i /></button>
         <a data-for="guest" className="nv-cta press" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><Apple />앱 받기</a>
-        <a data-for="owner" className="nv-cta press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer">입점 바로가기</a>
+        <a data-for="owner" className="nv-cta press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer"><ShopPlus />입점 바로가기</a>
       </div>
     </header>
   );
 }
 
-const Apple = () => <svg className="nx-apple" viewBox="0 0 15 19" aria-hidden="true"><path d="M12.4 9.6c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8C3.4 4.6 2 5.5 1.2 6.9c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.4-.9-2.4-3.9zM10.2 3c.6-.7 1-1.8.9-2.8-.9 0-1.9.6-2.6 1.3-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z" /></svg>;
+// A shop with a plus: add your shop to PATZ. The plus sits in a gap in the wall, so it stays clear at 18px.
+export const ShopPlus = () => (
+  <svg className="nx-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 3.5h14l2.2 5.3a2.9 2.9 0 0 1-5.7.7 3.6 3.6 0 0 1-7 0 2.9 2.9 0 0 1-5.7-.7Z" /><path d="M4.4 12.6v6a2 2 0 0 0 2 2h5.2" /><path d="M18 14.2v7M14.5 17.7h7" strokeWidth="2.5" />
+  </svg>
+);
+export const Apple = () => <svg className="nx-apple" viewBox="0 0 15 19" aria-hidden="true"><path d="M12.4 9.6c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8C3.4 4.6 2 5.5 1.2 6.9c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.4-.9-2.4-3.9zM10.2 3c.6-.7 1-1.8.9-2.8-.9 0-1.9.6-2.6 1.3-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z" /></svg>;
+
+export const Kakao = () => <svg className="nx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2C6.6 3.2 2.2 6.6 2.2 10.9c0 2.7 1.8 5.1 4.5 6.5l-.9 3.4c-.1.4.3.7.6.5l4.1-2.7 1.5.1c5.4 0 9.8-3.5 9.8-7.8S17.4 3.2 12 3.2Z" /></svg>;
+export const Insta = () => <svg className="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" /><circle cx="12" cy="12" r="4.1" /><circle cx="17" cy="7" r="1.3" fill="currentColor" stroke="none" /></svg>;
 
 export function Cta({ who, children }: { who: Side; children?: ReactNode }) {
   return (
@@ -175,15 +184,15 @@ export function Cta({ who, children }: { who: Side; children?: ReactNode }) {
       {who === "guest" ? (
         <a className="nx-btn press" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><Apple />앱 받기</a>
       ) : (
-        <a className="nx-btn press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer">입점 바로가기</a>
+        <a className="nx-btn press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer"><ShopPlus />입점 바로가기</a>
       )}
       {children}
     </div>
   );
 }
 
-export function Screen({ who, i, on = true }: { who: Side; i: number; on?: boolean }) {
-  const s = STEPS[who][i];
+export function Screen({ i, on = true }: { i: number; on?: boolean }) {
+  const s = STEPS[i];
   return <Movie name={s.video} alt={s.alt} on={on} />;
 }
 

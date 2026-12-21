@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Frame, JsonLd } from "@/components/SubpageShell";
+import { ReadCta } from "@/components/blog/BlogParts";
 import { fmtDate } from "@/lib/blog";
 import { INSTAGRAM_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { NEWS } from "@/lib/news";
@@ -70,6 +71,8 @@ export default function NewsPage() {
           </ul>
           <p className="nw-more">더 많은 소식은 <a href={INSTAGRAM_URL} {...out(INSTAGRAM_URL)}>인스타그램</a>에서 확인하세요.</p>
         </section>
+        <div data-for="guest"><ReadCta /></div>
+        <div data-for="owner"><ReadCta owner /></div>
       </main>
     </Frame>
   );

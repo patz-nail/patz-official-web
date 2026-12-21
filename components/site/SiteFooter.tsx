@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { Apple, Insta, Kakao, ShopPlus } from "@/components/try/next/kit";
 import {
   APP_STORE_URL,
   BUSINESS,
@@ -23,30 +25,30 @@ export default function SiteFooter() {
     ["유선번호", show(BUSINESS.tel)],
   ];
 
-  const cols: { title: string; links: { label: string; href: string | null }[] }[] = [
+  const cols: { title: string; links: { label: string; href: string | null; icon?: ReactNode }[] }[] = [
     {
       title: "손님",
       links: [
-        { label: "앱 다운로드", href: APP_STORE_URL },
+        { label: "앱 다운로드", href: APP_STORE_URL, icon: <Apple /> },
         { label: "손님 기능", href: `${HOME_PATH}#guest` },
         { label: "자주 묻는 질문", href: `${HOME_PATH}#faq` },
         { label: "블로그", href: "/blog" },
       ],
     },
     {
-      title: "사장님",
+      title: "원장님",
       links: [
-        { label: "사장님 기능", href: `${HOME_PATH}#feat` },
-        { label: "입점 바로가기", href: PARTNER_SIGNUP_URL },
+        { label: "원장님 기능", href: `${HOME_PATH}#feat` },
+        { label: "입점 바로가기", href: PARTNER_SIGNUP_URL, icon: <ShopPlus /> },
         { label: "자주 묻는 질문", href: `${HOME_PATH}#faq-owner` },
       ],
     },
     {
       title: "문의와 소식",
       links: [
-        { label: "카카오톡 문의", href: KAKAO_CHAT_URL },
+        { label: "카카오톡 문의", href: KAKAO_CHAT_URL, icon: <Kakao /> },
         { label: "오픈채팅", href: OPEN_CHAT_URL },
-        { label: "인스타그램", href: INSTAGRAM_URL },
+        { label: "인스타그램", href: INSTAGRAM_URL, icon: <Insta /> },
         { label: "소식", href: "/news" },
         { label: "팀 소개", href: "/team" },
       ],
@@ -80,9 +82,9 @@ export default function SiteFooter() {
                         <a
                           href={l.href}
                           {...(/^https?:/.test(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="text-white/80 transition-colors hover:text-white"
+                          className="inline-flex items-center text-white/80 transition-colors hover:text-white"
                         >
-                          {l.label}
+                          {l.icon}{l.label}
                         </a>
                       ) : (
                         <span className="text-white/35">

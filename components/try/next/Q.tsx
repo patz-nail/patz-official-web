@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Movie from "./Movie";
-import { STEPS, type Side } from "./content";
+import { OWNER_STEPS, STEPS, type Side } from "./content";
 import { AppIcon, Cta, Flow, Glow, Screen, css, useScrub, useSeen, useStops } from "./kit";
 
 // Q 흐름, the base: one quiet gradient behind the product, and one highlight at the end.
-const HUES: Record<Side, [string, string, string, string]> = { guest: ["#ffffff", "#f5d3de", "#f3e6ee", "#e9e8f4"], owner: ["#15173d", "#2e3770", "#1d2150", "#455189"] };
 
 // The first screen gets a fuller version of the same colours.
 const SKY: Record<Side, [string, string, string, string]> = { guest: ["#ffffff", "#f79dbb", "#fbd3de", "#b9b6f0"], owner: ["#15173d", "#4a5ad0", "#2a2f7c", "#a8417f"] };
@@ -73,15 +72,15 @@ const OUT = ([[0.46, 0.9, 7], [0.92, 0.92, 7], [0.98, 0.98, 2], [1.3, 0.9, 7]] a
   }),
 );
 
-export function RingsQ({ who }: { who: Side }) {
-  const steps = STEPS[who];
+export function RingsQ() {
+  const steps = STEPS;
   const cv = useRef<HTMLCanvasElement>(null);
   const at = useRef(0);
   const { ref, on, go } = useStops(steps.length, (p) => (at.current = p * steps.length - 0.5));
   useEffect(() => {
     const c = cv.current, g = c?.getContext("2d");
     if (!c || !g) return;
-    const ink = who === "guest" ? "21 23 61" : "195 203 223";
+    const ink = "21 23 61";
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, live = false, s = 0, mx = 0, my = 0, x = 0, y = 0;
     const draw = (now: number) => {
@@ -102,7 +101,7 @@ export function RingsQ({ who }: { who: Side }) {
         }
         g.closePath();
         g.strokeStyle = `rgb(${ink} / ${0.34 - r * 0.023})`;
-        if (!r) { g.fillStyle = who === "guest" ? "#fff" : "#22264f"; g.fill(); }
+        if (!r) { g.fillStyle = "#fff"; g.fill(); }
         g.stroke();
       }
       if (live) raf = requestAnimationFrame(draw);
@@ -131,21 +130,21 @@ export function RingsQ({ who }: { who: Side }) {
       io.disconnect();
       window.removeEventListener("pointermove", move);
     };
-  }, [who]);
+  }, []);
   return (
-    <section ref={ref} id={who === "guest" ? "guest" : "feat"} className="q-rings">
+    <section ref={ref} id="guest" className="q-rings">
       <div className="q-pin">
         <div className="q-art">
           <canvas ref={cv} aria-hidden="true" />
           {steps.map((s, i) => (
             <div key={s.k} className="q-shot" data-on={i === on || undefined} aria-hidden={i !== on}>
-              <Screen who={who} i={i} on={i === on} />
+              <Screen i={i} on={i === on} />
               {s.tags.map((t) => <span key={t}>{t}</span>)}
             </div>
           ))}
         </div>
         <div className="q-steps">
-          <h2>{who === "guest" ? <>디자인 찾기부터<br />예약 요청까지</> : "예약 승인부터 정산까지"}</h2>
+          <h2>디자인 찾기부터<br />예약 요청까지</h2>
           <ol>
             {steps.map((s, i) => (
               <li key={s.k} data-on={i === on || undefined}>
@@ -160,33 +159,40 @@ export function RingsQ({ who }: { who: Side }) {
   );
 }
 
-// Every step can be read at once. Pointing at one, or tapping it, shows its screen.
-export function StepsQ({ who }: { who: Side }) {
+// Every step can be read at once. The screens play one after another, and the bar shows how long each has left.
+export function StepsQ() {
   const [on, setOn] = useState(0);
-  const steps = STEPS[who];
+  const [t, setT] = useState(0);
+  const steps = OWNER_STEPS;
+  const pick = (i: number) => { if (i !== on) { setOn(i); setT(0); } };
   return (
-    <section id={who === "guest" ? "guest" : "feat"} className="q-how">
-      <h2>{who === "guest" ? <>디자인 찾기부터<br />예약 요청까지</> : <>예약 승인부터<br />정산까지</>}</h2>
+    <section id="feat" className="q-how">
+      <h2>예약 승인부터<br />정산까지</h2>
       <ol>{steps.map((s, i) => (
         <li key={s.k} data-on={i === on || undefined}>
-          <button type="button" aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>
+          <button type="button" aria-pressed={i === on} onClick={() => pick(i)}>
             <small>{s.k}</small><b>{s.t}</b><span>{s.b}</span>
+            {i === on && <i className="q-time" aria-hidden="true"><i style={css({ "--t": t })} /></i>}
           </button>
         </li>
       ))}</ol>
-      <div className="q-screen">{steps.map((s, i) => <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}><Screen who={who} i={i} on={i === on} /></div>)}</div>
+      <div className="q-screen">{steps.map((s, i) => (
+        <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}>
+          <Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((on + 1) % steps.length)} onTime={i === on ? setT : undefined} />
+        </div>
+      ))}</div>
     </section>
   );
 }
 
-export function EndQ({ who }: { who: Side }) {
+export function EndQ() {
   const ref = useSeen<HTMLElement>(0.45);
   return (
     <section ref={ref} className="q-end">
-      <Flow c={HUES[who]} />
+      <Flow c={["#ffffff", "#f5d3de", "#f3e6ee", "#e9e8f4"]} />
       <AppIcon />
-      <h2>{who === "guest" ? "받고 싶은 네일," : "네일샵 예약 관리,"} <em>{who === "guest" ? "파츠에서 찾아보세요" : "파츠로 시작하세요"}</em></h2>
-      <Cta who={who} />
+      <h2>받고 싶은 네일, <em>파츠에서 찾아보세요</em></h2>
+      <Cta who="guest" />
     </section>
   );
 }

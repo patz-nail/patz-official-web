@@ -4,13 +4,13 @@ import WhoIcon from "./WhoIcon";
 import { useWho } from "./useWho";
 import { switchWho, type Who } from "./who";
 
-const SIDES: [Who, string][] = [["guest", "손님"], ["owner", "사장님"]];
+const SIDES: [Who, string][] = [["guest", "손님"], ["owner", "원장님"]];
 
 // Both sides in every menu. A pink pill slides to the chosen one; the other stays readable beside it.
 export default function WhoToggle({ className = "", onDone }: { className?: string; onDone?: () => void }) {
   const who = useWho();
   return (
-    <div className={`wt ${className}`} role="group" aria-label="손님 화면과 사장님 화면 바꾸기">
+    <div className={`wt ${className}`} role="group" aria-label="손님 화면과 원장님 화면 바꾸기">
       {SIDES.map(([w, t]) => (
         <button
           key={w}

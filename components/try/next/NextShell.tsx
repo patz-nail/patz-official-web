@@ -18,7 +18,7 @@ type Props = {
   after: number;
   guest: ReactNode;
   owner: ReactNode;
-  end: { guest: ReactNode; owner: ReactNode };
+  end: ReactNode; // the guests' last block; the owners' page ends on the sign-up banner
   index: { guest: [string, string][]; owner: [string, string][] };
 };
 
@@ -31,14 +31,11 @@ export default function NextShell({ theme, splash, after, guest, owner, end, ind
       <Nav />
       <main>
         <div data-for="guest">{guest}</div>
-        <div data-for="owner">
-          {owner}
-          <div data-bg="night"><Apply /></div>
-        </div>
+        <div data-for="owner">{owner}</div>
         <div data-for="guest" data-bg="day"><Faq who="guest" /></div>
         <div data-for="owner" data-bg="night"><Faq who="owner" /></div>
-        <div data-for="guest" data-bg="day">{end.guest}</div>
-        <div data-for="owner" data-bg="night">{end.owner}</div>
+        <div data-for="guest" data-bg="day">{end}</div>
+        <div data-for="owner" data-bg="night"><Apply /></div>
         <Sky />
         <IndexPill who="guest" items={index.guest} />
         <IndexPill who="owner" items={index.owner} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Apple, Kakao, ShopPlus } from "@/components/try/next/kit";
 import { useWho } from "@/components/who/useWho";
 import { APP_STORE_URL, KAKAO_CHAT_URL, PARTNER_SIGNUP_URL } from "@/lib/constants";
 import { GUEST_FAQ, PARTNER_FAQ } from "@/lib/faq";
@@ -99,8 +100,8 @@ export default function ChatHelper() {
             <button type="submit" disabled={!text.trim()}>보내기</button>
           </form>
           <footer>
-            <a href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer">카톡 채팅 열기</a>
-            <a href={owner ? PARTNER_SIGNUP_URL : APP_STORE_URL} target="_blank" rel="noopener noreferrer">{owner ? "입점 바로가기" : "앱 받기"}</a>
+            <a href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer"><Kakao />카톡 채팅 열기</a>
+            <a href={owner ? PARTNER_SIGNUP_URL : APP_STORE_URL} target="_blank" rel="noopener noreferrer">{owner ? <><ShopPlus />입점 바로가기</> : <><Apple />앱 받기</>}</a>
           </footer>
         </section>
       )}

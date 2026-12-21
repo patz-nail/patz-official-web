@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Insta, Kakao } from "@/components/try/next/kit";
 import { Frame, JsonLd } from "@/components/SubpageShell";
 import { TEAM } from "@/lib/team";
 import { INSTAGRAM_URL, KAKAO_CHAT_URL, SITE_NAME_KO, SITE_URL } from "@/lib/constants";
@@ -96,8 +97,8 @@ export default function TeamPage() {
           <h2>문의 및 제안</h2>
           <p>이용 중 불편한 점이나 필요한 기능, 제휴 제안을 보내 주세요.</p>
           <div>
-            <a className="press" href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer">카카오톡 문의</a>
-            <a className="press" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">인스타그램</a>
+            <a className="press" href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer"><Kakao />카카오톡 문의</a>
+            <a className="press" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Insta />인스타그램</a>
           </div>
         </section>
       </main>

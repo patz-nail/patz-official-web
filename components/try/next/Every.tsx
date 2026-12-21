@@ -1,59 +1,104 @@
+"use client";
+
+import { useState } from "react";
 import { REVIEWS } from "@/lib/reviews";
-import { Source } from "./Motion";
+import Motion, { Source, type Drawing } from "./Motion";
+import Movie from "./Movie";
 import type { Side } from "./content";
 
-// Everything the app does today, grouped by the job it helps with. Nothing moves here: it is for reading.
-// Only list what already works in the app. Features on the way go in with a "곧 지원" label (Talk).
-type Group = { img: string; k: string; list: [string, string][] };
-const ALL: Record<Side, Group[]> = {
-  owner: [
-    { img: "open", k: "예약 받기", list: [["예약 요청함", "디자인과 희망 시간을 함께 확인합니다"], ["다른 시간 제안", "가능한 시간을 골라 손님에게 보냅니다"], ["새 요청 문자 알림", "요청이 들어오면 문자로 알려 드립니다"]] },
-    { img: "calendar", k: "일정 관리", list: [["통합 달력", "전화, 카톡, DM 예약도 등록할 수 있습니다"], ["담당자별 일정", "담당자마다 예약을 나눠서 봅니다"], ["휴무와 쉬는 시간", "막아 둔 시간은 손님이 선택할 수 없습니다"]] },
-    { img: "chat", k: "손님 응대", list: [["예약 채팅", "사진을 주고받으며 디자인을 상의합니다"], ["손님 메모", "다음 예약 때 지난 메모를 볼 수 있습니다"], ["방문 횟수", "첫 방문인지, 몇 번째 방문인지 표시됩니다"]] },
-    { img: "shop", k: "샵과 상품", list: [["상품 등록", "가격과 시간, 추가 옵션을 설정합니다"], ["탐색 탭 노출", "등록한 디자인이 손님의 탐색 탭에 나옵니다"], ["사진 예약 요청", "손님이 보낸 사진을 보고 금액을 정합니다"]] },
-    { img: "people", k: "직원 관리", list: [["샵 코드 초대", "코드를 받은 담당자가 앱에서 가입합니다"], ["담당자별 권한", "매출과 손님 연락처를 볼 사람을 정합니다"], ["담당자별 가격", "같은 디자인도 담당자마다 다르게 정합니다"]] },
-    { img: "sales", k: "매출과 정산", list: [["매출 조회", "월별, 상품별 매출을 확인합니다"], ["요일별 예약", "예약이 많은 요일을 확인합니다"], ["정산 주기 선택", "주 단위와 월 단위 중에서 고릅니다"]] },
-  ],
+// What the app does today, grouped by the job it helps with.
+// Only list what already works in the app. "*" at the end means it is on the way.
+type Group = { img: string; k: string; list: [string, string][]; more?: string[] };
+const GUEST: Group[] = [
+  { img: "search", k: "디자인 찾기", list: [["취향 추천", "좋아하는 디자인을 고르면 비슷한 네일을 추천해요"], ["탐색과 필터", "종류, 스타일, 지역으로 찾을 수 있어요"], ["찜", "마음에 드는 디자인을 저장해 두세요"]] },
+  { img: "pin", k: "샵 찾기", list: [["내 주변 지도", "가까운 샵을 지도에서 볼 수 있어요"], ["샵 정보와 리뷰", "가격과 걸리는 시간을 확인하세요"], ["샵 팔로우", "새 디자인이 올라오면 알림이 와요"]] },
+  { img: "calendar", k: "예약하기", list: [["희망 시간 선택", "3개까지 보내면 샵이 하나를 승인해요"], ["담당자 선택", "원하는 담당자를 고를 수 있어요"], ["사진으로 요청", "다른 샵 디자인도 사진으로 문의하세요"]] },
+  { img: "bell", k: "예약 관리", list: [["샵과 채팅", "색이나 모양을 샵에 물어보세요"], ["방문 전날 알림", "예약 하루 전에 알려 드려요"], ["예약 내역", "예약 시간과 오시는 길을 볼 수 있어요"]] },
+];
+const OWNER: Group[] = [
+  { img: "open", k: "예약 받기", list: [["예약 요청함", "디자인과 희망 시간을 함께 확인합니다"], ["다른 시간 제안", "가능한 시간을 골라 손님에게 보냅니다"], ["새 요청 문자 알림", "요청이 들어오면 문자로 알려 드립니다"]], more: ["답변 기한 설정", "거절 사유 전달", "알림 받을 번호 변경", "담당 예약만 알림 받기", "당일 예약 설정", "네이버 예약 자동 연동*"] },
+  { img: "calendar", k: "일정 관리", list: [["통합 일정", "전화, 카톡, DM 예약도 등록할 수 있습니다"], ["담당자별 일정", "담당자마다 예약을 나눠서 봅니다"], ["휴무와 쉬는 시간", "막아 둔 시간은 손님이 선택할 수 없습니다"]], more: ["월별 일정", "오늘 일정", "예약 경로 표시", "예약 시간 변경", "담당자 변경", "요일별 영업시간", "정기 휴무와 임시 휴무"] },
+  { img: "chat", k: "손님 응대", list: [["예약 채팅", "사진을 주고받으며 디자인을 상의합니다"], ["손님 메모", "다음 예약 때 지난 메모를 볼 수 있습니다"], ["방문 횟수", "첫 방문인지, 몇 번째 방문인지 표시됩니다"]], more: ["방문 완료 표시", "지각 시 대기 시간 안내", "카카오톡 알림톡*"] },
+  { img: "shop", k: "샵과 상품", list: [["상품 등록", "가격과 시간, 추가 옵션을 설정합니다"], ["탐색 탭 노출", "등록한 디자인이 손님의 탐색 탭에 나옵니다"], ["사진 예약 요청", "손님이 보낸 사진을 보고 금액을 정합니다"]], more: ["개수별 가격", "시간대별 추가 금액", "판매 중지와 보관", "상품 임시 저장", "이달의 아트 상품", "샵 소개와 대표 사진", "샵 링크 공유"] },
+  { img: "people", k: "직원 관리", list: [["샵 코드 초대", "코드를 받은 담당자가 앱에서 가입합니다"], ["담당자별 권한", "매출과 손님 연락처를 볼 사람을 정합니다"], ["담당자별 가격", "같은 디자인도 담당자마다 다르게 정합니다"]], more: ["가입 신청 확인", "담당 상품 설정", "내 예약 일시 중지", "원장 권한 이전"] },
+  { img: "sales", k: "매출과 정산", list: [["매출 조회", "월별, 상품별 매출을 확인합니다"], ["요일별 예약", "예약이 많은 요일을 확인합니다"], ["정산 주기 선택", "주 단위와 월 단위 중에서 고릅니다"]], more: ["내 매출 보기", "외부 예약 금액 포함", "정산 계좌 관리"] },
+  { img: "form", k: "원장님 커뮤니티", list: [["질문", "운영하면서 궁금한 점을 다른 원장님에게 묻습니다"], ["아트 공유", "작업한 디자인을 사진으로 올립니다"], ["재료와 장비", "써 본 재료와 장비 이야기를 나눕니다"]], more: ["운영 이야기", "사진 글과 댓글"] },
+];
+
+// The features go from the loudest to the quietest: two on real screens, then (for owners) how each kind of shop
+// uses them and what connects to other apps, and last every feature as a list that opens.
+export function Every({ who }: { who: Side }) {
+  if (who === "owner") return (
+    <section id="all-owner" className="ev">
+      <h2>원장님을 위한 주요 기능</h2>
+      <h3>시간 조율과 손님 관리</h3>
+      <Big list={BIG.owner} />
+      <h3>샵 유형별 활용 방법</h3>
+      <Fit />
+      <h3>네이버, 카카오톡 연동</h3>
+      <div className="ev-link"><Naver /><Talk /></div>
+      <h3>전체 기능</h3>
+      <List groups={OWNER} />
+    </section>
+  );
+  return (
+    <section id="all-guest" className="ev">
+      <h2>파츠 앱 주요 기능</h2>
+      <h3>가기 전에 확인하기</h3>
+      <Big list={BIG.guest} />
+      <h3>전체 기능</h3>
+      <List groups={GUEST} />
+    </section>
+  );
+}
+
+type Clip = { v: string; t: string; b: string; alt: string };
+const Big = ({ list }: { list: Clip[] }) => (
+  <div className="ev-big">{list.map((x) => <article key={x.v}><div><h4>{x.t}</h4><p>{x.b}</p></div><Movie name={x.v} alt={x.alt} /></article>)}</div>
+);
+const List = ({ groups }: { groups: Group[] }) => (
+  <div className="ev-list">{groups.map((g) => (
+    <details key={g.k}>
+      <summary>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/3d/${g.img}.webp`} alt="" loading="lazy" /><b>{g.k}</b><span>{g.list.map((x) => x[0]).join(", ")}</span>
+      </summary>
+      <div>
+        <dl>{g.list.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
+        {g.more && <><h4>함께 쓰는 기능</h4><ul>{g.more.map((t) => <li key={t}>{t.replace("*", "")}{t.endsWith("*") && <em>곧 지원</em>}</li>)}</ul></>}
+      </div>
+    </details>
+  ))}</div>
+);
+
+const BIG: Record<Side, Clip[]> = {
   guest: [
-    { img: "search", k: "디자인 찾기", list: [["취향 추천", "좋아하는 디자인을 고르면 비슷한 네일을 추천해요"], ["탐색과 필터", "종류, 스타일, 지역으로 찾을 수 있어요"], ["찜", "마음에 드는 디자인을 저장해 두세요"]] },
-    { img: "pin", k: "샵 찾기", list: [["내 주변 지도", "가까운 샵을 지도에서 볼 수 있어요"], ["샵 정보와 리뷰", "가격과 걸리는 시간을 확인하세요"], ["샵 팔로우", "새 디자인이 올라오면 알림이 와요"]] },
-    { img: "calendar", k: "예약하기", list: [["희망 시간 선택", "3개까지 보내면 샵이 하나를 승인해요"], ["담당자 선택", "원하는 담당자를 고를 수 있어요"], ["사진으로 요청", "다른 샵 디자인도 사진으로 문의하세요"]] },
-    { img: "bell", k: "예약 관리", list: [["샵과 채팅", "색이나 모양을 샵에 물어보세요"], ["방문 전날 알림", "예약 하루 전에 알려 드려요"], ["예약 내역", "예약 시간과 오시는 길을 볼 수 있어요"]] },
+    { v: "shop", t: "샵 정보와 리뷰", b: "샵에서 하는 디자인과 걸리는 시간, 리뷰를 볼 수 있어요.", alt: "상품과 걸리는 시간, 디자인이 모여 있는 샵 화면" },
+    { v: "chat", t: "샵과 채팅", b: "색이나 모양이 궁금하면 채팅으로 샵에 물어보세요.", alt: "샵과 사진을 주고받으며 색을 맞추는 채팅 화면" },
+  ],
+  owner: [
+    { v: "propose", t: "다른 시간 제안", b: "요청받은 시간이 어려우면 가능한 시간을 골라 보내세요. 손님이 앱에서 확인하고 답합니다.", alt: "일정에서 다른 시간을 골라 손님에게 제안하는 화면" },
+    { v: "visit", t: "손님 메모", b: "시술하면서 알게 된 점을 적어 두면 다음 예약 때 다시 볼 수 있습니다.", alt: "예약 상세에서 손님 메모를 남기는 화면" },
   ],
 };
 
-// The long version of the list above. "*" at the end means it is on the way.
-const FULL: [string, string[]][] = [
-    ["예약 받기", ["예약 요청함", "희망 시간 선택 승인", "다른 시간 제안", "답변 기한 설정", "거절 사유 전달", "새 요청 문자 알림", "알림 받을 번호 변경", "담당 예약만 알림 받기", "당일 예약 설정", "네이버 예약 자동 연동*"]],
-    ["일정 관리", ["월 달력", "오늘 일정", "담당자별 일정", "전화, 카톡, DM 예약 등록", "예약 경로 표시", "예약 시간 변경", "담당자 변경", "요일별 영업시간", "쉬는 시간", "정기 휴무와 임시 휴무", "시간 막기"]],
-    ["손님 응대", ["예약 채팅", "사진 주고받기", "손님 메모", "방문 횟수", "방문 완료 표시", "지각 시 대기 시간 안내", "카카오톡 알림톡*"]],
-    ["샵과 상품", ["디자인별 가격과 시간", "추가 옵션", "개수별 가격", "시간대별 추가 금액", "사진 예약 요청", "판매 중지와 보관", "상품 임시 저장", "이달의 아트 상품", "탐색 탭 노출", "샵 소개와 대표 사진", "샵 링크 공유"]],
-    ["직원 관리", ["샵 코드 초대", "가입 신청 확인", "담당자별 권한", "담당 상품 설정", "담당자별 가격", "내 예약 일시 중지", "원장 권한 이전"]],
-    ["매출과 정산", ["월별 매출", "내 매출 보기", "상품별 매출", "요일별 예약", "외부 예약 금액 포함", "정산 주기 선택", "정산 계좌 관리"]],
-    ["원장님 커뮤니티", ["질문", "아트 공유", "재료와 장비", "운영 이야기", "사진 글과 댓글"]],
+// Three kinds of shop; opening one shows how PATZ fits it.
+const FIT: { k: string; t: string; b: string; v: Drawing }[] = [
+  { k: "1인 샵", t: "시술 중에는 손이 하나도 없으니까", b: "시술을 마친 뒤에 들어온 요청을 한 번에 승인할 수 있습니다. 요청마다 언제까지 답해야 하는지 표시됩니다.", v: "queue" },
+  { k: "담당자가 여럿인 샵", t: "누구 예약인지 헷갈리면 안 되니까", b: "담당자별로 일정을 볼 수 있습니다. 손님도 원하는 담당자를 골라 예약을 요청합니다.", v: "team" },
+  { k: "DM 예약이 많은 샵", t: "DM 손님도 놓칠 수 없으니까", b: "DM으로 받은 예약을 일정에 등록해 두면 파츠 예약과 시간이 겹치지 않습니다.", v: "dm" },
 ];
-
-export function Every({ who }: { who: Side }) {
+function Fit() {
+  const [on, setOn] = useState(0);
+  const f = FIT[on];
   return (
-    <section id={`all-${who}`} className="ev">
-      <h2>{who === "owner" ? "사장님을 위한 주요 기능" : "파츠 앱 주요 기능"}</h2>
-      {who === "owner" && <Naver />}
-      <ul className="ev-grid" data-n={ALL[who].length}>{ALL[who].map((g) => (
-        <li key={g.k}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/3d/${g.img}.webp`} alt="" loading="lazy" />
-          <h3>{g.k}</h3>
-          <dl>{g.list.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
-        </li>
-      ))}</ul>
-      {who === "owner" && <Talk />}
-      {who === "owner" && <details className="ev-all">
-        <summary>전체 기능 보기 ({FULL.reduce((n, g) => n + g[1].length, 0)}개)</summary>
-        <div>{FULL.map(([k, list]) => (
-          <section key={k}><h3>{k}</h3><ul>{list.map((t) => <li key={t}>{t.replace("*", "")}{t.endsWith("*") && <em>곧 지원</em>}</li>)}</ul></section>
-        ))}</div>
-      </details>}
-    </section>
+    <div className="mi">
+      <div className="mi-tabs" role="group" aria-label="샵 종류">{FIT.map((x, i) => <button key={x.k} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{x.k}</button>)}</div>
+      <div className="mi-body" aria-live="polite">
+        <div key={f.k}><h4>{f.t}</h4><p>{f.b}</p></div>
+        <Motion key={f.v} name={f.v} />
+      </div>
+    </div>
   );
 }
 
@@ -65,11 +110,11 @@ function Naver() {
     <article className="ev-naver">
       <div>
         <em>곧 지원</em>
-        <h3>네이버 예약<br />자동 연동</h3>
-        <p>네이버에서 받은 예약이 파츠 달력에 자동으로 등록됩니다. 예약된 시간은 파츠에서도 선택할 수 없어 예약이 겹치지 않습니다.</p>
+        <h4>네이버 예약 자동 연동</h4>
+        <p>네이버에서 받은 예약이 파츠 일정에 자동으로 등록됩니다. 예약된 시간은 파츠에서도 선택할 수 없어 예약이 겹치지 않습니다.</p>
       </div>
-      <div className="ev-sync" role="img" aria-label="네이버 예약이 원장님 달력에 들어오고, 그 시간은 손님 화면에서 고를 수 없게 되는 그림">
-        <div><b>원장님 달력</b><ul>{DAY.map(([t, k, n]) => <li key={t} data-n={n === 0 || undefined}><span>{t}</span>{n === null ? <i /> : <Source i={n} />}{k}</li>)}</ul></div>
+      <div className="ev-sync" role="img" aria-label="네이버 예약이 원장님 일정에 들어오고, 그 시간은 손님 화면에서 고를 수 없게 되는 그림">
+        <div><b>원장님 일정</b><ul>{DAY.map(([t, k, n]) => <li key={t} data-n={n === 0 || undefined}><span>{t}</span>{n === null ? <i /> : <Source i={n} />}{k}</li>)}</ul></div>
         <div><b>손님 화면</b><ul>{OPEN.map(([t, ok]) => <li key={t} data-off={!ok || undefined}>{t}</li>)}</ul></div>
       </div>
     </article>
@@ -83,7 +128,7 @@ function Talk() {
     <article className="ev-talk">
       <div>
         <em>곧 지원</em>
-        <h3>카카오톡 알림톡 예약 안내</h3>
+        <h4>카카오톡 알림톡 예약 안내</h4>
         <p>예약 안내를 손님의 카카오톡으로 보내 드립니다. 원장님이 안내 문자를 따로 보내지 않으셔도 됩니다.</p>
         <ul>{SENDS.map((s) => <li key={s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" /></svg>{s}</li>)}</ul>
       </div>

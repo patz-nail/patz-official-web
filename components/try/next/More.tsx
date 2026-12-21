@@ -1,37 +1,80 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Motion, { SOURCES, Source, type Drawing } from "./Motion";
-import Movie from "./Movie";
-import { CHAT, VERSUS, type Side } from "./content";
+import { SOURCES, Source } from "./Motion";
+import { CHAT, TALK, VERSUS, type Side } from "./content";
+import { LOGO_MARK, LOGO_WORDMARK } from "@/lib/constants";
 import { css, useScrub, useSeen, useStops } from "./kit";
 
 // Sections shared by Q–T. They take the page's own colours, so each side keeps its ground.
 
 // A back-and-forth chat folds into one booking card as you scroll.
-export function Fold({ who }: { who: Side }) {
+export function Fold() {
   const ref = useScrub();
-  const g = who === "guest";
   return (
-    <section ref={ref} className="mf">
+    <section ref={ref} id="fold" className="mf">
       <div className="mf-pin">
-        <h2>
-          <span>{g ? "여러 번 주고받던 메시지를" : "손님마다 반복하던 문의를"}</span>
-          <span>{g ? "예약 요청 한 번으로" : "예약 요청 한 건으로"}</span>
-        </h2>
+        <h2><span>여러 번 주고받던 메시지를</span><span><em>예약 요청 한 번</em>으로</span></h2>
         <div className="mf-stage">
           <ul aria-label="DM으로 예약할 때의 대화 예시">
-            {CHAT[who].map(([me, t], i) => <li key={t} data-me={me || undefined} style={css({ "--i": i })}>{t}</li>)}
+            {CHAT.map(([me, t], i) => <li key={t} data-me={me || undefined} style={css({ "--i": i })}>{t}</li>)}
           </ul>
-          {!g && <i className="mf-to" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></i>}
           <div className="mf-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/nails/n7.jpg" alt="" />
             <b>시럽 그라데이션</b>
             <span>1시간 30분</span>
             <ol><li>토요일 오후 2:00</li><li>토요일 오후 5:00</li><li>일요일 오후 1:00</li></ol>
-            <strong>{g ? "예약 요청 보내기" : "토요일 오후 5:00으로 승인"}</strong>
+            <strong>예약 요청 보내기</strong>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// The owner's version: the words that matter lift out of the chat, one by one, and land in the request.
+// Line i of the chat fills blank i of the card.
+export function Sort() {
+  const st = useRef<HTMLDivElement>(null);
+  const ref = useScrub((at) => {
+    const el = st.current;
+    if (!el) return;
+    const p = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : at;
+    const all = (q: string) => [...el.querySelectorAll<HTMLElement>(q)];
+    const from = all("[data-from]"), to = all("[data-to]"), fly = all(".so-fly");
+    const o = el.getBoundingClientRect(), A = from.map((e) => e.getBoundingClientRect()), B = to.map((e) => e.getBoundingClientRect());
+    fly.forEach((f, i) => {
+      const t = Math.min(1, Math.max(0, (p - 0.08 - i * 0.125) / 0.15)), e = t * t * (3 - 2 * t);
+      const x = A[i].left + (B[i].left - A[i].left) * e - o.left, y = A[i].top + (B[i].top - A[i].top) * e - o.top - Math.sin(e * Math.PI) * 26;
+      const k = i ? 1 : 1 + (B[0].width / A[0].width - 1) * e; // the photo grows into its frame
+      f.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+      f.toggleAttribute("data-on", t > 0 && t < 1);
+      from[i].toggleAttribute("data-gone", t > 0);
+      to[i].toggleAttribute("data-in", t >= 1);
+    });
+    el.toggleAttribute("data-done", p > 0.9);
+  });
+  // eslint-disable-next-line @next/next/no-img-element
+  const photo = <img src="/nails/n7.jpg" alt="" />;
+  return (
+    <section ref={ref} id="sort" className="so">
+      <div className="so-pin">
+        <h2>손님마다 반복하던 문의를<br /><em>예약 요청 한 건</em>으로</h2>
+        <div ref={st} className="so-stage" role="img" aria-label="손님과 주고받은 대화에서 디자인, 걸리는 시간, 희망 시간, 요청 사항이 예약 요청 한 건으로 정리되는 그림">
+          <ul>{TALK.map((m, i) => (
+            <li key={m.k} data-me={m.me || undefined}>{i === 0 && <span data-from="">{photo}</span>}<p>{m.a}{i ? <span data-from="">{m.k}</span> : m.k}{m.b}</p></li>
+          ))}</ul>
+          <div className="so-card">
+            <p>새 예약 요청</p>
+            <div className="so-art"><span data-to="">{photo}</span><b>시럽 그라데이션</b><small data-to="">1시간 30분</small></div>
+            <h3>희망 시간</h3>
+            <ol>{["토요일 오후 2:00", "토요일 오후 5:00", "일요일 오후 1:00"].map((x) => <li key={x}><span data-to="">{x}</span></li>)}</ol>
+            <h3>요청 사항</h3>
+            <div className="so-memo"><span data-to="">왼손 약지만 짧게</span></div>
+            <strong>토요일 오후 5:00으로 승인</strong>
+          </div>
+          {TALK.map((m, i) => <span key={m.k} className="so-fly">{i ? m.k : photo}</span>)}
         </div>
       </div>
     </section>
@@ -81,43 +124,6 @@ export function Ask() {
   );
 }
 
-// One booking travels down a single line, from request to payout. The line lights up as far as it has come.
-const COURSE = "M 600 0 C 600 240 960 260 960 560 S 240 880 240 1200 S 960 1520 960 1840 S 600 2160 600 2220";
-const STAGE = ["요청 도착", "승인 완료", "달력에 저장", "방문 완료", "정산 예정"];
-const FLOW: { v: Drawing; t: string; b: string }[] = [
-  { v: "request", t: "예약 요청 확인", b: "손님이 고른 디자인과 희망 시간을 보고 승인합니다. 승인하면 손님에게 알림이 갑니다." },
-  { v: "month", t: "일정 자동 등록", b: "승인한 예약은 달력에 등록되고, 다른 손님은 그 시간을 선택할 수 없습니다." },
-  { v: "prep", t: "시술 전 확인", b: "예약 상세에서 상품과 추가 옵션, 손님 메모를 볼 수 있습니다." },
-  { v: "payout", t: "방문 후 정산", b: "주 단위나 월 단위로 정한 주기에 맞춰 입금되고, 매출은 자동으로 집계됩니다." },
-];
-export function Stream() {
-  const line = useRef<SVGPathElement>(null);
-  const tag = useRef<HTMLParagraphElement>(null);
-  const ref = useScrub((p) => {
-    const el = line.current, t = tag.current;
-    if (!el || !t) return;
-    const to = Math.min(0.93, Math.max(0.05, p));
-    const q = el.getPointAtLength(el.getTotalLength() * to);
-    t.style.left = `${q.x / 12}%`;
-    t.style.top = `${q.y / 26}%`;
-    t.parentElement!.style.setProperty("--y", `${q.y / 26}%`);
-    const s = t.lastElementChild!, w = STAGE[Math.min(4, Math.floor((to / 0.93) * 4.6))];
-    if (s.textContent !== w) s.textContent = w;
-  });
-  return (
-    <section ref={ref} id="flow" className="ms">
-      <h2>예약 요청이 들어오면<br />이렇게 진행됩니다</h2>
-      <div className="ms-run">
-        <div className="ms-line" aria-hidden="true">
-          {[0, 1].map((i) => <svg key={i} viewBox="0 0 1200 2600" preserveAspectRatio="none"><path ref={i ? line : undefined} d={COURSE} /></svg>)}
-          <p ref={tag}><b>김서연 님</b><span>{STAGE[0]}</span></p>
-        </div>
-        <ol>{FLOW.map((f) => <li key={f.v}><Motion name={f.v} /><div><h3>{f.t}</h3><p>{f.b}</p></div></li>)}</ol>
-      </div>
-    </section>
-  );
-}
-
 // Bookings lie scattered like stars and are drawn into one day's list.
 const FROM: [number, number][] = [[-37, -29], [33, -31], [-34, 24], [36, 3], [-17, 37], [28, 33]]; // SOURCES order
 const DAY: [string, number][] = [["오전 11:00", 0], ["오후 12:30", 1], ["오후 2:00", 2], ["오후 3:30", 3], ["오후 5:00", 4], ["오후 6:30", 5]];
@@ -135,7 +141,7 @@ export function Gather() {
   return (
     <section ref={ref} id="gather" className="mg">
       <div className="mg-pin">
-        <h2><span>모든 예약을</span><span>한 달력에서</span></h2>
+        <h2><span>흩어진 예약을</span><span><em>한곳에</em> 모아요</span></h2>
         <div className="mg-sky" aria-hidden="true">
           {DUST.map((d) => <i key={d.i} data-big={d.i % 9 === 0 || undefined} style={css({ "--x": d.x, "--y": d.y, "--s": `${d.s}px`, "--i": d.i })} />)}
           {FROM.map(([x, y], i) => <b key={i} style={css({ "--x": x, "--y": y, "--i": i })}><Source i={i} /></b>)}
@@ -155,56 +161,20 @@ export function Gather() {
   );
 }
 
-// Row by row, the old way is crossed out.
+// Row by row, the old way is crossed out and the part that matters is marked.
+const Hit = ({ t, hit }: { t: string; hit: string }) => { const [a, b] = t.split(hit); return <>{a}<mark>{hit}</mark>{b}</>; };
 export function Versus({ who }: { who: Side }) {
   const ref = useSeen<HTMLElement>(0.35);
   return (
     <section ref={ref} id={`versus-${who}`} className="mv">
       <h2>{who === "guest" ? "파츠로 예약하면 달라지는 점" : "파츠를 쓰면 달라지는 점"}</h2>
       <table>
-        <thead><tr><td /><th scope="col">기존</th><th scope="col">파츠</th></tr></thead>
-        <tbody>{VERSUS[who].map((v, i) => <tr key={v.k} style={css({ "--i": i })}><th scope="row">{v.k}</th><td><span>{v.old}</span></td><td>{v.now}</td></tr>)}</tbody>
+        <thead><tr><td /><th scope="col">기존</th><th scope="col">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO_MARK} alt="" /><img src={LOGO_WORDMARK} alt="파츠" />
+        </th></tr></thead>
+        <tbody>{VERSUS[who].map((v, i) => <tr key={v.k} style={css({ "--i": i })}><th scope="row">{v.k}</th><td><span>{v.old}</span></td><td><Hit t={v.now} hit={v.hit} /></td></tr>)}</tbody>
       </table>
-    </section>
-  );
-}
-
-// What a guest knows before walking in: two real screens. The full list is in Every.tsx.
-export function Know() {
-  return (
-    <section id="know" className="mn">
-      <h2>가기 전에<br />미리 확인하세요</h2>
-      <div className="mn-grid">
-        <article>
-          <h3>샵 정보와 리뷰</h3><p>샵에서 하는 디자인과 걸리는 시간, 리뷰를 볼 수 있어요.</p>
-          <Movie name="shop" alt="상품과 걸리는 시간, 디자인이 모여 있는 샵 화면" />
-        </article>
-        <article>
-          <Movie name="chat" alt="샵과 사진을 주고받으며 색을 맞추는 채팅 화면" />
-          <h3>샵과 채팅</h3><p>색이나 모양이 궁금하면 채팅으로 샵에 물어보세요.</p>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-// Three kinds of shop; opening one shows how PATZ fits it.
-const FIT: { k: string; t: string; b: string; v: Drawing }[] = [
-  { k: "1인 샵", t: "시술 중에는 손이 하나도 없으니까", b: "시술을 마친 뒤에 들어온 요청을 한 번에 승인할 수 있습니다. 요청마다 언제까지 답해야 하는지 표시됩니다.", v: "queue" },
-  { k: "담당자가 여럿인 샵", t: "누구 예약인지 헷갈리면 안 되니까", b: "담당자별로 일정을 볼 수 있습니다. 손님도 원하는 담당자를 골라 예약을 요청합니다.", v: "team" },
-  { k: "DM 예약이 많은 샵", t: "DM 손님도 놓칠 수 없으니까", b: "DM으로 받은 예약을 달력에 등록해 두면 파츠 예약과 시간이 겹치지 않습니다.", v: "dm" },
-];
-export function Fit() {
-  const [on, setOn] = useState(0);
-  const f = FIT[on];
-  return (
-    <section id="fit" className="mi">
-      <h2>샵 유형별 활용 방법</h2>
-      <div className="mi-tabs" role="group" aria-label="샵 종류">{FIT.map((x, i) => <button key={x.k} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{x.k}</button>)}</div>
-      <div className="mi-body" aria-live="polite">
-        <div key={f.k}><h3>{f.t}</h3><p>{f.b}</p></div>
-        <Motion key={f.v} name={f.v} />
-      </div>
     </section>
   );
 }

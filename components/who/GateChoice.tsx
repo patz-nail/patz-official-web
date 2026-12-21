@@ -7,7 +7,7 @@ import { readWho, setWho, switchWho, type Who } from "./who";
 
 const WAYS: { who: Who; t: string; b: string; cur: string }[] = [
   { who: "guest", t: "손님이에요", b: "네일 찾기, 예약", cur: "네일 찾기" },
-  { who: "owner", t: "사장님이에요", b: "네일샵 예약 관리", cur: "샵 관리" },
+  { who: "owner", t: "원장님이에요", b: "네일샵 예약 관리", cur: "샵 관리" },
 ];
 
 export default function GateChoice({ style, remember }: { style: CSSProperties; remember: boolean }) {

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import ChatHelper from "@/components/site/ChatHelper";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -27,35 +26,12 @@ export function Frame({ here, read, children }: { here?: string; read?: boolean;
   );
 }
 
-// One narrow column for guides and the 404 page.
+// One narrow column, for the 404 page.
 export default function SubpageShell({ here, children }: { here?: string; children: ReactNode }) {
   return (
     <Frame here={here} read>
       <main className="mx-auto w-full max-w-[47.5rem] px-5 pb-24 pt-28 md:pb-32 md:pt-36">{children}</main>
     </Frame>
-  );
-}
-
-export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
-  return (
-    <nav aria-label="breadcrumb" className="text-[0.8125rem] text-iron-500 md:text-[0.875rem]">
-      <ol className="flex flex-wrap items-center gap-1.5">
-        {items.map((item, i) => (
-          <li key={item.name} className="flex items-center gap-1.5">
-            {i > 0 && <span aria-hidden="true">/</span>}
-            {item.href ? (
-              <Link href={item.href} className="hover:text-iron-900">
-                {item.name}
-              </Link>
-            ) : (
-              <span aria-current="page" className="text-iron-700">
-                {item.name}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 }
 

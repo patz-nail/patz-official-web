@@ -5,6 +5,11 @@
 // sections short and scannable, state only general facts we can stand behind, and
 // bump `updated` whenever the text changes.
 
+import type { Shape } from "@/components/blog/NailArt";
+
+/** A picture in public/guide/<src>.webp, with the words that describe it. */
+export type Photo = { src: string; alt: string };
+
 export type GuideSection = {
   /** Anchor id for the table of contents (ASCII, kebab-case). */
   id: string;
@@ -13,10 +18,23 @@ export type GuideSection = {
   bullets?: string[];
   /** Comparison tables are among the passages AI answers quote most. */
   table?: { head: string[]; rows: string[][] };
+  /** What PATZ does about it, shown in the pink box labelled "파츠에서는". */
+  tip?: string;
+  /** Pictures above the text: one wide, or two side by side with a caption each. */
+  photos?: (Photo & { caption?: string })[];
+  /** One picture per bullet ("이름: 설명") or per table row. Turns them into picture cards. */
+  pics?: string[];
+  /** Drawn nails, one per bullet or table row. */
+  shapes?: { shape: Shape; french?: "thin" | "curve" | "slant" }[];
+  /** The drawing that names the parts of a nail. */
+  parts?: true;
 };
 
 export type Guide = {
   slug: string;
+  name: string; // short name for the guide menu
+  group: "디자인" | "기본 정보";
+  cover: Photo;
   title: string;
   description: string;
   summary: string;
@@ -30,6 +48,9 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "gel-nail",
+    name: "젤네일",
+    group: "디자인",
+    cover: { src: "gel", alt: "햇빛이 드는 흰 벽에 댄, 맑은 코랄색 젤네일을 한 손" },
     title: "젤네일 유지 기간과 관리 방법, 일반 매니큐어와의 차이",
     description:
       "젤네일과 일반 매니큐어의 차이, 유지 기간, 관리 방법과 제거 방법을 소개해요.",
@@ -42,6 +63,7 @@ export const GUIDES: Guide[] = [
       {
         id: "difference",
         heading: "젤네일과 일반 매니큐어의 차이",
+        photos: [{ src: "gel-lamp", alt: "젤을 바른 손을 LED 램프에 넣고 굳히는 모습" }],
         paragraphs: [
           "일반 매니큐어는 공기 중에서 마르고, 젤네일은 램프 빛을 받아야 굳어요. 램프로 굳힌 뒤에는 바로 손을 써도 잘 찍히지 않아요.",
         ],
@@ -59,6 +81,7 @@ export const GUIDES: Guide[] = [
       {
         id: "care",
         heading: "오래 유지하는 방법",
+        photos: [{ src: "gel-oil", alt: "손톱 뿌리 쪽에 큐티클 오일을 한 방울 바르는 모습" }],
         bullets: [
           "시술 당일에는 뜨거운 물에 손을 오래 담그지 않기",
           "손톱을 도구처럼 쓰지 않기 (캔 따기, 스티커 떼기 등)",
@@ -69,16 +92,11 @@ export const GUIDES: Guide[] = [
       {
         id: "removal",
         heading: "젤네일 제거 방법",
+        photos: [{ src: "gel-foil", alt: "젤을 불리려고 손끝을 포일로 감싼 모습" }],
         paragraphs: [
           "손으로 뜯으면 손톱 표면이 같이 떨어져 손톱이 얇아질 수 있어요. 되도록 샵에서 제거하세요. 직접 한다면 표면을 살짝 갈아내고, 젤 전용 리무버로 충분히 불린 다음 밀어내세요.",
         ],
-      },
-      {
-        id: "find",
-        heading: "파츠에서 젤네일 찾기",
-        paragraphs: [
-          "시술 종류, 모양, 지역으로 젤네일 디자인을 검색할 수 있어요. 디자인을 고르면 그 디자인을 하는 주변 네일샵도 나와요.",
-        ],
+        tip: "시술 종류, 모양, 지역으로 젤네일 디자인을 검색할 수 있어요. 디자인을 고르면 그 디자인을 하는 주변 네일샵도 나와요.",
       },
     ],
     faq: [
@@ -94,6 +112,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "french-nail",
+    name: "프렌치",
+    group: "디자인",
+    cover: { src: "french", alt: "흰색 라인을 얇게 넣은 프렌치 네일을 하고 포갠 두 손" },
     title: "프렌치 네일 종류와 디자인 고르는 법",
     description:
       "클래식, 딥, 컬러, 마이크로 프렌치의 차이와 손톱 모양별로 어울리는 디자인을 소개해요.",
@@ -106,6 +127,7 @@ export const GUIDES: Guide[] = [
       {
         id: "types",
         heading: "프렌치 네일의 종류",
+        pics: ["french-classic", "french-deep", "french-color", "french-micro", "french-slant"],
         bullets: [
           "클래식 프렌치: 누드톤 베이스에 흰색 라인을 넣는 기본 스타일",
           "딥 프렌치: 라인을 V자나 깊은 곡선으로 넣어 손톱이 길어 보이는 스타일",
@@ -117,6 +139,7 @@ export const GUIDES: Guide[] = [
       {
         id: "by-shape",
         heading: "손톱 모양별로 어울리는 프렌치",
+        shapes: [{ shape: "짧은 라운드", french: "thin" }, { shape: "오벌", french: "curve" }, { shape: "스퀘어", french: "slant" }],
         bullets: [
           "짧은 손톱: 마이크로 프렌치나 얇은 컬러 프렌치",
           "라운드·오벌 손톱: 손톱 곡선과 잘 맞는 클래식·딥 프렌치",
@@ -129,13 +152,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "화려한 아트가 부담스럽거나 출근, 면접, 결혼식처럼 단정해야 하는 자리가 있을 때 잘 어울려요. 베이스 컬러와 라인 색에 따라 분위기가 달라져요.",
         ],
-      },
-      {
-        id: "find",
-        heading: "파츠에서 프렌치 네일 찾기",
-        paragraphs: [
-          "세부 필터에서 프렌치를 고르면 프렌치 디자인과 그 디자인을 하는 주변 네일샵을 볼 수 있어요.",
-        ],
+        tip: "세부 필터에서 프렌치를 고르면 프렌치 디자인과 그 디자인을 하는 주변 네일샵을 볼 수 있어요.",
       },
     ],
     faq: [
@@ -151,6 +168,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "marble-nail",
+    name: "마블",
+    group: "디자인",
+    cover: { src: "marble", alt: "니트 소매 밖으로 보이는, 흰색과 회색 대리석 무늬의 마블 네일을 한 손" },
     title: "마블 네일 특징과 컬러 조합",
     description:
       "마블 네일의 특징과 무늬를 만드는 방법, 분위기별로 어울리는 컬러 조합을 소개해요.",
@@ -170,6 +190,7 @@ export const GUIDES: Guide[] = [
       {
         id: "colors",
         heading: "분위기별 컬러 조합",
+        pics: ["marble-white", "marble-nude", "marble-blue", "marble-burgundy"],
         bullets: [
           "화이트 + 그레이: 실제 대리석과 가장 비슷한 차분한 조합",
           "누드 + 골드 라인: 데일리로 하기 좋은 은은한 조합",
@@ -180,16 +201,11 @@ export const GUIDES: Guide[] = [
       {
         id: "styling",
         heading: "마블 네일 활용 방법",
+        photos: [{ src: "marble-point", alt: "두 손가락에만 마블을 넣고 나머지는 베이지 단색으로 맞춘 손" }],
         paragraphs: [
           "열 손가락 모두 마블로 하면 화려해요. 처음이라면 한두 손가락에만 넣고 나머지는 단색으로 맞춰 보세요.",
         ],
-      },
-      {
-        id: "find",
-        heading: "파츠에서 마블 네일 찾기",
-        paragraphs: [
-          "스타일 필터에서 마블을 고르면 여러 컬러 조합을 비교하고, 가까운 네일샵도 찾을 수 있어요.",
-        ],
+        tip: "스타일 필터에서 마블을 고르면 여러 컬러 조합을 비교하고, 가까운 네일샵도 찾을 수 있어요.",
       },
     ],
     faq: [
@@ -205,6 +221,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "aurora-nail",
+    name: "오로라",
+    group: "디자인",
+    cover: { src: "aurora", alt: "라일락색 천을 잡고 있는, 핑크와 보랏빛이 도는 오로라 네일을 한 손" },
     title: "오로라 네일 특징과 어울리는 베이스 컬러",
     description:
       "오로라 네일의 특징과 표현 방법, 베이스 컬러에 따른 차이를 소개해요.",
@@ -224,6 +243,7 @@ export const GUIDES: Guide[] = [
       {
         id: "base-color",
         heading: "베이스 컬러에 따른 분위기",
+        pics: ["aurora-nude", "aurora-white", "aurora-black"],
         bullets: [
           "투명·누드 베이스: 은은해서 데일리로 하기 좋아요",
           "화이트 베이스: 진주처럼 맑게 보여요",
@@ -233,16 +253,11 @@ export const GUIDES: Guide[] = [
       {
         id: "styling",
         heading: "오로라 네일 활용 방법",
+        photos: [{ src: "aurora-french", alt: "프렌치 라인에만 오로라를 올린 손" }],
         paragraphs: [
           "손톱 전체에 올리거나, 프렌치 라인이나 일부 손가락에만 올릴 수 있어요. 스톤이나 파츠를 더하면 더 화려해져요.",
         ],
-      },
-      {
-        id: "find",
-        heading: "파츠에서 오로라 네일 찾기",
-        paragraphs: [
-          "스타일 필터에서 오로라를 고르면 베이스 컬러별 디자인을 비교하고, 그 디자인을 하는 주변 네일샵도 찾을 수 있어요.",
-        ],
+        tip: "스타일 필터에서 오로라를 고르면 베이스 컬러별 디자인을 비교하고, 그 디자인을 하는 주변 네일샵도 찾을 수 있어요.",
       },
     ],
     faq: [
@@ -258,6 +273,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-choose-nail-salon",
+    name: "네일샵 고르기",
+    group: "기본 정보",
+    cover: { src: "salon", alt: "시술 테이블과 젤 컬러 진열대가 있는 네일샵" },
     title: "네일샵 고르는 방법과 체크리스트",
     description:
       "처음 가는 네일샵을 고를 때 확인할 포트폴리오, 위생, 가격, 후기, 위치와 상담할 때 물어볼 내용을 소개해요.",
@@ -281,6 +299,7 @@ export const GUIDES: Guide[] = [
       {
         id: "prepare",
         heading: "방문 전에 준비할 것",
+        photos: [{ src: "salon-photo", alt: "네일샵 테이블에서 휴대폰으로 원하는 디자인 사진을 보여 주는 모습" }],
         bullets: [
           "원하는 디자인 사진 2~3장",
           "평소 손톱 길이·모양 취향",
@@ -296,13 +315,7 @@ export const GUIDES: Guide[] = [
           "아트 추가 비용은 얼마인가요?",
           "보통 얼마나 유지되고, 들뜨면 보수가 가능한가요?",
         ],
-      },
-      {
-        id: "find",
-        heading: "파츠로 네일샵 찾기",
-        paragraphs: [
-          "파츠에서는 마음에 드는 디자인을 고르면 그 디자인을 하는 주변 네일샵을 볼 수 있어요. 지도에서 거리순으로 샵을 보고, 샵별 디자인과 리뷰, 영업 정보를 비교해 보세요.",
-        ],
+        tip: "마음에 드는 디자인을 고르면 그 디자인을 하는 주변 네일샵을 볼 수 있어요. 지도에서 거리순으로 샵을 보고, 샵별 디자인과 리뷰, 영업 정보를 비교해 보세요.",
       },
     ],
     faq: [
@@ -318,6 +331,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nail-shapes",
+    name: "손톱 모양",
+    group: "기본 정보",
+    cover: { src: "shapes", alt: "서로 다른 모양의 네일 팁 일곱 개" },
     title: "손톱 모양 종류: 라운드, 오벌, 스퀘어, 아몬드",
     description:
       "라운드, 오벌, 스퀘어, 스퀘어오프, 아몬드, 코핀, 스틸레토의 특징과 내 손에 어울리는 모양 고르는 법을 소개해요.",
@@ -330,6 +346,7 @@ export const GUIDES: Guide[] = [
       {
         id: "types",
         heading: "손톱 모양 종류와 특징",
+        shapes: ["라운드", "오벌", "스퀘어", "스퀘어오프", "아몬드", "코핀", "스틸레토"].map((shape) => ({ shape: shape as Shape })),
         table: {
           head: ["모양", "특징", "추천"],
           rows: [
@@ -356,16 +373,14 @@ export const GUIDES: Guide[] = [
       {
         id: "with-design",
         heading: "모양과 디자인 함께 고르기",
+        photos: [
+          { src: "french-classic", alt: "오벌 손톱에 한 프렌치 네일", caption: "오벌 손톱과 프렌치" },
+          { src: "term-gradient", alt: "스퀘어 손톱에 한 그라데이션 네일", caption: "스퀘어 손톱과 그라데이션" },
+        ],
         paragraphs: [
           "프렌치는 끝이 둥근 라운드나 오벌에 잘 어울려요. 마블이나 그라데이션은 면적이 넓은 스퀘어나 코핀에서 무늬가 잘 보여요.",
         ],
-      },
-      {
-        id: "find",
-        heading: "모양별로 네일 디자인 찾기",
-        paragraphs: [
-          "파츠의 손톱 모양 필터를 쓰면 내 손톱과 같은 모양의 디자인만 볼 수 있어요.",
-        ],
+        tip: "손톱 모양 필터를 쓰면 내 손톱과 같은 모양의 디자인만 볼 수 있어요.",
       },
     ],
     faq: [
@@ -381,6 +396,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nail-glossary",
+    name: "네일 용어",
+    group: "기본 정보",
+    cover: { src: "glossary", alt: "푸셔, 니퍼, 파일, 젤 병 같은 네일 도구" },
     title: "네일샵에서 자주 쓰는 네일 용어",
     description:
       "쏙오프, 오버레이, 프리엣지, 원컬러, 파츠처럼 네일샵에서 자주 쓰는 용어의 뜻을 소개해요.",
@@ -393,6 +411,10 @@ export const GUIDES: Guide[] = [
       {
         id: "procedure",
         heading: "시술 관련 용어",
+        photos: [
+          { src: "gel-lamp", alt: "젤을 LED 램프로 굳히는 모습", caption: "젤네일을 램프로 굳히는 모습" },
+          { src: "gel-foil", alt: "포일로 손끝을 감싸 젤을 불리는 모습", caption: "쏙오프로 젤을 불리는 모습" },
+        ],
         table: {
           head: ["용어", "뜻"],
           rows: [
@@ -408,6 +430,7 @@ export const GUIDES: Guide[] = [
       {
         id: "parts",
         heading: "손톱 부위 용어",
+        parts: true,
         table: {
           head: ["용어", "뜻"],
           rows: [
@@ -421,6 +444,7 @@ export const GUIDES: Guide[] = [
       {
         id: "design",
         heading: "디자인 용어",
+        pics: ["term-onecolor", "term-gradient", "french-classic", "marble-white", "aurora-black", "term-cateye", "term-parts", "marble-point"],
         table: {
           head: ["용어", "뜻"],
           rows: [
@@ -436,11 +460,12 @@ export const GUIDES: Guide[] = [
         },
       },
       {
-        id: "find",
+        id: "when-stuck",
         heading: "용어가 어려울 때",
         paragraphs: [
-          "용어를 몰라도 사진을 보여주면 원하는 스타일을 정확하게 전달할 수 있어요. 파츠에서 마음에 드는 디자인을 찜해두고 네일샵에 보여주세요.",
+          "용어를 몰라도 사진을 보여주면 원하는 스타일을 정확하게 전달할 수 있어요.",
         ],
+        tip: "마음에 드는 디자인을 찜해 두고 네일샵에 보여 주세요.",
       },
     ],
     faq: [
@@ -458,4 +483,10 @@ export const GUIDES: Guide[] = [
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
+}
+
+/** Reading time from the length of the text, about 500 characters a minute. */
+export function guideMinutes(g: Guide): number {
+  const text = [g.summary, ...g.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.bullets ?? []), ...(s.table?.rows.flat() ?? []), s.tip ?? ""]), ...g.faq.flatMap((f) => [f.q, f.a])].join("");
+  return Math.max(1, Math.round(text.length / 500));
 }

@@ -5,15 +5,6 @@ const Row = ({ i, children }: { i: number; children: React.ReactNode }) => <li s
 const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" /></svg>;
 
 const DRAW = {
-  // three wished times, one is chosen
-  request: () => <><b>김서연 님의 희망 시간</b><ul>{["월요일 오후 2:00", "화요일 오후 3:30", "수요일 오전 11:00"].map((t, i) => <Row key={t} i={i}><s><Tick /></s>{t}</Row>)}</ul><strong>승인했어요</strong></>,
-  // the booking takes its place in the month
-  month: () => <><b>12월</b><ol>{Array.from({ length: 28 }, (_, i) => <li key={i} data-k={i === 15 ? "new" : [2, 5, 8, 9, 12, 18, 20, 23, 26].includes(i) ? "full" : undefined} />)}</ol><strong>화요일 오후 3:30</strong></>,
-  // what to lay out before the guest arrives
-  // eslint-disable-next-line @next/next/no-img-element
-  prep: () => <><img src="/nails/n7.jpg" alt="" /><ul>{["시럽 그라데이션", "기존 젤 제거", "왼손 약지만 짧게"].map((t, i) => <Row key={t} i={i}><s><Tick /></s>{t}</Row>)}</ul></>,
-  // takings build up until payday
-  payout: () => <><b>이번 달 매출</b><ol>{[38, 54, 46, 70, 62, 88, 100].map((h, i) => <li key={i} style={css({ "--i": i, "--h": `${h}%` })} />)}</ol><strong>정산일에 입금돼요</strong></>,
   // requests wait in a pile and are cleared in one go
   queue: () => <><b>모아 둔 요청</b><ul>{["김서연 님", "이하린 님", "박지우 님", "문가은 님"].map((t, i) => <Row key={t} i={i}><s><Tick /></s>{t}</Row>)}</ul></>,
   // one column per artist

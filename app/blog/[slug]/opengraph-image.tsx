@@ -3,7 +3,7 @@ import { POSTS, TONES, getPost } from "@/lib/blog";
 import { loadOgFont } from "@/lib/og";
 
 // 글마다 다른 1200×630 공유 이미지 (카톡·인스타·검색 미리보기). 화면의 표지와 같은 색 결.
-export const alt = "파츠 노트";
+export const alt = "파츠 블로그";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         }}
       >
         <div style={{ display: "flex", fontSize: "30px", fontWeight: 700, color: t.accent }}>
-          {font ? `파츠 노트 · ${post?.category ?? ""}` : "patz note"}
+          {font ? `파츠 블로그 · ${post?.category ?? ""}` : "patz blog"}
         </div>
         <div style={{ display: "flex", fontSize: title.length > 30 ? "62px" : "72px", fontWeight: 700, lineHeight: 1.3, maxWidth: "980px" }}>
           {title}
