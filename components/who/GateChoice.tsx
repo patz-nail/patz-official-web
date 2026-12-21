@@ -26,7 +26,7 @@ export default function GateChoice({ style, remember }: { style: CSSProperties; 
   useEffect(() => {
     const on = () => {
       const h = location.hash;
-      const w: Who | null = /^#(partner|apply|join|feat|flow|gather|fit|.+-owner)$/.test(h) ? "owner" : h === "#guest" ? "guest" : null;
+      const w: Who | null = /^#(partner|apply|join|feat|flow|gather|fit|.+-owner)$/.test(h) ? "owner" : h.length > 1 && document.getElementById(h.slice(1))?.closest<HTMLElement>("[data-for]")?.dataset.for === "guest" ? "guest" : null;
       if (w && document.documentElement.dataset.who !== w) switchWho(w, h === "#partner" ? undefined : h);
     };
     window.addEventListener("hashchange", on);

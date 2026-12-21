@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { APP_STORE_URL, LOGO_MARK, LOGO_WORDMARK } from "@/lib/constants";
+import { APP_STORE_URL, LOGO_MARK, LOGO_WORDMARK, PARTNER_SIGNUP_URL } from "@/lib/constants";
 import Movie from "./Movie";
 import WhoToggle from "@/components/who/WhoToggle";
 import { STEPS, type Side } from "./content";
@@ -120,13 +120,14 @@ export function Glow({ text, as: Tag = "h2", className = "" }: { text: string; a
 }
 
 const MENU: Record<Side, [string, string][]> = {
-  guest: [["이용 방법", "#guest"], ["기능", "#all-guest"], ["자주 묻는 질문", "#faq"], ["블로그", "/blog"]],
-  owner: [["기능", "#all-owner"], ["입점 방법", "#join"], ["자주 묻는 질문", "#faq-owner"], ["블로그", "/blog"]],
+  guest: [["서비스", "#guest"], ["자주 묻는 질문", "#faq"], ["블로그", "/blog"], ["소식", "/news"], ["팀", "/team"]],
+  owner: [["서비스", "#feat"], ["자주 묻는 질문", "#faq-owner"], ["블로그", "/blog"], ["소식", "/news"], ["팀", "/team"]],
 };
 const SIDES: Side[] = ["guest", "owner"];
 
 // The links tuck into the round button on the way down and come out again on the way up.
-export function Nav() {
+// On a page of its own (/team, /blog), `base` is the main page the section links go back to and `here` is the current tab.
+export function Nav({ base = "", here }: { base?: string; here?: string }) {
   const [min, setMin] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -144,23 +145,23 @@ export function Nav() {
   const folded = min && !open;
   return (
     <header className="nv" data-min={folded || undefined} data-open={open || undefined}>
-      <a href="#top" className="nv-logo" aria-label="파츠, 맨 위로" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: still() ? "instant" : "smooth" }); }}>
+      <a href={base || "#top"} className="nv-logo" aria-label={base ? "파츠 홈" : "파츠, 맨 위로"} onClick={(e) => { if (base) return; e.preventDefault(); window.scrollTo({ top: 0, behavior: still() ? "instant" : "smooth" }); }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={LOGO_MARK} alt="" />
         <span style={{ maskImage: `url("${LOGO_WORDMARK}")`, WebkitMaskImage: `url("${LOGO_WORDMARK}")` }} />
       </a>
-      <WhoToggle className="nv-who" onDone={() => setOpen(false)} />
+      {!base && <WhoToggle className="nv-who" onDone={() => setOpen(false)} />}
       <nav className="nv-panel" aria-label="주 메뉴">
         {SIDES.map((s) => (
           <ul key={s} data-for={s}>
-            {MENU[s].map(([t, h]) => <li key={t}><a href={h} onClick={() => setOpen(false)}>{t}</a></li>)}
+            {MENU[s].map(([t, h]) => <li key={t}><a href={h[0] === "#" ? base + h : h} aria-current={h === here ? "page" : undefined} onClick={() => setOpen(false)}>{t}</a></li>)}
           </ul>
         ))}
       </nav>
       <div className="nv-end">
         <button type="button" className="nv-more" aria-expanded={open} aria-label={open ? "메뉴 닫기" : "메뉴 열기"} onClick={() => setOpen((o) => !o)}><i /><i /></button>
         <a data-for="guest" className="nv-cta press" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><Apple />앱 받기</a>
-        <a data-for="owner" className="nv-cta press" href="#apply">입점 신청</a>
+        <a data-for="owner" className="nv-cta press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer">입점 바로가기</a>
       </div>
     </header>
   );
@@ -174,7 +175,7 @@ export function Cta({ who, children }: { who: Side; children?: ReactNode }) {
       {who === "guest" ? (
         <a className="nx-btn press" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><Apple />앱 받기</a>
       ) : (
-        <a className="nx-btn press" href="#apply">입점 신청하기</a>
+        <a className="nx-btn press" href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer">입점 바로가기</a>
       )}
       {children}
     </div>

@@ -21,11 +21,23 @@ export const LOGO_MARK = "/brand/patz-mark.svg";
 export const LOGO_WORDMARK = "/brand/patz-wordmark.svg";
 export const LOGO_WORDMARK_WHITE = "/brand/patz-wordmark-white.svg";
 
-// Not decided yet — leave null and every button shows '곧 열려요'. Fill in one place when ready.
-export const PARTNER_SIGNUP_URL: string | null = null;
-// 입점 신청서(components/who/Apply.tsx)를 받을 주소. null이면 어디에도 보내지 않고 준비 중이라고 알려요.
-export const PARTNER_APPLY_ENDPOINT: string | null = null;
+// 파츠 파트너 웹. 모든 '입점 바로가기' 버튼이 여기로 가요.
+export const PARTNER_SIGNUP_URL = "https://partner.patz.kr";
+// Not decided yet — leave null and the button shows '곧 열려요'.
 export const OPEN_CHAT_URL: string | null = null;
+// 파츠 카카오톡 채널의 1:1 채팅 주소.
+export const KAKAO_CHAT_URL = "https://pf.kakao.com/_eJKTX/chat";
+
+// The main page every menu, footer and breadcrumb goes back to.
+// Change to "/" once Q becomes the main page.
+export const HOME_PATH = "/try/q";
+
+// The same public documents the app and the App Store listing link to.
+export const LEGAL_LINKS = [
+  { label: "이용약관", href: "https://plastic-sunscreen-833.notion.site/PATZ-418033c1a76b80d0aabdc78ea5bc4168" },
+  { label: "개인정보 처리방침", href: "https://plastic-sunscreen-833.notion.site/418033c1a76b80189653eae616633583" },
+  { label: "위치기반서비스 이용약관", href: "https://plastic-sunscreen-833.notion.site/418033c1a76b8028b616e763c1318def" },
+];
 
 export const INSTAGRAM_URL = "https://www.instagram.com/patz.kr/";
 

@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
+import ChatHelper from "@/components/site/ChatHelper";
 import SiteFooter from "@/components/site/SiteFooter";
 import Gate from "@/components/who/Gate";
 import Apply from "@/components/who/Apply";
 import { LOGO_WORDMARK_WHITE } from "@/lib/constants";
-import { Team } from "./Every";
 import Faq from "./Faq";
 import { IndexPill, Nav } from "./kit";
 import { Sky } from "./More";
@@ -35,7 +35,7 @@ export default function NextShell({ id, theme, splash, after, faq, guest, owner,
   const v = { "--b0": theme.bg, "--f0": theme.fg, "--ac": theme.ac } as CSSProperties;
   return (
     <div className={`rs nx nx-${id}`} style={v}>
-      <Gate bg={theme.bg} fg={theme.fg} after={after} />
+      <Gate bg={theme.bg} fg={theme.fg} after={after} ask="once" />
       <div className={`spl spl-${id}`} aria-hidden="true">{splash}</div>
       <Nav />
       <main>
@@ -46,8 +46,6 @@ export default function NextShell({ id, theme, splash, after, faq, guest, owner,
         </div>
         <div data-for="guest" data-bg="day"><Faq look={faq} who="guest" /></div>
         <div data-for="owner" data-bg="night"><Faq look={faq} who="owner" /></div>
-        <div data-for="guest" data-bg="day"><Team who="guest" /></div>
-        <div data-for="owner" data-bg="night"><Team who="owner" /></div>
         <div data-for="guest" data-bg={id === "s" ? "night" : "day"}>{end.guest}</div>
         <div data-for="owner" data-bg="night">{end.owner}</div>
         <Sky />
@@ -56,6 +54,7 @@ export default function NextShell({ id, theme, splash, after, faq, guest, owner,
         {children}
       </main>
       <SiteFooter />
+      <ChatHelper />
       <div className="nx-mark" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={LOGO_WORDMARK_WHITE} alt="" />

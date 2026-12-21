@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SubpageShell, { Breadcrumbs, JsonLd } from "@/components/SubpageShell";
 import { GUIDES } from "@/lib/guides";
-import { SITE_URL } from "@/lib/constants";
+import { HOME_PATH, SITE_URL } from "@/lib/constants";
 
 const TITLE = "네일 가이드";
 const DESCRIPTION =
@@ -47,23 +47,23 @@ const jsonLd = {
 
 export default function GuideIndexPage() {
   return (
-    <SubpageShell>
+    <SubpageShell here="/blog">
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ name: "홈", href: "/" }, { name: TITLE }]} />
-      <h1 className="mt-6 text-[30px] font-bold leading-[1.3] tracking-[-0.02em] text-iron-900 md:text-[44px]">
+      <Breadcrumbs items={[{ name: "홈", href: HOME_PATH }, { name: "블로그", href: "/blog" }, { name: TITLE }]} />
+      <h1 className="mt-6 text-[1.875rem] font-bold leading-[1.3] tracking-[-0.02em] text-iron-900 md:text-[2.75rem]">
         {TITLE}
       </h1>
-      <p className="mt-4 break-keep text-[16px] leading-[1.7] text-iron-600 md:text-[18px]">
+      <p className="mt-4 break-keep text-[1rem] leading-[1.7] text-iron-600 md:text-[1.125rem]">
         {DESCRIPTION}
       </p>
       <ul className="mt-10 flex flex-col divide-y divide-iron-200 border-y border-iron-200">
         {GUIDES.map((g) => (
           <li key={g.slug}>
             <Link href={`/guide/${g.slug}`} className="group block py-6">
-              <h2 className="break-keep text-[19px] font-bold leading-[1.4] text-iron-900 group-hover:text-brand-pink md:text-[22px]">
+              <h2 className="break-keep text-[1.1875rem] font-bold leading-[1.4] text-iron-900 group-hover:text-brand-pink md:text-[1.375rem]">
                 {g.title}
               </h2>
-              <p className="mt-2 break-keep text-[15px] leading-[1.6] text-iron-500 md:text-[16px]">
+              <p className="mt-2 break-keep text-[0.9375rem] leading-[1.6] text-iron-500 md:text-[1rem]">
                 {g.description}
               </p>
             </Link>

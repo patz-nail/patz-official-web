@@ -42,17 +42,20 @@ Future nail-only releases require deploying only the nail repository.
 - 글꼴은 모든 페이지가 Pretendard, 자간은 -2%예요. `app/globals.css`에서 한 번에 정하니 컴포넌트에 자간을 따로 쓰지 않아요.
 - 기능 목록은 `components/try/next/Every.tsx`에 있어요. 앱에서 이미 되는 것만 적고, 준비 중인 기능은 ‘곧 지원’을 붙여요. 카카오톡 알림톡은 나오는 날 표시를 떼요. 네이버 예약 자동 연동도 같은 표시예요.
 - **후기는 아직 예시예요.** `lib/reviews.ts`의 글은 지어낸 것이라 화면에 ‘예시’ 표시가 붙어요. 실제 사이트로 내보내기 전에 동의받은 진짜 후기로 바꾸고 `demo`를 지우거나, 섹션을 빼 주세요.
-- 메인의 팀 소개는 `/team`과 같은 `lib/team.ts`를 써요. 한 번만 고치면 둘 다 바뀌어요.
+- 팀 소개는 메인 스크롤에 없고, 상단 메뉴의 ‘팀’을 누르면 `/team`에서 보여요. 팀원 정보는 `lib/team.ts`에서 고쳐요. 블로그, 가이드, 팀, 404는 모두 `components/SubpageShell.tsx`의 같은 메뉴와 하단을 써요.
+- 메뉴와 하단 링크가 돌아가는 메인 주소는 `lib/constants.ts`의 `HOME_PATH` 하나예요. **Q를 정식 메인으로 옮길 때 `"/"`로 바꿔요.**
+- 소식 탭(`/news`)의 글은 `lib/news.ts`에 추가해요. 실제로 있었던 일만 적고, 준비 중인 기능은 날짜를 비워 둬요.
+- 하단의 ‘카카오톡 문의’는 `lib/constants.ts`의 `KAKAO_CHAT_URL`로 연결돼요.
 - 입체 손과 아이콘(`public/3d/*.webp`)은 힉스필드로 만든 같은 재질의 그림이에요. 손 순서는 `More.tsx`의 `ASKS`에 있어요. 새로 만들 때는 배경을 투명하게 뽑아 정사각형 webp로 넣어요.
 - 본판에서는 앱 화면 녹화(`public/videos/app-*.mp4`)를 한 번씩만 써요. 같은 화면이 또 필요하면 `Motion.tsx`의 작은 그림을 써요.
 - 스크롤에 따라 바뀌는 배경색은 `/try/*/page.tsx`의 `data-bg`(day, dawn, dusk, night)로 정해요.
 - 손님과 사장님 화면은 메뉴의 손님 | 사장님 버튼으로 바꿔요(`components/who/WhoToggle.tsx`). 첫 질문 화면과 같은 아이콘(`WhoIcon.tsx`)을 써요.
 - 정산은 "정한 주기(주 또는 월)에 맞춰"라고 써요. 요일은 적지 않아요 (2026-12-20 결정).
-- 입점 신청 양식은 `components/who/Apply.tsx`예요. `#apply`로 가는 링크를 누르면 팝업으로 떠요. 아직 받는 곳이 없어서 아무것도 보내지 않아요.
+- ‘입점 바로가기’ 버튼은 모두 파츠 파트너 웹으로 가요(`lib/constants.ts`의 `PARTNER_SIGNUP_URL`).
+- 떠 있는 문의 도우미는 `components/site/ChatHelper.tsx`예요. AI가 아니라 `lib/faq.ts`의 `keys` 낱말로 답을 찾고, 못 찾으면 카톡 채널로 넘겨요.
+- 새 디자인의 크기는 rem으로 적어요. PC에서는 `app/globals.css`가 전체를 90%로 줄이고, 상단 메뉴와 문의 도우미만 px라서 그대로예요.
 - `main`의 네일 가이드(`/guide`), 팀 소개(`/team`), RSS, SEO 변경을 합쳐 둔 상태예요.
 
 ### 아직 정해야 할 것
 
-- [ ] 입점 신청을 어디로 받을지. 정해지면 `lib/constants.ts`의 `PARTNER_APPLY_ENDPOINT`에 넣기. 이름과 연락처를 받으니 개인정보 처리방침도 함께 확인
 - [ ] `/blog`(글: `lib/blog.ts`)와 `/guide`(글: `lib/guides.ts`)는 역할이 같은 블로그예요. 어느 주소와 디자인으로 합칠지
-- [ ] `/guide`, `/team`은 아직 예전 메뉴와 푸터(`components/Nav.tsx`, `components/Footer.tsx`)를 써요. 새 디자인으로 바꾸기

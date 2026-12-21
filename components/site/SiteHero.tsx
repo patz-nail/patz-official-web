@@ -32,10 +32,12 @@ function Actions({ center }: { center?: boolean }) {
     <div className={`relative mt-8 flex flex-col gap-3 sm:flex-row ${center ? "items-center" : "items-center md:items-start md:justify-start"}`}>
       <MetalDownload />
       <a
-        href={PARTNER_SIGNUP_URL ?? "#partner"}
+        href={PARTNER_SIGNUP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="press inline-flex h-14 items-center rounded-full px-6 text-[16px] font-semibold text-white/85 underline decoration-white/25 underline-offset-[6px] hover:text-white hover:decoration-white"
       >
-        {PARTNER_SIGNUP_URL ? "입점 신청" : "사장님 센터 보기"}
+        입점 바로가기
       </a>
     </div>
   );

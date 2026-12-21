@@ -160,11 +160,6 @@ export function RingsQ({ who }: { who: Side }) {
   );
 }
 
-// The owner side is calmer. One plain sentence between the first screen and the rest.
-export function SayQ({ text }: { text: string }) {
-  return <section className="q-say"><p>{text}</p></section>;
-}
-
 // Every step can be read at once. Pointing at one, or tapping it, shows its screen.
 export function StepsQ({ who }: { who: Side }) {
   const [on, setOn] = useState(0);

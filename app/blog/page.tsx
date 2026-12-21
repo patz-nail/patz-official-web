@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { BlogHeader, PostCard } from "@/components/blog/BlogParts";
-import SiteFooter from "@/components/site/SiteFooter";
+import Link from "next/link";
+import { Frame, JsonLd } from "@/components/SubpageShell";
+import { PostCard } from "@/components/blog/BlogParts";
 import { POSTS, type BlogCategory } from "@/lib/blog";
+import { GUIDES } from "@/lib/guides";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
 
 const TITLE = "파츠 노트 — 네일 고르기 & 네일샵 운영 가이드";
@@ -45,34 +47,30 @@ export default function BlogIndex() {
   };
 
   return (
-    <>
-      <BlogHeader />
-      <main className="mx-auto max-w-[1120px] px-5 pt-14 pb-24 md:px-8 md:pt-20">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <p className="text-[13px] font-bold tracking-[0.12em] text-brand-pink">BLOG</p>
-        <h1 className="mt-3 text-[34px] leading-[1.2] font-bold tracking-[-0.03em] md:text-[48px]">파츠 노트</h1>
-        <p className="mt-4 max-w-[560px] text-[16px] leading-[1.7] text-iron-600" style={{ wordBreak: "keep-all" }}>
-          네일 받기 전에 궁금한 것, 네일샵을 운영하며 막히는 것을 짧고 정확하게 정리해요.
-        </p>
-
-        {GROUPS.map((g) => {
-          const list = POSTS.filter((p) => p.category === g.cat);
-          return (
-            <section key={g.cat} aria-labelledby={`g-${g.cat}`} className="mt-16">
-              <div className="flex items-baseline justify-between border-b border-brand-ink/10 pb-4">
-                <h2 id={`g-${g.cat}`} className="text-[22px] font-bold tracking-[-0.02em]">
-                  {g.title} <span className="ml-1 text-[15px] font-medium text-iron-400">{g.sub}</span>
-                </h2>
-                <span className="text-[14px] text-iron-400">{list.length}개</span>
-              </div>
-              <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                {list.map((p) => <PostCard key={p.slug} post={p} />)}
-              </div>
-            </section>
-          );
-        })}
+    <Frame here="/blog" read>
+      <JsonLd data={jsonLd} />
+      <main className="bl">
+        <header>
+          <h1>파츠 노트</h1>
+          <p>네일 받기 전에 궁금한 것, 네일샵을 운영하며 막히는 것을 짧고 정확하게 정리해요.</p>
+        </header>
+        {GROUPS.map((g) => (
+          <section key={g.cat} data-group={g.cat}>
+            <h2>{g.title}</h2>
+            <p>{g.sub}</p>
+            <div className="bl-grid">
+              {POSTS.filter((p) => p.category === g.cat).map((p, i) => <PostCard key={p.slug} post={p} lead={i === 0} />)}
+            </div>
+          </section>
+        ))}
+        <section>
+          <h2>네일 가이드</h2>
+          <p>네일 종류와 손톱 모양, 용어 정리</p>
+          <ul className="bl-list">
+            {GUIDES.map((g) => <li key={g.slug}><Link href={`/guide/${g.slug}`}>{g.title}</Link></li>)}
+          </ul>
+        </section>
       </main>
-      <SiteFooter />
-    </>
+    </Frame>
   );
 }

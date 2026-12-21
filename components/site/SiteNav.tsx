@@ -89,10 +89,12 @@ export default function SiteNav() {
           <WhoToggle className="md:mr-2" onDone={() => setOpen(false)} />
           <a
             data-for="owner"
-            href={PARTNER_SIGNUP_URL ?? "#apply"}
+            href={PARTNER_SIGNUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`press inline-flex h-11 items-center rounded-full px-5 text-[14px] font-semibold ${dark ? "bg-white text-brand-ink" : "bg-brand-ink text-white"}`}
           >
-            입점 신청
+            입점 바로가기
           </a>
           <a
             data-for="guest"

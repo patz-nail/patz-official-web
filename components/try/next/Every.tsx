@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { TEAM } from "@/lib/team";
 import { REVIEWS } from "@/lib/reviews";
 import { Source } from "./Motion";
 import type { Side } from "./content";
@@ -103,7 +101,7 @@ function Talk() {
 }
 
 // Reviews come from lib/reviews.ts. The invented ones say so until real ones replace them.
-// The row drifts by itself and waits while someone points at it. It is there twice so the loop has no seam.
+// The row always drifts: a pause on hover looked broken, because the pointer rests on it while scrolling. It is there twice so the loop has no seam.
 export function Voices() {
   return (
     <section id="voice-owner" className="vo">
@@ -119,26 +117,6 @@ export function Voices() {
           </li>
         ))}</ul>
       ))}</div>
-    </section>
-  );
-}
-
-// The same people as /team (lib/team.ts), so editing that file updates both.
-// Until there are photos, the app's default avatar fills the frame.
-export function Team({ who }: { who: Side }) {
-  return (
-    <section id={`team-${who}`} className="tm">
-      <h2>파츠를 만드는 사람들</h2>
-      <p>{who === "owner" ? "원장님이 시술에만 집중할 수 있는 앱을 만들고 있어요." : "네일 취향을 찾는 가장 쉬운 방법을 고민하고 있어요."}</p>
-      <ul>{TEAM.map((m) => (
-        <li key={m.name}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div data-photo={!!m.image || undefined}><img src={m.image ?? `/team/avatar-${m.avatar}.svg`} alt={m.image ? `${m.name} 사진` : ""} loading="lazy" /></div>
-          <b>{m.name}{m.role && <em>{m.role}</em>}</b>
-          <span>{m.affiliation}</span>
-        </li>
-      ))}</ul>
-      <Link href="/team" className="press">팀 소개 보기</Link>
     </section>
   );
 }

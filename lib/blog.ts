@@ -16,6 +16,7 @@ export type BlogSection = {
 
 export type BlogPost = {
   slug: string;
+  icon: string; // public/3d/<icon>.webp, the picture on the cover
   title: string;
   description: string; // 검색 결과 설명 (120자 안팎)
   category: BlogCategory;
@@ -35,6 +36,7 @@ export const BLOG_AUTHOR = "파츠 에디터팀";
 const ALL: BlogPost[] = [
   {
     slug: "gel-nail-how-long-it-lasts",
+    icon: "calendar",
     title: "젤네일 유지 기간, 보통 몇 주? 오래 가게 하는 7가지 습관",
     description:
       "젤네일은 보통 2~3주 예쁘게 유지돼요. 손톱이 자라는 속도와 생활 습관에 따라 달라지고, 3~4주가 지나면 들뜸이 생기기 쉬워요. 오래 가게 하는 습관과 다시 받을 때를 정리했어요.",
@@ -93,6 +95,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "gel-removal-other-shop",
+    icon: "chat",
     title: "타샵 젤 제거, 왜 추가금이 붙을까? 예약 전에 꼭 알려야 하는 이유",
     description:
       "다른 샵에서 받은 젤은 어떤 제품을 썼는지 몰라서 제거에 시간이 더 들고, 그래서 추가금이 붙는 경우가 많아요. 자샵 제거와의 차이, 예약할 때 알려야 하는 이유를 정리했어요.",
@@ -142,6 +145,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "nail-booking-with-photo",
+    icon: "hand-syrup",
     title: "원하는 네일 사진으로 예약하는 법: 금액을 정확히 듣는 사진 고르기",
     description:
       "인스타에서 본 네일을 그대로 받고 싶다면 사진으로 예약 요청을 보내면 돼요. 샵이 사진을 보고 금액과 시간을 알려 주는데, 어떤 사진을 보내야 정확한지 정리했어요.",
@@ -192,6 +196,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "nail-deposit-refund",
+    icon: "check",
     hidden: true,
     title: "네일샵 예약금, 언제 돌려받을 수 있을까? 취소·노쇼 기준 정리",
     description:
@@ -243,6 +248,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "nail-types-explained",
+    icon: "hand-chrome",
     title: "네일 종류 한 번에 정리: 원컬러·프렌치·그라데이션·자석젤 차이",
     description:
       "네일샵 메뉴판에 나오는 원컬러, 프렌치, 그라데이션, 자석젤, 아트가 무엇이 다른지, 어떤 분께 맞는지 한눈에 정리했어요.",
@@ -291,6 +297,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "find-my-nail-taste",
+    icon: "search",
     title: "내 취향 네일 찾는 법: 저장한 사진으로 무드 정리하는 3단계",
     description:
       "마음에 드는 네일은 많은데 막상 고르려면 어렵다면, 저장한 사진을 무드별로 묶어 보세요. 내 취향을 찾는 3단계와 무드별 추천 디자인을 정리했어요.",
@@ -335,6 +342,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "nail-shop-reduce-no-show",
+    icon: "bell",
     hidden: true,
     title: "네일샵 노쇼 줄이는 법: 예약금·선결제·전날 알림 비교",
     description:
@@ -385,6 +393,7 @@ const ALL: BlogPost[] = [
   },
   {
     slug: "one-person-nail-shop-booking",
+    icon: "form",
     title: "1인 네일샵 예약 관리: 전화·카톡·DM 예약을 한곳에 모으는 법",
     description:
       "혼자 운영하는 네일샵은 시술 중에 예약 연락을 받기 어려워요. 전화·카톡·인스타 DM 예약을 한 스케줄표에 모으고, 겹치기 예약을 막는 방법을 정리했어요.",
