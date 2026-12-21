@@ -14,7 +14,7 @@ export const LOGO_NAV_MARK = "/4x/Vector.svg";
 
 // One-line description reused across metadata + structured data.
 export const SITE_DESCRIPTION =
-  "파츠는 손님이 취향에 맞는 네일 디자인을 고르고 가까운 네일샵에 예약을 요청하면, 샵이 그 예약을 승인 & 결제 & 정산까지 한 곳에서 처리하는 네일 플랫폼이에요.";
+  "파츠는 취향에 맞는 네일 디자인을 찾고 가까운 네일샵에 예약을 요청하는 서비스입니다. 네일샵은 예약 승인부터 일정, 정산까지 관리할 수 있습니다.";
 
 // New brand logo (Figma '로고' page → '최종' & '최종글씨').
 export const LOGO_MARK = "/brand/patz-mark.svg";

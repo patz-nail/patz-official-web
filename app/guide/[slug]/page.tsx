@@ -197,10 +197,10 @@ export default async function GuidePage({ params }: Props) {
 
         <aside className="mt-14 rounded-2xl bg-brand-ink p-6 text-white md:p-8">
           <p className="break-keep text-[1.125rem] font-bold md:text-[1.375rem]">
-            내 취향 네일, 파츠에서 찾아보세요
+            취향에 맞는 네일, 파츠에서 찾아보세요
           </p>
           <p className="mt-2 break-keep text-[0.9375rem] leading-[1.6] text-cool-300 md:text-[1rem]">
-            취향 기반 디자인 추천부터 집 앞 네일샵까지, 무료로 시작할 수 있어요.
+            디자인 추천과 주변 네일샵 검색을 무료로 이용할 수 있어요.
           </p>
           <a
             href={APP_STORE_URL}

@@ -44,8 +44,8 @@ export function HeroQ({ who }: { who: Side }) {
     <section id={who === "guest" ? "top" : "partner"} data-tone="light" className="q-hero">
       <Flow c={SKY[who]} />
       <div className="q-hero-in">
-        <Glow as="h1" text={who === "guest" ? "사진만 모으던 네일,\n이제 예약해요" : "예약은 파츠가,\n시술은 원장님이"} />
-        <p>{who === "guest" ? "좋아하는 디자인을 고르면, 그 네일을 하는 가까운 샵까지 이어져요." : "요청부터 일정, 상품, 정산까지 한 앱에서 끝나요."}</p>
+        <Glow as="h1" text={who === "guest" ? "마음에 드는 네일,\n사진 보고 예약하세요" : "네일샵 예약 관리,\n파츠 하나로"} />
+        <p>{who === "guest" ? "디자인을 고르면 그 네일을 하는 가까운 샵을 보여 드려요. 예약 요청도 앱에서 보낼 수 있어요." : "예약 요청부터 일정, 상품, 정산까지 관리하세요."}</p>
         <Cta who={who} />
       </div>
       <Lying who={who} />
@@ -145,7 +145,7 @@ export function RingsQ({ who }: { who: Side }) {
           ))}
         </div>
         <div className="q-steps">
-          <h2>{who === "guest" ? <>네일을 고르고<br />시간만 보내면 돼요</> : "매일 하던 일을 맡겨 두세요"}</h2>
+          <h2>{who === "guest" ? <>디자인 찾기부터<br />예약 요청까지</> : "예약 승인부터 정산까지"}</h2>
           <ol>
             {steps.map((s, i) => (
               <li key={s.k} data-on={i === on || undefined}>
@@ -166,7 +166,7 @@ export function StepsQ({ who }: { who: Side }) {
   const steps = STEPS[who];
   return (
     <section id={who === "guest" ? "guest" : "feat"} className="q-how">
-      <h2>{who === "guest" ? <>네일을 고르고<br />시간만 보내면 돼요</> : <>매일 하던 일은<br />파츠에 맡겨 두세요</>}</h2>
+      <h2>{who === "guest" ? <>디자인 찾기부터<br />예약 요청까지</> : <>예약 승인부터<br />정산까지</>}</h2>
       <ol>{steps.map((s, i) => (
         <li key={s.k} data-on={i === on || undefined}>
           <button type="button" aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>
@@ -185,7 +185,7 @@ export function EndQ({ who }: { who: Side }) {
     <section ref={ref} className="q-end">
       <Flow c={HUES[who]} />
       <AppIcon />
-      <h2>{who === "guest" ? "저장해 둔 그 네일," : "다음 예약부터,"} <em>{who === "guest" ? "오늘 예약해요" : "파츠가 받을게요"}</em></h2>
+      <h2>{who === "guest" ? "받고 싶은 네일," : "네일샵 예약 관리,"} <em>{who === "guest" ? "파츠에서 찾아보세요" : "파츠로 시작하세요"}</em></h2>
       <Cta who={who} />
     </section>
   );

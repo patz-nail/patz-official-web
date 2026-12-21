@@ -1,6 +1,6 @@
 /* Candidates Q–T. Splashes are CSS only, so a page never stays covered if a script fails. */
 .nx { --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1); --px: clamp(1.25rem, 4vw, 4rem); }
-.nx h2 { font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.nx h2 { font-weight: 700; line-height: 1.1; text-wrap: balance; } .nx :is(p, dd, li) { text-wrap: pretty; } .nx h3 { text-wrap: balance; }
 .nx-btn { display: inline-flex; align-items: center; min-height: 3.375rem; padding: 0 1.625rem; border-radius: 0.75rem; background: var(--fg); color: var(--bg); font-size: 1.0625rem; font-weight: 600; }
 .nx-icon { width: 6.75rem; height: 6.75rem; border-radius: 1.5rem; }
 

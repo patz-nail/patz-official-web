@@ -6,8 +6,8 @@ import { POSTS, type BlogCategory } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
 
-const TITLE = "파츠 노트 — 네일 고르기 & 네일샵 운영 가이드";
-const DESC = "젤네일 유지 기간, 타샵 제거, 사진으로 예약하기처럼 네일 받기 전에 궁금한 것과, 예약 관리처럼 네일샵 운영에 필요한 것을 정리한 파츠 블로그예요.";
+const TITLE = "파츠 노트 | 네일 정보와 네일샵 운영";
+const DESC = "젤네일 유지 기간, 타샵 제거, 사진 예약 방법과 네일샵 예약 관리 방법을 소개하는 파츠 블로그예요.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -52,7 +52,7 @@ export default function BlogIndex() {
       <main className="bl">
         <header>
           <h1>파츠 노트</h1>
-          <p>네일 받기 전에 궁금한 것, 네일샵을 운영하며 막히는 것을 짧고 정확하게 정리해요.</p>
+          <p>네일 받기 전에 알아 둘 내용과 네일샵 운영 방법을 소개해요.</p>
         </header>
         {GROUPS.map((g) => (
           <section key={g.cat} data-group={g.cat}>

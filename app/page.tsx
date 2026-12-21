@@ -72,7 +72,7 @@ const jsonLd = {
       name: "파츠 사장님 센터",
       serviceType: "네일샵 예약 관리",
       description:
-        "네일샵이 예약 요청 승인, 스케줄, 상품 관리, 정산을 한 곳에서 처리하는 서비스예요.",
+        "네일샵이 예약 승인, 일정, 상품, 정산을 관리하는 서비스입니다.",
       areaServed: { "@type": "City", name: "서울" },
       provider: { "@id": `${SITE_URL}/#organization` },
       url: `${SITE_URL}/#partner`,
@@ -103,18 +103,18 @@ export default function Home() {
       splash={<SplashQ />}
       after={1.65}
       index={{
-        guest: [["top", "처음"], ["guest", "이용 방법"], ["ask", "예약 요청"], ["versus-guest", "달라지는 점"], ["know", "가기 전에"], ["all-guest", "기능"], ["faq", "질문"]],
-        owner: [["partner", "처음"], ["voice-owner", "후기"], ["feat", "이용 방법"], ["flow", "예약 흐름"], ["gather", "예약 모으기"], ["versus-owner", "달라지는 점"], ["all-owner", "기능"], ["fit", "우리 샵에 맞을까"], ["join", "입점 방법"], ["faq-owner", "질문"]],
+        guest: [["top", "처음"], ["guest", "이용 방법"], ["ask", "예약 요청"], ["versus-guest", "달라지는 점"], ["know", "가기 전에 확인"], ["all-guest", "기능"], ["faq", "질문"]],
+        owner: [["partner", "처음"], ["voice-owner", "후기"], ["feat", "이용 방법"], ["flow", "예약 흐름"], ["gather", "예약 모으기"], ["versus-owner", "달라지는 점"], ["all-owner", "기능"], ["fit", "활용 방법"], ["join", "입점 안내"], ["faq-owner", "질문"]],
       }}
       guest={<>
-        <div data-bg="day"><HeroQ who="guest" /><FillQ text="예쁜 네일을 저장해 두고도 어느 샵에서 하는지 몰라 미뤘다면, 이제 사진에서 바로 예약하세요." /></div>
+        <div data-bg="day"><HeroQ who="guest" /><FillQ text="저장해 둔 네일 사진, 어느 샵에서 하는지 몰라서 못 받은 적 있으시죠? 파츠에서는 디자인마다 그 네일을 하는 샵을 볼 수 있어요." /></div>
         <div data-bg="dawn"><Fold who="guest" /></div>
         <div data-bg="day"><RingsQ who="guest" /></div>
         <div data-bg="dawn"><Ask /><Versus who="guest" /></div>
         <div data-bg="day"><Know /><Every who="guest" /></div>
       </>}
       owner={<>
-        <div data-bg="night"><HeroQ who="owner" /><Voices /><FillQ text="시술하다 말고 답장하지 않아도 돼요. 예약 요청과 일정, 매출까지 파츠가 한곳에 정리해 둘게요." /></div>
+        <div data-bg="night"><HeroQ who="owner" /><Voices /><FillQ text="시술 중에 오는 예약 문의에 바로 답하기는 어렵습니다. 파츠로 받은 예약 요청은 시술을 마친 뒤에 확인하고 승인하세요. 승인한 예약은 일정에 바로 등록됩니다." /></div>
         <div data-bg="dusk"><Fold who="owner" /></div>
         <div data-bg="night"><StepsQ who="owner" /><Stream /></div>
         <div data-bg="dusk"><Gather /></div>

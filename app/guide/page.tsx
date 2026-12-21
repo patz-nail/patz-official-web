@@ -6,7 +6,7 @@ import { HOME_PATH, SITE_URL } from "@/lib/constants";
 
 const TITLE = "네일 가이드";
 const DESCRIPTION =
-  "젤네일, 프렌치, 마블, 오로라 네일의 특징부터 손톱 모양 고르는 법, 네일 용어, 실패 없는 네일샵 선택 체크리스트까지. 파츠가 정리한 네일 가이드예요.";
+  "젤네일, 프렌치, 마블, 오로라 네일의 특징과 손톱 모양 고르는 법, 네일 용어, 네일샵 선택 체크리스트를 소개해요.";
 
 export const metadata: Metadata = {
   title: TITLE,

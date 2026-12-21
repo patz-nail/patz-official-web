@@ -50,6 +50,7 @@ Future nail-only releases require deploying only the nail repository.
 - 본판에서는 앱 화면 녹화(`public/videos/app-*.mp4`)를 한 번씩만 써요. 같은 화면이 또 필요하면 `Motion.tsx`의 작은 그림을 써요.
 - 스크롤에 따라 바뀌는 배경색은 `app/page.tsx`의 `data-bg`(day, dawn, dusk, night)로 정해요.
 - 손님과 사장님 화면은 메뉴의 손님 | 사장님 버튼으로 바꿔요(`components/who/WhoToggle.tsx`). 첫 질문 화면과 같은 아이콘(`WhoIcon.tsx`)을 써요.
+- 말투: 손님 화면과 블로그 글은 ‘~해요’, 사장님 화면과 팀, 소식은 ‘~합니다’로 써요. 제목은 ‘다른 시간 제안’처럼 내용을 그대로 말하는 짧은 말로 써요. ‘A는 파츠가, B는 원장님이’ 같은 대구, ‘저절로’, ‘~만 하면 끝’, ‘한눈에’ 같은 말은 쓰지 않아요 (2026-12-22 결정).
 - 정산은 "정한 주기(주 또는 월)에 맞춰"라고 써요. 요일은 적지 않아요 (2026-12-20 결정).
 - ‘입점 바로가기’ 버튼은 모두 파츠 파트너 웹으로 가요(`lib/constants.ts`의 `PARTNER_SIGNUP_URL`).
 - 떠 있는 문의 도우미는 `components/site/ChatHelper.tsx`예요. AI가 아니라 `lib/faq.ts`의 `keys` 낱말로 답을 찾고, 못 찾으면 카톡 채널로 넘겨요.

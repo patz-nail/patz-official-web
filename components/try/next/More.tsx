@@ -16,8 +16,8 @@ export function Fold({ who }: { who: Side }) {
     <section ref={ref} className="mf">
       <div className="mf-pin">
         <h2>
-          <span>{g ? "예약 한 번에 오가던 대화가" : "손님마다 반복하던 대화가"}</span>
-          <span>{g ? "요청 한 장으로 끝나요" : "요청 한 장으로 들어와요"}</span>
+          <span>{g ? "여러 번 주고받던 메시지를" : "손님마다 반복하던 문의를"}</span>
+          <span>{g ? "예약 요청 한 번으로" : "예약 요청 한 건으로"}</span>
         </h2>
         <div className="mf-stage">
           <ul aria-label="DM으로 예약할 때의 대화 예시">
@@ -61,7 +61,7 @@ export function Ask() {
             <span>{word("w")} {word("p")}에서</span>
             <span>받고 싶어요</span>
           </p>
-          <small>머릿속에 있는 그대로 고르면, 그게 곧 예약 요청이에요.</small>
+          <small>원하는 디자인과 지역을 고르고, 가능한 시간으로 예약을 요청하세요.</small>
           <div className="mk-dots" role="group" aria-label="다른 예시 보기">{ASKS.map((a, i) => <button key={i} type="button" aria-label={`${a.c} ${a.s}`} aria-current={i === on || undefined} onClick={() => go(i)} />)}</div>
         </div>
         <div className="mk-hand" aria-hidden="true">
@@ -85,10 +85,10 @@ export function Ask() {
 const COURSE = "M 600 0 C 600 240 960 260 960 560 S 240 880 240 1200 S 960 1520 960 1840 S 600 2160 600 2220";
 const STAGE = ["요청 도착", "승인 완료", "달력에 저장", "방문 완료", "정산 예정"];
 const FLOW: { v: Drawing; t: string; b: string }[] = [
-  { v: "request", t: "되는 시간만 고르세요", b: "디자인과 희망 시간이 함께 와요. 하나만 골라 승인하면 손님에게 알림이 가요." },
-  { v: "month", t: "달력은 저절로 채워져요", b: "승인한 예약이 바로 들어가고, 그 시간은 다른 손님에게 보이지 않아요." },
-  { v: "prep", t: "준비할 것만 확인하세요", b: "고른 상품과 추가 옵션, 손님 메모가 예약 하나에 모여 있어요." },
-  { v: "payout", t: "정산도 알아서 끝나요", b: "주마다나 달마다, 정한 주기에 맞춰 들어와요. 매출은 따로 적지 않아도 정리돼요." },
+  { v: "request", t: "예약 요청 확인", b: "손님이 고른 디자인과 희망 시간을 보고 승인합니다. 승인하면 손님에게 알림이 갑니다." },
+  { v: "month", t: "일정 자동 등록", b: "승인한 예약은 달력에 등록되고, 다른 손님은 그 시간을 선택할 수 없습니다." },
+  { v: "prep", t: "시술 전 확인", b: "예약 상세에서 상품과 추가 옵션, 손님 메모를 볼 수 있습니다." },
+  { v: "payout", t: "방문 후 정산", b: "주 단위나 월 단위로 정한 주기에 맞춰 입금되고, 매출은 자동으로 집계됩니다." },
 ];
 export function Stream() {
   const line = useRef<SVGPathElement>(null);
@@ -106,7 +106,7 @@ export function Stream() {
   });
   return (
     <section ref={ref} id="flow" className="ms">
-      <h2>승인만 하세요,<br />나머지는 파츠가 정리해요</h2>
+      <h2>예약 요청이 들어오면<br />이렇게 진행됩니다</h2>
       <div className="ms-run">
         <div className="ms-line" aria-hidden="true">
           {[0, 1].map((i) => <svg key={i} viewBox="0 0 1200 2600" preserveAspectRatio="none"><path ref={i ? line : undefined} d={COURSE} /></svg>)}
@@ -126,16 +126,16 @@ const DUST = Array.from({ length: 90 }, (_, i) => {
   return { x: +(Math.cos(a) * r).toFixed(2), y: +(Math.sin(a) * r * 0.85).toFixed(2), s: i % 9 === 0 ? 30 : 5 + ((i * 7) % 12), i };
 }).filter((d) => d.x > -18 || Math.abs(d.y) > 13); // none over the heading
 const GAINS = [
-  { k: "chat", t: "경로만 고르면 끝", b: "전화나 DM 예약도 바로 넣어요" },
-  { k: "calendar", t: "시간이 겹치지 않아요", b: "찬 시간은 손님에게 안 보여요" },
-  { k: "people", t: "담당자별로 나눠 봐요", b: "누구 예약인지 바로 알아요" },
+  { k: "chat", t: "외부 예약 등록", b: "전화나 DM 예약도 함께 관리" },
+  { k: "calendar", t: "중복 예약 방지", b: "예약된 시간은 선택 불가" },
+  { k: "people", t: "담당자별 일정", b: "담당자마다 예약 구분" },
 ];
 export function Gather() {
   const ref = useScrub();
   return (
     <section ref={ref} id="gather" className="mg">
       <div className="mg-pin">
-        <h2><span>흩어진 예약을</span><span>한곳에 모아요</span></h2>
+        <h2><span>모든 예약을</span><span>한 달력에서</span></h2>
         <div className="mg-sky" aria-hidden="true">
           {DUST.map((d) => <i key={d.i} data-big={d.i % 9 === 0 || undefined} style={css({ "--x": d.x, "--y": d.y, "--s": `${d.s}px`, "--i": d.i })} />)}
           {FROM.map(([x, y], i) => <b key={i} style={css({ "--x": x, "--y": y, "--i": i })}><Source i={i} /></b>)}
@@ -160,9 +160,9 @@ export function Versus({ who }: { who: Side }) {
   const ref = useSeen<HTMLElement>(0.35);
   return (
     <section ref={ref} id={`versus-${who}`} className="mv">
-      <h2>{who === "guest" ? "같은 네일을 예약해도 이만큼 달라요" : "같은 하루도 이만큼 가벼워져요"}</h2>
+      <h2>{who === "guest" ? "파츠로 예약하면 달라지는 점" : "파츠를 쓰면 달라지는 점"}</h2>
       <table>
-        <thead><tr><td /><th scope="col">지금까지</th><th scope="col">파츠에서</th></tr></thead>
+        <thead><tr><td /><th scope="col">기존</th><th scope="col">파츠</th></tr></thead>
         <tbody>{VERSUS[who].map((v, i) => <tr key={v.k} style={css({ "--i": i })}><th scope="row">{v.k}</th><td><span>{v.old}</span></td><td>{v.now}</td></tr>)}</tbody>
       </table>
     </section>
@@ -173,15 +173,15 @@ export function Versus({ who }: { who: Side }) {
 export function Know() {
   return (
     <section id="know" className="mn">
-      <h2>가기 전에<br />다 알고 가요</h2>
+      <h2>가기 전에<br />미리 확인하세요</h2>
       <div className="mn-grid">
         <article>
-          <h3>샵마다 무엇을 하는지</h3><p>올려 둔 상품과 걸리는 시간, 리뷰를 보고 골라요.</p>
+          <h3>샵 정보와 리뷰</h3><p>샵에서 하는 디자인과 걸리는 시간, 리뷰를 볼 수 있어요.</p>
           <Movie name="shop" alt="상품과 걸리는 시간, 디자인이 모여 있는 샵 화면" />
         </article>
         <article>
           <Movie name="chat" alt="샵과 사진을 주고받으며 색을 맞추는 채팅 화면" />
-          <h3>내가 원하는 대로 되는지</h3><p>색이나 모양은 앱 채팅으로 샵에 바로 물어봐요.</p>
+          <h3>샵과 채팅</h3><p>색이나 모양이 궁금하면 채팅으로 샵에 물어보세요.</p>
         </article>
       </div>
     </section>
@@ -190,16 +190,16 @@ export function Know() {
 
 // Three kinds of shop; opening one shows how PATZ fits it.
 const FIT: { k: string; t: string; b: string; v: Drawing }[] = [
-  { k: "혼자 하는 샵", t: "시술 중에는 손이 하나도 없으니까", b: "들어온 요청은 모아 두고, 손님 한 분이 끝난 뒤에 몰아서 승인하세요. 요청마다 답해야 할 시간이 함께 보여서 놓치지 않아요.", v: "queue" },
-  { k: "담당자가 여럿인 샵", t: "누구 예약인지 헷갈리면 안 되니까", b: "담당자별로 일정을 나눠 보고, 손님도 원하는 담당자를 골라 요청해요.", v: "team" },
-  { k: "DM 예약이 많은 샵", t: "DM 손님도 놓칠 수 없으니까", b: "DM으로 받은 예약도 같은 달력에 넣을 수 있어서, 파츠 예약과 겹치지 않아요.", v: "dm" },
+  { k: "1인 샵", t: "시술 중에는 손이 하나도 없으니까", b: "시술을 마친 뒤에 들어온 요청을 한 번에 승인할 수 있습니다. 요청마다 언제까지 답해야 하는지 표시됩니다.", v: "queue" },
+  { k: "담당자가 여럿인 샵", t: "누구 예약인지 헷갈리면 안 되니까", b: "담당자별로 일정을 볼 수 있습니다. 손님도 원하는 담당자를 골라 예약을 요청합니다.", v: "team" },
+  { k: "DM 예약이 많은 샵", t: "DM 손님도 놓칠 수 없으니까", b: "DM으로 받은 예약을 달력에 등록해 두면 파츠 예약과 시간이 겹치지 않습니다.", v: "dm" },
 ];
 export function Fit() {
   const [on, setOn] = useState(0);
   const f = FIT[on];
   return (
     <section id="fit" className="mi">
-      <h2>우리 샵에도 맞을까요?</h2>
+      <h2>샵 유형별 활용 방법</h2>
       <div className="mi-tabs" role="group" aria-label="샵 종류">{FIT.map((x, i) => <button key={x.k} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{x.k}</button>)}</div>
       <div className="mi-body" aria-live="polite">
         <div key={f.k}><h3>{f.t}</h3><p>{f.b}</p></div>

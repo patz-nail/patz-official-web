@@ -65,7 +65,7 @@ export default function SiteFooter() {
               <img src={LOGO_WORDMARK_WHITE} alt="PATZ" className="h-5 w-auto" />
             </Link>
             <p className="mt-4 max-w-[17.5rem] text-[0.875rem] leading-[1.7] break-keep text-white/55">
-              네일 취향이 예약이 되는 곳
+              네일 디자인 추천, 네일샵 예약
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default function SiteFooter() {
                         </a>
                       ) : (
                         <span className="text-white/35">
-                          {l.label} <span className="text-[0.75rem]">(곧 열려요)</span>
+                          {l.label} <span className="text-[0.75rem]">(준비 중)</span>
                         </span>
                       )}
                     </li>

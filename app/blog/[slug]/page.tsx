@@ -142,8 +142,8 @@ export default async function PostPage({ params }: Props) {
 
           <aside className="bp-cta">
             <div>
-              <b>{forPartner ? "예약 받기부터 정산까지, 파츠 하나로" : "내 취향 네일, 파츠에서 찾고 바로 예약 요청해요"}</b>
-              <p>{forPartner ? "사업자등록번호와 미용업 신고증이면 신청할 수 있어요." : "앱은 무료예요. 취향을 고르면 비슷한 디자인을 추천해 줘요."}</p>
+              <b>{forPartner ? "네일샵 예약 관리, 파츠 하나로" : "취향에 맞는 네일, 파츠에서 찾아보세요"}</b>
+              <p>{forPartner ? "사업자등록번호와 미용업 신고증을 준비해 신청해 주세요." : "좋아하는 디자인을 고르면 비슷한 네일을 추천해 드려요. 앱은 무료예요."}</p>
             </div>
             {forPartner ? <a href={PARTNER_SIGNUP_URL} target="_blank" rel="noopener noreferrer">입점 바로가기</a> : <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">앱 받기</a>}
           </aside>
@@ -151,7 +151,7 @@ export default async function PostPage({ params }: Props) {
 
         <div className="bl is-more">
           <section>
-            <h2>함께 읽으면 좋은 글</h2>
+            <h2>관련 글</h2>
             <div className="bl-grid">{relatedPosts(post).map((p) => <PostCard key={p.slug} post={p} />)}</div>
           </section>
         </div>

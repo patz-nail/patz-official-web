@@ -5,7 +5,7 @@ import { INSTAGRAM_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { NEWS } from "@/lib/news";
 
 const TITLE = "소식";
-const DESCRIPTION = "파츠 앱의 새 기능과 업데이트, 네일 취향 테스트까지 파츠의 새 소식을 모았어요.";
+const DESCRIPTION = "파츠 앱의 새 기능과 업데이트 소식, 네일 취향 테스트를 안내합니다.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -34,14 +34,14 @@ export default function NewsPage() {
       <main className="bl nw">
         <header>
           <h1>파츠 소식</h1>
-          <p>새로 나온 기능과 업데이트, 가볍게 해 보는 테스트를 여기에서 알려 드려요.</p>
+          <p>파츠의 새 기능과 업데이트 소식을 전해 드립니다.</p>
         </header>
 
         {/* The quiz is its own project, served under /nail-mbti (see next.config.ts). */}
         <a className="nw-test" href="/nail-mbti">
           <div>
             <h2>네일로 알아보는<br />내 취향 테스트</h2>
-            <p>마음에 드는 네일을 고르다 보면 멘헤라력과 모에력이 나와요. 2분이면 끝나요.</p>
+            <p>마음에 드는 네일을 고르면 멘헤라력과 모에력을 알려 드려요. 2분 정도 걸려요.</p>
             <span>테스트 시작하기</span>
           </div>
           <div className="nw-hands" aria-hidden="true">
@@ -68,7 +68,7 @@ export default function NewsPage() {
               </li>
             ))}
           </ul>
-          <p className="nw-more">더 자주 올라오는 이야기는 <a href={INSTAGRAM_URL} {...out(INSTAGRAM_URL)}>인스타그램</a>에서 볼 수 있어요.</p>
+          <p className="nw-more">더 많은 소식은 <a href={INSTAGRAM_URL} {...out(INSTAGRAM_URL)}>인스타그램</a>에서 확인하세요.</p>
         </section>
       </main>
     </Frame>

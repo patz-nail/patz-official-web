@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
 
-const TITLE = "파츠 PATZ — 내 취향 네일 찾기 & 네일샵 예약 관리";
+const TITLE = "파츠(PATZ) | 네일 디자인 추천, 네일샵 예약";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

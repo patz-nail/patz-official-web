@@ -16,7 +16,7 @@ const answer = (q: string, owner: boolean): Msg => {
   const flat = q.toLowerCase();
   const list = owner ? [...PARTNER_FAQ, ...GUEST_FAQ] : [...GUEST_FAQ, ...PARTNER_FAQ];
   const best = list.map((f) => ({ f, n: f.keys.filter((k) => flat.includes(k.toLowerCase())).length })).sort((a, b) => b.n - a.n)[0];
-  if (HUMAN.test(q) || !best.n) return { text: "이건 파츠 팀이 직접 답해 드릴게요. 아래 버튼을 누르면 적은 내용이 복사되고 카톡이 열려요. 채팅창에 붙여 넣어 보내 주세요.", ask: q };
+  if (HUMAN.test(q) || !best.n) return { text: "담당자가 카톡으로 답변해 드립니다. 아래 버튼을 누르면 문의 내용이 복사되고 카톡이 열립니다. 채팅창에 붙여 넣어 보내 주세요.", ask: q };
   return { text: best.f.a, ask: q };
 };
 
@@ -77,17 +77,17 @@ export default function ChatHelper() {
         <section className="ch-box" role="dialog" aria-label="파츠 문의 도우미">
           <header>
             <Bot />
-            <div><b>파츠 도우미</b><span>자주 묻는 질문에 바로 답해요</span></div>
+            <div><b>파츠 도우미</b><span>자주 묻는 질문 안내</span></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="닫기"><i /><i /></button>
           </header>
           <div ref={end} className="ch-log" aria-live="polite">
-            <p>{owner ? "안녕하세요, 원장님! 입점이나 예약 관리에 대해 궁금한 걸 물어보세요." : "안녕하세요! 파츠에 대해 궁금한 걸 물어보세요."}</p>
+            <p>{owner ? "안녕하세요, 파츠입니다. 입점이나 예약 관리에 대해 궁금한 점을 선택하거나 입력해 주세요." : "안녕하세요, 파츠입니다. 궁금한 점을 선택하거나 입력해 주세요."}</p>
             {log.map((m, i) => (
               <div key={i} data-me={m.me || undefined}>
                 <p>{m.text}</p>
                 {m.ask && (
                   <a href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer" onClick={() => kakao(m.ask)}>
-                    {copied && i === log.length - 1 ? "복사했어요. 카톡에 붙여 넣어 주세요" : "카톡으로 물어보기"}
+                    {copied && i === log.length - 1 ? "복사되었습니다. 카톡에 붙여 넣어 주세요" : "카톡으로 문의하기"}
                   </a>
                 )}
               </div>
@@ -95,7 +95,7 @@ export default function ChatHelper() {
             <ul>{left.map((f) => <li key={f.q}><button type="button" onClick={() => say(f.q, { text: f.a })}>{f.q}</button></li>)}</ul>
           </div>
           <form onSubmit={send}>
-            <input ref={field} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="궁금한 걸 적어 주세요" aria-label="문의 내용" enterKeyHint="send" />
+            <input ref={field} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="문의 내용을 입력해 주세요" aria-label="문의 내용" enterKeyHint="send" />
             <button type="submit" disabled={!text.trim()}>보내기</button>
           </form>
           <footer>
@@ -105,7 +105,7 @@ export default function ChatHelper() {
         </section>
       )}
       <button ref={opener} type="button" className="ch-open" aria-expanded={open} aria-label={open ? "문의 창 닫기" : "문의하기"} onClick={() => setOpen((o) => !o)}>
-        <span>{owner ? "입점, 무엇이든 물어보세요" : "궁금한 거 있으세요?"}</span>
+        <span>{owner ? "입점이 궁금하신가요?" : "궁금한 점이 있으신가요?"}</span>
         <Bot />
       </button>
     </div>

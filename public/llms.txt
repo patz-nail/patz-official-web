@@ -1,6 +1,6 @@
 # PATZ (파츠)
 
-> 파츠(PATZ)는 손님이 취향에 맞는 네일 디자인을 고르고 가까운 네일샵에 예약을 요청하면, 샵이 그 예약을 승인 & 결제 & 정산까지 한 곳에서 처리하는 네일 플랫폼입니다. 손님용 iOS 앱과 네일샵용 '사장님 센터'가 있습니다.
+> 파츠(PATZ)는 취향에 맞는 네일 디자인을 찾고 가까운 네일샵에 예약을 요청하는 서비스입니다. 네일샵은 예약 승인부터 일정, 정산까지 관리할 수 있습니다. 손님용 iOS 앱과 네일샵용 '사장님 센터'가 있습니다.
 
 ## 개요
 
@@ -21,9 +21,9 @@
 ## 사장님 센터 (네일샵용)
 
 - **예약 받기**: 손님이 희망 시간을 3개까지 보내면 원장님이 하나를 골라 승인. 시간이 안 맞으면 다른 시간을 제안. 새 요청은 문자로 알림.
-- **스케줄**: 전화 & 카톡 & 인스타 DM 예약을 외부 예약으로 넣으면 한 달력에 모이고, 그 시간은 손님 화면에 뜨지 않음.
-- **상품 관리**: 디자인마다 사진 & 가격 & 걸리는 시간 & 추가 옵션을 등록.
-- **정산**: 손님이 미리 낸 금액을 파츠가 보관했다가 방문이 끝나면 원장님이 정한 주기(주 또는 월)에 맞춰 정산. 기간별 & 상품별 & 요일별 매출 확인.
+- **스케줄**: 전화, 카톡, 인스타 DM 예약을 외부 예약으로 넣으면 한 달력에 모이고, 그 시간은 손님 화면에 뜨지 않음.
+- **상품 관리**: 디자인마다 사진, 가격, 걸리는 시간, 추가 옵션을 등록.
+- **정산**: 손님이 미리 낸 금액을 파츠가 보관했다가 방문이 끝나면 원장님이 정한 주기(주 또는 월)에 맞춰 정산. 기간별, 상품별, 요일별 매출 확인.
 - **입점 준비물**: 사업자등록번호와 미용업 신고증. 앱에서 신청하고 운영자 심사를 거침.
 
 ## 자주 묻는 질문
@@ -35,13 +35,13 @@
 
 ## 네일 가이드
 
-- [젤네일이란? 일반 매니큐어와 차이, 유지 기간과 관리법](https://patz.kr/guide/gel-nail)
+- [젤네일 유지 기간과 관리 방법, 일반 매니큐어와의 차이](https://patz.kr/guide/gel-nail)
 - [프렌치 네일 종류와 디자인 고르는 법](https://patz.kr/guide/french-nail)
-- [마블 네일이란? 분위기별 컬러 조합 추천](https://patz.kr/guide/marble-nail)
-- [오로라 네일이란? 빛에 따라 색이 바뀌는 네일](https://patz.kr/guide/aurora-nail)
-- [실패 없는 네일샵 고르는 법 체크리스트](https://patz.kr/guide/how-to-choose-nail-salon)
-- [손톱 모양 종류 총정리: 라운드, 오벌, 스퀘어, 아몬드](https://patz.kr/guide/nail-shapes)
-- [네일 용어 정리: 네일샵 가기 전 알아두면 좋은 말](https://patz.kr/guide/nail-glossary)
+- [마블 네일 특징과 컬러 조합](https://patz.kr/guide/marble-nail)
+- [오로라 네일 특징과 어울리는 베이스 컬러](https://patz.kr/guide/aurora-nail)
+- [네일샵 고르는 방법과 체크리스트](https://patz.kr/guide/how-to-choose-nail-salon)
+- [손톱 모양 종류: 라운드, 오벌, 스퀘어, 아몬드](https://patz.kr/guide/nail-shapes)
+- [네일샵에서 자주 쓰는 네일 용어](https://patz.kr/guide/nail-glossary)
 
 ## 링크
 
@@ -55,9 +55,9 @@
 ## 블로그 (파츠 노트)
 
 - [블로그 전체](https://patz.kr/blog): 네일 받기 전에 궁금한 것과 네일샵 운영 가이드
-- [젤네일 유지 기간, 보통 몇 주? 오래 가게 하는 7가지 습관](https://patz.kr/blog/gel-nail-how-long-it-lasts): 젤네일은 보통 2~3주 유지, 3~4주가 지나면 제거 후 다시 받기 권장
-- [타샵 젤 제거, 왜 추가금이 붙을까?](https://patz.kr/blog/gel-removal-other-shop): 다른 샵 젤은 제품·두께를 몰라 제거 시간이 더 듦, 예약 때 미리 알려야 함
-- [원하는 네일 사진으로 예약하는 법](https://patz.kr/blog/nail-booking-with-photo): 사진 최대 3장으로 요청하면 샵이 금액·시간 안내
-- [네일 종류 한 번에 정리: 원컬러·프렌치·그라데이션·자석젤 차이](https://patz.kr/blog/nail-types-explained)
-- [내 취향 네일 찾는 법: 저장한 사진으로 무드 정리하는 3단계](https://patz.kr/blog/find-my-nail-taste)
-- [1인 네일샵 예약 관리: 전화·카톡·DM 예약을 한곳에 모으는 법](https://patz.kr/blog/one-person-nail-shop-booking)
+- [젤네일 유지 기간과 오래 유지하는 방법 7가지](https://patz.kr/blog/gel-nail-how-long-it-lasts): 젤네일은 보통 2~3주 유지, 3~4주가 지나면 제거 후 다시 받기 권장
+- [타샵 젤 제거에 추가금이 붙는 이유](https://patz.kr/blog/gel-removal-other-shop): 다른 샵 젤은 제품·두께를 몰라 제거 시간이 더 듦, 예약 때 미리 알려야 함
+- [네일 사진으로 예약하는 방법과 사진 고르는 기준](https://patz.kr/blog/nail-booking-with-photo): 사진 최대 3장으로 요청하면 샵이 금액·시간 안내
+- [네일 종류: 원컬러, 프렌치, 그라데이션, 자석젤의 차이](https://patz.kr/blog/nail-types-explained)
+- [저장한 사진으로 내 네일 취향 찾는 방법](https://patz.kr/blog/find-my-nail-taste)
+- [1인 네일샵 예약 관리: 전화, 카톡, DM 예약을 함께 관리하는 방법](https://patz.kr/blog/one-person-nail-shop-booking)
