@@ -161,32 +161,48 @@ export function RingsQ() {
 
 // The section holds the screen for a while. Each step plays for the length of its clip, shown by the bar, then hands over.
 // Scrolling only ever moves the steps the way the reader is going, so it never undoes what the clips already reached.
+// However hard the scroll, it moves one step at a time and each stays for at least DWELL ms.
+const DWELL = 900;
 export function StepsQ() {
   const steps = OWNER_STEPS;
   const [{ on, t }, set] = useState({ on: 0, t: 0 });
-  const pick = (f: (now: number) => number) => set((o) => { const n = f(o.on); return n === o.on ? o : { on: n, t: 0 }; });
+  const now = useRef(0); // the step on show
+  const goal = useRef(0); // where scrolling wants to be
   const stop = useRef(0);
+  const rest = useRef(0); // the timer of the step on show; none may follow until it runs out
+  function show(n: number) {
+    now.current = n;
+    set({ on: n, t: 0 });
+    window.clearTimeout(rest.current);
+    rest.current = window.setTimeout(() => { rest.current = 0; chase(); }, DWELL);
+  }
+  function chase() {
+    if (!rest.current && goal.current !== now.current) show(now.current + Math.sign(goal.current - now.current));
+  }
+  const pick = (n: number) => { goal.current = n; if (n !== now.current) show(n); };
   const ref = useScrub((p) => {
     const at = Math.min(steps.length - 1, Math.floor(p * steps.length));
     const was = stop.current;
     if (at === was) return;
     stop.current = at;
-    pick((now) => (at > was ? Math.max(now, at) : Math.min(now, at)));
+    goal.current = at > was ? Math.max(now.current, at) : Math.min(now.current, at);
+    chase();
   });
+  useEffect(() => () => window.clearTimeout(rest.current), []);
   return (
     <section ref={ref} id="feat" className="q-how">
       <div className="q-how-pin">
         <h2>예약 승인부터 <br />정산까지</h2>
         <ol>{steps.map((s, i) => (
           <li key={s.k} data-on={i === on || undefined}>
-            <button type="button" aria-pressed={i === on} onClick={() => pick(() => i)}>
+            <button type="button" aria-pressed={i === on} onClick={() => pick(i)}>
               <small>{s.k}</small><b>{s.t}</b><span>{s.b}</span>
               <i className="q-time" aria-hidden="true"><i style={css({ "--t": i < on ? 1 : i === on ? t : 0 })} /></i>
             </button>
           </li>
         ))}</ol>
         <div className="q-screen">{steps.map((s, i) => (
-          <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}><Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((now) => (now + 1) % steps.length)} onTime={i === on ? (x) => set((o) => ({ ...o, t: x })) : undefined} /></div>
+          <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}><Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((i + 1) % steps.length)} onTime={i === on ? (x) => set((o) => ({ ...o, t: x })) : undefined} /></div>
         ))}</div>
       </div>
     </section>
