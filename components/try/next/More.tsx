@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { SOURCES, Source } from "./Motion";
 import { CHAT, TALK, VERSUS, type Side } from "./content";
 import { LOGO_MARK, LOGO_WORDMARK } from "@/lib/constants";
@@ -167,7 +167,7 @@ export function Versus({ who }: { who: Side }) {
   const ref = useSeen<HTMLElement>(0.35);
   return (
     <section ref={ref} id={`versus-${who}`} className="mv">
-      <h2>{who === "guest" ? "파츠로 예약하면 달라지는 점" : "파츠를 쓰면 달라지는 점"}</h2>
+      <h2>왜 <em>파츠</em>여야 할까요?</h2>
       <table>
         <thead><tr><td /><th scope="col">기존</th><th scope="col">
           {/* eslint-disable-next-line @next/next/no-img-element */}

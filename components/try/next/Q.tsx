@@ -159,28 +159,36 @@ export function RingsQ() {
   );
 }
 
-// Every step can be read at once. The screens play one after another, and the bar shows how long each has left.
+// The section holds the screen for a while. Each step plays for the length of its clip, shown by the bar, then hands over.
+// Scrolling only ever moves the steps the way the reader is going, so it never undoes what the clips already reached.
 export function StepsQ() {
-  const [on, setOn] = useState(0);
-  const [t, setT] = useState(0);
   const steps = OWNER_STEPS;
-  const pick = (i: number) => { if (i !== on) { setOn(i); setT(0); } };
+  const [{ on, t }, set] = useState({ on: 0, t: 0 });
+  const pick = (f: (now: number) => number) => set((o) => { const n = f(o.on); return n === o.on ? o : { on: n, t: 0 }; });
+  const stop = useRef(0);
+  const ref = useScrub((p) => {
+    const at = Math.min(steps.length - 1, Math.floor(p * steps.length));
+    const was = stop.current;
+    if (at === was) return;
+    stop.current = at;
+    pick((now) => (at > was ? Math.max(now, at) : Math.min(now, at)));
+  });
   return (
-    <section id="feat" className="q-how">
-      <h2>예약 승인부터<br />정산까지</h2>
-      <ol>{steps.map((s, i) => (
-        <li key={s.k} data-on={i === on || undefined}>
-          <button type="button" aria-pressed={i === on} onClick={() => pick(i)}>
-            <small>{s.k}</small><b>{s.t}</b><span>{s.b}</span>
-            {i === on && <i className="q-time" aria-hidden="true"><i style={css({ "--t": t })} /></i>}
-          </button>
-        </li>
-      ))}</ol>
-      <div className="q-screen">{steps.map((s, i) => (
-        <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}>
-          <Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((on + 1) % steps.length)} onTime={i === on ? setT : undefined} />
-        </div>
-      ))}</div>
+    <section ref={ref} id="feat" className="q-how">
+      <div className="q-how-pin">
+        <h2>예약 승인부터 <br />정산까지</h2>
+        <ol>{steps.map((s, i) => (
+          <li key={s.k} data-on={i === on || undefined}>
+            <button type="button" aria-pressed={i === on} onClick={() => pick(() => i)}>
+              <small>{s.k}</small><b>{s.t}</b><span>{s.b}</span>
+              <i className="q-time" aria-hidden="true"><i style={css({ "--t": i < on ? 1 : i === on ? t : 0 })} /></i>
+            </button>
+          </li>
+        ))}</ol>
+        <div className="q-screen">{steps.map((s, i) => (
+          <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}><Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((now) => (now + 1) % steps.length)} onTime={i === on ? (x) => set((o) => ({ ...o, t: x })) : undefined} /></div>
+        ))}</div>
+      </div>
     </section>
   );
 }

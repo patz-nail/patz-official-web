@@ -66,7 +66,8 @@ export function GuideArticle({ guide: g }: { guide: Guide }) {
   const at = GUIDES.indexOf(g);
   const [next, ...rest] = GUIDES.slice(1).map((_, n) => GUIDES[(at + n + 1) % GUIDES.length]);
   return (
-    <main className="gd">
+    <main>
+      <div className="gd">
       <GuideMenu here={g.slug} items={GUIDES.map((x) => ({ slug: x.slug, name: x.name, src: x.cover.src }))} />
       <article>
         <header className="gd-head">
@@ -94,8 +95,10 @@ export function GuideArticle({ guide: g }: { guide: Guide }) {
           </div>
         </div>
       </article>
+      <ReadCta />
+      </div>
 
-      <section className="gd-next" aria-labelledby="gd-next">
+      <section className="gd-band" aria-labelledby="gd-next"><div className="gd gd-next">
         <h2 id="gd-next">다른 가이드</h2>
         <div>
           <Link href={`/guide/${next.slug}`} className="gd-big">
@@ -108,8 +111,7 @@ export function GuideArticle({ guide: g }: { guide: Guide }) {
             ))}
           </ul>
         </div>
-      </section>
-      <ReadCta />
+      </div></section>
     </main>
   );
 }
