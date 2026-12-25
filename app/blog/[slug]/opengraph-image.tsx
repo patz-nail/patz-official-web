@@ -1,11 +1,12 @@
-import { ImageResponse } from "next/og";
-import { POSTS, TONES, getPost } from "@/lib/blog";
-import { loadOgFont } from "@/lib/og";
+import { articleCard } from "@/lib/articleCard";
+import { POSTS, getPost } from "@/lib/blog";
+import { OG_SIZE } from "@/lib/og";
 
-// 글마다 다른 1200×630 공유 이미지 (카톡·인스타·검색 미리보기). 화면의 표지와 같은 색 결.
+// 글마다 다른 1200×630 공유 이미지. 제목, 분류, 아이콘은 lib/blog.ts에서 가져오니 새 글도 저절로 만들어진다.
 export const alt = "파츠 블로그";
-export const size = { width: 1200, height: 630 };
+export const size = OG_SIZE;
 export const contentType = "image/png";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -13,36 +14,5 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
-  const font = await loadOgFont();
-  const t = TONES[post?.tone ?? "ink"];
-  const title = font && post ? post.title : "PATZ Blog";
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: t.bg,
-          color: t.fg,
-          padding: "80px",
-          fontFamily: font ? "Pretendard" : "sans-serif",
-          position: "relative",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: "30px", fontWeight: 700, color: t.accent }}>
-          {font ? `파츠 블로그 · ${post?.category ?? ""}` : "patz blog"}
-        </div>
-        <div style={{ display: "flex", fontSize: title.length > 30 ? "62px" : "72px", fontWeight: 700, lineHeight: 1.3, maxWidth: "980px" }}>
-          {title}
-        </div>
-        <div style={{ display: "flex", fontSize: "34px", fontWeight: 700, letterSpacing: "2px" }}>patz</div>
-        <div style={{ position: "absolute", right: "-60px", bottom: "-80px", width: "320px", height: "320px", borderRadius: "9999px", background: t.accent, opacity: 0.25 }} />
-      </div>
-    ),
-    font ? { ...size, fonts: [{ name: "Pretendard", data: font, weight: 700 as const, style: "normal" as const }] } : { ...size },
-  );
+  return articleCard({ label: post ? `${post.category} 블로그` : "블로그", title: post?.title ?? "파츠 블로그", picture: `3d/${post?.icon ?? "form"}.webp`, night: post?.category === "원장님" });
 }
