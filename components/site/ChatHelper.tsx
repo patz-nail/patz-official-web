@@ -120,6 +120,7 @@ export default function ChatHelper() {
       )}
       <button ref={opener} type="button" className="ch-open" aria-expanded={open} aria-label={open ? "문의 창 닫기" : "문의하기"} onClick={() => setOpen((o) => !o)}>
         <span>{owner ? "입점이 궁금하신가요?" : "궁금한 점이 있으신가요?"}</span>
+        <small>문의하기</small>
         <Bot />
       </button>
     </div>

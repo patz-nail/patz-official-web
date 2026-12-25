@@ -6,7 +6,7 @@ import Movie from "./Movie";
 import WhoToggle from "@/components/who/WhoToggle";
 import { STEPS, type Side } from "./content";
 
-const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 // Scroll progress of a tall section, 0..1, eased so wheel steps glide. Written to --p.

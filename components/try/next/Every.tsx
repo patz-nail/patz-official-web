@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { REVIEWS } from "@/lib/reviews";
 import Motion, { Source, type Drawing } from "./Motion";
 import Movie from "./Movie";
+import Rail from "./Rail";
 import type { Side } from "./content";
 
 // What the app does today, grouped by the job it helps with.
@@ -36,7 +37,7 @@ export function Every({ who }: { who: Side }) {
       <h3>샵 유형별 활용 방법</h3>
       <Fit />
       <h3>카카오톡, 네이버 연동</h3>
-      <div className="ev-link"><Talk /><Naver /></div>
+      <Rail className="ev-link" n={2} label="카카오톡, 네이버 연동"><Talk /><Naver /></Rail>
       <h3>전체 기능</h3>
       <List groups={OWNER} />
     </section>
@@ -54,7 +55,7 @@ export function Every({ who }: { who: Side }) {
 
 type Clip = { v: string; t: string; b: string; alt: string };
 const Big = ({ list, children }: { list: Clip[]; children?: ReactNode }) => (
-  <div className="ev-big">{list.map((x) => <article key={x.v}><div><h4>{x.t}</h4><p>{x.b}</p></div><Movie name={x.v} alt={x.alt} /></article>)}{children}</div>
+  <Rail className="ev-big" n={list.length + (children ? 1 : 0)} label="주요 기능">{list.map((x) => <article key={x.v}><div><h4>{x.t}</h4><p>{x.b}</p></div><Movie name={x.v} alt={x.alt} /></article>)}{children}</Rail>
 );
 const List = ({ groups }: { groups: Group[] }) => (
   <div className="ev-list">{groups.map((g) => (
@@ -160,11 +161,47 @@ function Talk() {
 
 // Reviews come from lib/reviews.ts.
 // The row always drifts: a pause on hover looked broken, because the pointer rests on it while scrolling. It is there twice so the loop has no seam.
+// On phones it is a row to swipe that also turns to the next card by itself, except while a finger is on it and just after.
 export function Voices() {
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const phone = matchMedia("(max-width: 820px) and (prefers-reduced-motion: no-preference)");
+    let seen = false;
+    let held = false;
+    let rest = 0; // no turning before this time
+    const next = () => {
+      if (!phone.matches || !seen || held || Date.now() < rest) return;
+      const [a, b] = el.querySelectorAll("ul");
+      const [one, two] = a.querySelectorAll("li");
+      const set = b.offsetLeft - a.offsetLeft;
+      const card = two.offsetLeft - one.offsetLeft;
+      // in the second copy: step back to the same card in the first, which looks the same
+      if (el.scrollLeft > set - 4) el.scrollTo({ left: el.scrollLeft - set, behavior: "instant" });
+      const to = (Math.round(el.scrollLeft / card) + 1) * card;
+      requestAnimationFrame(() => el.scrollTo({ left: to, behavior: "smooth" }));
+    };
+    const hold = () => { held = true; };
+    const free = () => { held = false; rest = Date.now() + 4000; };
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 });
+    io.observe(el);
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("touchend", free);
+    el.addEventListener("touchcancel", free);
+    const timer = setInterval(next, 3500);
+    return () => {
+      clearInterval(timer);
+      io.disconnect();
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("touchend", free);
+      el.removeEventListener("touchcancel", free);
+    };
+  }, []);
   return (
     <section id="voice-owner" className="vo">
       <h2>원장님 후기</h2>
-      <div className="vo-row">{[0, 1].map((n) => (
+      <div ref={row} className="vo-row">{[0, 1].map((n) => (
         <ul key={n} aria-hidden={n === 1 || undefined}>{REVIEWS.map((r) => (
           <li key={r.head}>
             <div className="vo-stars" role="img" aria-label={`별 5개 중 ${r.stars}개`}>{[1, 2, 3, 4, 5].map((i) => <svg key={i} viewBox="0 0 24 24" data-off={i > r.stars || undefined}><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" /></svg>)}</div>
