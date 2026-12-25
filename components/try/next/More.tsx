@@ -95,9 +95,9 @@ export function Ask() {
   const word = (k: "c" | "s" | "w" | "p") => <em key={x[k]}>{x[k]}</em>;
   return (
     <section ref={ref} id="ask" className="mk">
+      <h2 className="sr-only">{ASKS.map((a) => `${a.c} 컬러에 ${a.s} 모양으로 ${a.w} ${a.p}에서`).join(", ")} 받고 싶어요</h2>
       <div className="mk-pin">
         <div>
-          <h2 className="sr-only">{ASKS.map((a) => `${a.c} 컬러에 ${a.s} 모양으로 ${a.w} ${a.p}에서`).join(", ")} 받고 싶어요</h2>
           <p aria-hidden="true">
             <span>{word("c")} 컬러에</span>
             <span>{word("s")} 모양으로</span>

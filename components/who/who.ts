@@ -1,22 +1,20 @@
-// Which side the visitor picked. It lives on <html data-who>, and CSS hides the other
+// Which side is showing. It lives on <html data-who>, and CSS hides the other
 // side's blocks ([data-for]); both sides stay in the HTML for search engines.
 export type Who = "guest" | "owner";
 
 const KEY = "patz-who";
 
-// Also inlined before first paint (Gate.tsx), so it must stay self-contained.
-// Order: ?who= in the address, then a section link such as /#partner, then this tab's earlier pick.
-export function readWho(remember: boolean): string | null {
+// Also inlined before first paint (WhoStart.tsx): keep the two the same.
+// Order: ?who= in the address, then a section link such as /#partner, then this tab's earlier pick, then guests.
+export function readWho() {
   const q = new URLSearchParams(location.search).get("who");
   const h = location.hash;
   let w: string | null = q === "guest" || q === "owner" ? q : /^#(partner|apply|join|feat|flow|gather|fit|.+-owner)$/.test(h) ? "owner" : h && h !== "#top" ? "guest" : null;
-  if (!w && remember) {
-    try {
-      w = sessionStorage.getItem("patz-who");
-    } catch {}
-  }
-  if (w) document.documentElement.dataset.who = w;
-  return w;
+  try {
+    if (w) sessionStorage.setItem(KEY, w);
+    else w = sessionStorage.getItem(KEY);
+  } catch {}
+  document.documentElement.dataset.who = w === "owner" ? w : "guest";
 }
 
 export function setWho(w: Who) {

@@ -1,24 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { REVIEWS } from "@/lib/reviews";
 import Motion, { Source, type Drawing } from "./Motion";
 import Movie from "./Movie";
 import type { Side } from "./content";
 
 // What the app does today, grouped by the job it helps with.
-// Only list what already works in the app. "*" at the end means it is on the way.
+// Only list what already works in the app.
 type Group = { img: string; k: string; list: [string, string][]; more?: string[] };
 const GUEST: Group[] = [
   { img: "search", k: "디자인 찾기", list: [["취향 추천", "좋아하는 디자인을 고르면 비슷한 네일을 추천해요"], ["탐색과 필터", "종류, 스타일, 지역으로 찾을 수 있어요"], ["찜", "마음에 드는 디자인을 저장해 두세요"]] },
   { img: "pin", k: "샵 찾기", list: [["내 주변 지도", "가까운 샵을 지도에서 볼 수 있어요"], ["샵 정보와 리뷰", "가격과 걸리는 시간을 확인하세요"], ["샵 팔로우", "새 디자인이 올라오면 알림이 와요"]] },
-  { img: "calendar", k: "예약하기", list: [["희망 시간 선택", "3개까지 보내면 샵이 하나를 승인해요"], ["담당자 선택", "원하는 담당자를 고를 수 있어요"], ["사진으로 요청", "다른 샵 디자인도 사진으로 문의하세요"]] },
+  { img: "calendar", k: "예약하기", list: [["희망 시간 선택", "3개까지 보내면 샵이 하나를 승인해요"], ["담당자 선택", "원하는 담당자를 고를 수 있어요"], ["사진으로 요청", "다른 샵 디자인도 사진으로 문의하세요"], ["빈자리 알림", "신청한 날짜에 자리가 나면 알려 드려요"]] },
   { img: "bell", k: "예약 관리", list: [["샵과 채팅", "색이나 모양을 샵에 물어보세요"], ["방문 전날 알림", "예약 하루 전에 알려 드려요"], ["예약 내역", "예약 시간과 오시는 길을 볼 수 있어요"]] },
 ];
 const OWNER: Group[] = [
-  { img: "open", k: "예약 받기", list: [["예약 요청함", "디자인과 희망 시간을 함께 확인합니다"], ["다른 시간 제안", "가능한 시간을 골라 손님에게 보냅니다"], ["새 요청 문자 알림", "요청이 들어오면 문자로 알려 드립니다"]], more: ["답변 기한 설정", "거절 사유 전달", "알림 받을 번호 변경", "담당 예약만 알림 받기", "당일 예약 설정", "네이버 예약 자동 연동*"] },
+  { img: "open", k: "예약 받기", list: [["예약 요청함", "디자인과 희망 시간을 함께 확인합니다"], ["다른 시간 제안", "가능한 시간을 골라 손님에게 보냅니다"], ["새 요청 문자 알림", "요청이 들어오면 문자로 알려 드립니다"]], more: ["답변 기한 설정", "거절 사유 전달", "알림 받을 번호 변경", "담당 예약만 알림 받기", "당일 예약 설정", "취소 시 빈자리 알림 자동 발송", "네이버 예약 자동 연동"] },
   { img: "calendar", k: "일정 관리", list: [["통합 일정", "전화, 카톡, DM 예약도 등록할 수 있습니다"], ["담당자별 일정", "담당자마다 예약을 나눠서 봅니다"], ["휴무와 쉬는 시간", "막아 둔 시간은 손님이 선택할 수 없습니다"]], more: ["월별 일정", "오늘 일정", "예약 경로 표시", "예약 시간 변경", "담당자 변경", "요일별 영업시간", "정기 휴무와 임시 휴무"] },
-  { img: "chat", k: "손님 응대", list: [["예약 채팅", "사진을 주고받으며 디자인을 상의합니다"], ["손님 메모", "다음 예약 때 지난 메모를 볼 수 있습니다"], ["방문 횟수", "첫 방문인지, 몇 번째 방문인지 표시됩니다"]], more: ["방문 완료 표시", "지각 시 대기 시간 안내", "카카오톡 알림톡*"] },
+  { img: "chat", k: "손님 응대", list: [["예약 채팅", "사진을 주고받으며 디자인을 상의합니다"], ["손님 메모", "다음 예약 때 지난 메모를 볼 수 있습니다"], ["방문 횟수", "첫 방문인지, 몇 번째 방문인지 표시됩니다"]], more: ["방문 완료 표시", "지각 시 대기 시간 안내", "카카오톡 알림톡"] },
   { img: "shop", k: "샵과 상품", list: [["상품 등록", "가격과 시간, 추가 옵션을 설정합니다"], ["탐색 탭 노출", "등록한 디자인이 손님의 탐색 탭에 나옵니다"], ["사진 예약 요청", "손님이 보낸 사진을 보고 금액을 정합니다"]], more: ["개수별 가격", "시간대별 추가 금액", "판매 중지와 보관", "상품 임시 저장", "이달의 아트 상품", "샵 소개와 대표 사진", "샵 링크 공유"] },
   { img: "people", k: "직원 관리", list: [["샵 코드 초대", "코드를 받은 담당자가 앱에서 가입합니다"], ["담당자별 권한", "매출과 손님 연락처를 볼 사람을 정합니다"], ["담당자별 가격", "같은 디자인도 담당자마다 다르게 정합니다"]], more: ["가입 신청 확인", "담당 상품 설정", "내 예약 일시 중지", "원장 권한 이전"] },
   { img: "sales", k: "매출과 정산", list: [["매출 조회", "월별, 상품별 매출을 확인합니다"], ["요일별 예약", "예약이 많은 요일을 확인합니다"], ["정산 주기 선택", "주 단위와 월 단위 중에서 고릅니다"]], more: ["내 매출 보기", "외부 예약 금액 포함", "정산 계좌 관리"] },
@@ -35,8 +35,8 @@ export function Every({ who }: { who: Side }) {
       <Big list={BIG.owner} />
       <h3>샵 유형별 활용 방법</h3>
       <Fit />
-      <h3>네이버, 카카오톡 연동</h3>
-      <div className="ev-link"><Naver /><Talk /></div>
+      <h3>카카오톡, 네이버 연동</h3>
+      <div className="ev-link"><Talk /><Naver /></div>
       <h3>전체 기능</h3>
       <List groups={OWNER} />
     </section>
@@ -44,8 +44,8 @@ export function Every({ who }: { who: Side }) {
   return (
     <section id="all-guest" className="ev">
       <h2>파츠 앱 주요 기능</h2>
-      <h3>가기 전에 확인하기</h3>
-      <Big list={BIG.guest} />
+      <h3>예약 전에 써 보세요</h3>
+      <Big list={BIG.guest}><Vacancy /></Big>
       <h3>전체 기능</h3>
       <List groups={GUEST} />
     </section>
@@ -53,8 +53,8 @@ export function Every({ who }: { who: Side }) {
 }
 
 type Clip = { v: string; t: string; b: string; alt: string };
-const Big = ({ list }: { list: Clip[] }) => (
-  <div className="ev-big">{list.map((x) => <article key={x.v}><div><h4>{x.t}</h4><p>{x.b}</p></div><Movie name={x.v} alt={x.alt} /></article>)}</div>
+const Big = ({ list, children }: { list: Clip[]; children?: ReactNode }) => (
+  <div className="ev-big">{list.map((x) => <article key={x.v}><div><h4>{x.t}</h4><p>{x.b}</p></div><Movie name={x.v} alt={x.alt} /></article>)}{children}</div>
 );
 const List = ({ groups }: { groups: Group[] }) => (
   <div className="ev-list">{groups.map((g) => (
@@ -65,7 +65,7 @@ const List = ({ groups }: { groups: Group[] }) => (
       </summary>
       <div>
         <dl>{g.list.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
-        {g.more && <><h4>함께 쓰는 기능</h4><ul>{g.more.map((t) => <li key={t}>{t.replace("*", "")}{t.endsWith("*") && <em>곧 지원</em>}</li>)}</ul></>}
+        {g.more && <><h4>함께 쓰는 기능</h4><ul>{g.more.map((t) => <li key={t}>{t}</li>)}</ul></>}
       </div>
     </details>
   ))}</div>
@@ -81,6 +81,22 @@ const BIG: Record<Side, Clip[]> = {
     { v: "visit", t: "손님 메모", b: "시술하면서 알게 된 점을 적어 두면 다음 예약 때 다시 볼 수 있습니다.", alt: "예약 상세에서 손님 메모를 남기는 화면" },
   ],
 };
+
+// A full day, one cancellation, and the two messages it sends. Drawn, because there is no recording of it yet.
+const FULL = ["오후 1:00", "오후 3:30", "오후 5:00"];
+const Vacancy = () => (
+  <article className="ev-vac">
+    <div>
+      <h4>빈자리 알림</h4>
+      <p>원하는 날 예약이 꽉 찼다면 샵과 날짜를 골라 알림을 신청하세요. 취소된 자리가 나면 앱과 카카오톡으로 알려 드려요.</p>
+    </div>
+    <div role="img" aria-label="예약이 꽉 찬 토요일에 오후 3시 30분 자리가 나서 앱 알림과 카카오톡이 함께 온 그림">
+      <ul>{FULL.map((t, i) => <li key={t} data-free={i === 1 || undefined}>{t}<b>{i === 1 ? "빈자리" : "마감"}</b></li>)}</ul>
+      <div className="ev-ping"><i /><p><b>파츠 앱 알림</b>토요일 오후 3:30에 자리가 났어요</p></div>
+      <div className="ev-ping"><Source i={2} /><p><b>카카오톡</b>파츠네일 연남점에 자리가 났어요</p></div>
+    </div>
+  </article>
+);
 
 // Three kinds of shop; opening one shows how PATZ fits it.
 const FIT: { k: string; t: string; b: string; v: Drawing }[] = [
@@ -102,14 +118,13 @@ function Fit() {
   );
 }
 
-// Written in the app but not switched on yet. Drop the label on the day it is.
+// Naver bookings land in the shop's schedule and close that time for guests.
 const DAY: [string, string, number | null][] = [["오전 11:00", "파츠 예약", null], ["오후 1:00", "네이버 예약", 0], ["오후 3:30", "인스타 DM", 3], ["오후 5:00", "네이버 예약", 0]];
 const OPEN: [string, boolean][] = [["오전 11:00", false], ["오후 12:00", true], ["오후 1:00", false], ["오후 2:30", true], ["오후 3:30", false], ["오후 5:00", false]];
 function Naver() {
   return (
     <article className="ev-naver">
       <div>
-        <em>곧 지원</em>
         <h4>네이버 예약 자동 연동</h4>
         <p>네이버에서 받은 예약이 파츠 일정에 자동으로 등록됩니다. 예약된 시간은 파츠에서도 선택할 수 없어 예약이 겹치지 않습니다.</p>
       </div>
@@ -121,13 +136,11 @@ function Naver() {
   );
 }
 
-// Not out yet, so it says so. Drop the label on the day it ships.
 const SENDS = ["예약이 확정됐을 때", "방문 하루 전", "예약 시간이 바뀌었을 때"];
 function Talk() {
   return (
     <article className="ev-talk">
       <div>
-        <em>곧 지원</em>
         <h4>카카오톡 알림톡 예약 안내</h4>
         <p>예약 안내를 손님의 카카오톡으로 보내 드립니다. 원장님이 안내 문자를 따로 보내지 않으셔도 됩니다.</p>
         <ul>{SENDS.map((s) => <li key={s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5" /></svg>{s}</li>)}</ul>
@@ -145,20 +158,19 @@ function Talk() {
   );
 }
 
-// Reviews come from lib/reviews.ts. The invented ones say so until real ones replace them.
+// Reviews come from lib/reviews.ts.
 // The row always drifts: a pause on hover looked broken, because the pointer rests on it while scrolling. It is there twice so the loop has no seam.
 export function Voices() {
   return (
     <section id="voice-owner" className="vo">
       <h2>원장님 후기</h2>
-      {REVIEWS.some((r) => r.demo) && <p>화면 구성을 위해 작성한 예시 후기입니다.</p>}
       <div className="vo-row">{[0, 1].map((n) => (
         <ul key={n} aria-hidden={n === 1 || undefined}>{REVIEWS.map((r) => (
           <li key={r.head}>
             <div className="vo-stars" role="img" aria-label={`별 5개 중 ${r.stars}개`}>{[1, 2, 3, 4, 5].map((i) => <svg key={i} viewBox="0 0 24 24" data-off={i > r.stars || undefined}><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" /></svg>)}</div>
             <h3>{r.head}</h3>
             <p>{r.body}</p>
-            <b>{r.who}{r.demo && <em>예시</em>}</b>
+            <b>{r.who}</b>
           </li>
         ))}</ul>
       ))}</div>

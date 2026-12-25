@@ -1,32 +1,33 @@
 import type { CSSProperties, ReactNode } from "react";
 import ChatHelper from "@/components/site/ChatHelper";
 import SiteFooter from "@/components/site/SiteFooter";
-import Gate from "@/components/who/Gate";
+import WhoStart from "@/components/who/WhoStart";
 import Apply from "@/components/who/Apply";
 import { LOGO_WORDMARK_WHITE } from "@/lib/constants";
+import Dock from "./Dock";
 import Faq from "./Faq";
 import { IndexPill, Nav } from "./kit";
 import { Sky } from "./More";
 import "./base.css";
 import "./next.css";
 import "./more.css";
+import "./mobile.css";
 
-// Frame of the main page: splash, question, then one side's page. app/page.tsx brings the sections.
+// Frame of the main page: splash, then one side's page. app/page.tsx brings the sections.
 type Props = {
   theme: { bg: string; fg: string; ac: string };
   splash: ReactNode;
-  after: number;
   guest: ReactNode;
   owner: ReactNode;
   end: ReactNode; // the guests' last block; the owners' page ends on the sign-up banner
   index: { guest: [string, string][]; owner: [string, string][] };
 };
 
-export default function NextShell({ theme, splash, after, guest, owner, end, index }: Props) {
+export default function NextShell({ theme, splash, guest, owner, end, index }: Props) {
   const v = { "--b0": theme.bg, "--f0": theme.fg, "--ac": theme.ac } as CSSProperties;
   return (
-    <div className={"rs nx nx-q"} style={v}>
-      <Gate bg={theme.bg} fg={theme.fg} after={after} ask="once" />
+    <div className={"rs nx nx-q nx-home"} style={v}>
+      <WhoStart />
       <div className={"spl spl-q"} aria-hidden="true">{splash}</div>
       <Nav />
       <main>
@@ -41,6 +42,7 @@ export default function NextShell({ theme, splash, after, guest, owner, end, ind
         <IndexPill who="owner" items={index.owner} />
       </main>
       <SiteFooter />
+      <Dock />
       <ChatHelper />
       <div className="nx-mark" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}

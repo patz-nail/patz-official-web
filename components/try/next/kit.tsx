@@ -33,7 +33,10 @@ export function useScrub<T extends HTMLElement = HTMLElement>(onMove?: (p: numbe
     const read = () => {
       const r = el.getBoundingClientRect();
       if (!r.height) return; // the other side is showing
-      to = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      const vh = window.innerHeight;
+      // a block shorter than the screen is never pinned, so it runs while it rises from the lower edge to the middle
+      const at = r.height < vh * 0.8 ? (vh * 0.8 - r.top) / (vh * 0.5) : -r.top / Math.max(1, r.height - vh);
+      to = Math.min(1, Math.max(0, at));
       if (to !== cur) raf ||= requestAnimationFrame(tick);
     };
     read();
@@ -71,24 +74,29 @@ export function useSeen<T extends HTMLElement>(threshold = 0.35) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // the opening logo covers the page at first: wait until it starts to fade
+    const spl = document.querySelector<HTMLElement>(".spl");
+    const s = spl && getComputedStyle(spl);
+    let covered = !!s && s.display !== "none" && s.visibility !== "hidden" && s.opacity === "1";
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting || !document.documentElement.dataset.who) return;
+        if (!e.isIntersecting || covered) return;
         el.dataset.seen = "1";
         io.disconnect();
       },
       { threshold },
     );
     io.observe(el);
-    // the gate covers the page at first: look again once a side is picked
-    const mo = new MutationObserver(() => {
+    const lift = (e: AnimationEvent) => {
+      if (e.animationName !== "fade-out") return;
+      covered = false;
       io.unobserve(el);
       io.observe(el);
-    });
-    mo.observe(document.documentElement, { attributeFilter: ["data-who"] });
+    };
+    if (covered) spl!.addEventListener("animationstart", lift);
     return () => {
       io.disconnect();
-      mo.disconnect();
+      spl?.removeEventListener("animationstart", lift);
     };
   }, [threshold]);
   return ref;

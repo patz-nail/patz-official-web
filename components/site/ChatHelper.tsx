@@ -37,6 +37,7 @@ export default function ChatHelper() {
   const [log, setLog] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
+  const [tuck, setTuck] = useState(false); // phones only (chat.css): out of the way while reading down
   const end = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -57,6 +58,18 @@ export default function ChatHelper() {
     };
   }, [open]);
 
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setTuck(y > last && y > 90);
+      last = y;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
   const say = (me: string, it: Msg) => {
     setCopied(false);
     setLog((l) => [...l, { me: true, text: me }, it]);
@@ -73,7 +86,7 @@ export default function ChatHelper() {
   };
 
   return (
-    <div className="ch" data-open={open || undefined}>
+    <div className="ch" data-open={open || undefined} data-tuck={(tuck && !open) || undefined}>
       {open && (
         <section className="ch-box" role="dialog" aria-label="파츠 문의 도우미">
           <header>

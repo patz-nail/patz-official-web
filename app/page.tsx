@@ -100,7 +100,6 @@ export default function Home() {
     <NextShell
       theme={{ bg: "#ffffff", fg: "#15173d", ac: "#e8175d" }}
       splash={<SplashQ />}
-      after={1.65}
       index={{
         guest: [["top", "처음"], ["ask", "원하는 네일"], ["guest", "이용 방법"], ["fold", "예약 요청"], ["versus-guest", "왜 파츠"], ["all-guest", "기능"], ["faq", "질문"]],
         owner: [["partner", "처음"], ["voice-owner", "후기"], ["sort", "예약 요청"], ["gather", "예약 모으기"], ["feat", "이용 방법"], ["versus-owner", "왜 파츠"], ["all-owner", "기능"], ["faq-owner", "질문"], ["join", "입점 안내"]],

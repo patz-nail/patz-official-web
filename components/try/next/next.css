@@ -18,6 +18,9 @@
 
 /* ---------- menus ---------- */
 .nv { position: fixed; z-index: 60; font-size: 15px; font-weight: 500; --nb: #fff; --nf: #15173d; color: var(--nf); }
+.nv { --glass: color-mix(in srgb, var(--nb) 56%, transparent); --edge: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 24px -10px rgb(21 23 61 / 0.28); --frost: blur(18px) saturate(1.7); }
+html[data-who="owner"] .nx:not(.nx-read) .nv { --glass: color-mix(in srgb, var(--nb) 70%, transparent); --edge: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.32), 0 8px 24px -10px rgb(5 7 30 / 0.55); }
+@media (prefers-reduced-transparency: reduce) { html .nx .nv { --glass: var(--nb) !important; --frost: none; } }
 .nv a, .nv button { white-space: nowrap; cursor: pointer; }
 .nv-logo { display: flex; align-items: center; gap: 8px; }
 .nv-logo img { width: 30px; height: 30px; border-radius: 8px; }
@@ -32,21 +35,25 @@
 .nv-panel a:is(:hover, [aria-current]) { color: var(--hot, #e8175d); } .nv-panel [aria-current] { font-weight: 700; } html[data-who="owner"] .nv-panel [aria-current] { color: #ff9dbb; }
 
 @media (min-width: 821px) {
-  .nv { inset: 18px 24px auto; display: flex; align-items: center; pointer-events: none; } .nv > * { pointer-events: auto; }
-  .nv-panel { margin-left: auto; margin-right: -42px; max-width: 720px; overflow: hidden; border-radius: 999px; background: var(--nb); }
-  .nv-panel ul { display: flex; gap: 22px; align-items: center; height: 42px; padding: 0 62px 0 22px; }
+  .nv { inset: 18px 24px auto; display: flex; align-items: center; pointer-events: none; } .nv > * { pointer-events: auto; } .nv > .nv-end { pointer-events: none; } .nv-end > * { pointer-events: auto; }
+  .nv-panel { margin-left: auto; margin-right: -42px; max-width: 720px; overflow: hidden; border-radius: 999px; }
+  .nv > :is(.nv-panel, .nv-logo, .nv-who), .nv-more { background: var(--glass); backdrop-filter: var(--frost); box-shadow: var(--edge); }
+  .nv-panel ul { display: flex; gap: 22px; align-items: center; height: 42px; padding: 0 22px; }
   .nv[data-min] .nv-panel { visibility: hidden; max-width: 42px; }
-  .nv-logo { padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--nb); }
-  .nv-logo span { transition: width 0.5s var(--ease-out), margin 0.5s; } .nv[data-min] .nv-logo span { width: 0; margin-left: -8px; } .nv[data-min] .nv-logo { padding-right: 6px; }
-  .nv:not([data-min]):not([data-open]) .nv-more { opacity: 0.35; }
-  .nv-who { margin-left: 10px; background: var(--nb); }
+  .nv-logo { padding: 6px 14px 6px 6px; border-radius: 999px; }
+  .nv-logo span { transition: width 0.5s var(--ease-out), margin 0.5s; } .nv[data-min] .nv-logo span { width: 0; margin-left: -8px; } .nv[data-min] .nv-logo { padding-right: 6px; background: #15173d; } .nv-logo { transition: background-color 0.35s; } /* folded: the icon's own navy fills the whole circle */
+  /* the button is there only while the links are tucked in; it stays for someone who opened them by keyboard */
+  .nv-more { transition: opacity 0.25s, visibility 0.25s; } .nv:not([data-min]) .nv-more:not(:focus-visible) { opacity: 0; visibility: hidden; } .nv:has(.nv-more:focus-visible) .nv-panel ul { padding-right: 62px; }
+  .nv-who { margin-left: 10px; }
 }
 @media (max-width: 820px) {
-  .nv-logo span { display: none; } .nv { inset: 10px 10px auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 7px 7px 7px 10px; border-radius: 22px; background: color-mix(in srgb, var(--nb) 90%, transparent); backdrop-filter: blur(16px); } .nv-who { justify-self: center; grid-area: 1 / 2; }
+  .nv-logo span { display: none; } .nv { inset: 10px 10px auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 7px 7px 7px 10px; border-radius: 22px; background: var(--glass); backdrop-filter: var(--frost); box-shadow: var(--edge); } .nv-who { justify-self: center; grid-area: 1 / 2; }
   .nv-panel { grid-column: 1 / 4; grid-row: 2; display: grid; grid-template-rows: 0fr; visibility: hidden; }
   .nv-logo { grid-area: 1 / 1; } .nv-end { grid-area: 1 / 3; }
   .nv-panel ul { min-height: 0; overflow: hidden; } .nv-panel a { display: block; padding: 13px 6px; font-size: 18px; }
   .nv[data-open] .nv-panel { grid-template-rows: 1fr; visibility: visible; }
+  .nv[data-open] { inset: 0; align-content: start; padding: 17px 17px 32px 20px; border-radius: 0; background: var(--nb); box-shadow: none; overflow-y: auto; } html:has(.nv[data-open]) { overflow: hidden; }
+  .nv[data-open] .nv-panel ul { padding-top: 28px; } .nv[data-open] .nv-panel a { padding: 14px 4px; font-size: 30px; font-weight: 700; }
   .nv-more { background: none; }
 }
 @media (max-width: 480px) { .nv-cta .nx-shop { display: none; } } /* no room beside the logo */
@@ -134,7 +141,6 @@
 
 @media (max-width: 820px) {
   .q-hero { flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; gap: 0.625rem; padding-top: 4.75rem; } .q-lay { --w: min(39vw, 20svh); position: relative; right: auto; top: auto; translate: none; align-self: center; width: min(86vw, 46svh); }
-  .q-pin { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 0; padding: 4.375rem 1.25rem 4.875rem; } .q-steps h2 { font-size: 1.625rem; margin-bottom: 0.625rem; } .q-steps button { padding: 0.5625rem 0; font-size: 1.125rem; } .q-steps li p { font-size: 0.9375rem; } .q-steps p::after { height: 0.625rem; } .q-shot .ow-clip { width: min(7.375rem, 15vh); } .q-shot span { padding: 0.375rem 0.6875rem; font-size: 0.78125rem; } .q-shot span:nth-of-type(1) { top: 12%; } .q-shot span:nth-of-type(3) { bottom: 14%; } .q-shot span:nth-of-type(4) { bottom: 8%; }
 
   .q-end em { display: block; }
 

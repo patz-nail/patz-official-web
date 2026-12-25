@@ -19,7 +19,7 @@ export const OWNER_STEPS: Step[] = [
 // How it goes without PATZ, and with it. `hit` is the part of `now` that gets marked.
 export const VERSUS: Record<Side, { k: string; old: string; now: string; hit: string }[]> = {
   guest: [
-  { k: "디자인", old: "인스타그램에 사진 저장", now: "취향에 맞는 디자인 추천", hit: "취향에 맞는" },
+  { k: "디자인", old: "인스타그램 사진 저장", now: "취향에 맞는 디자인 추천", hit: "취향에 맞는" },
   { k: "샵", old: "사진 속 샵을 직접 검색", now: "디자인에서 샵 바로 확인", hit: "바로 확인" },
   { k: "시술 정보", old: "걸리는 시간을 DM으로 문의", now: "상품마다 걸리는 시간 표시", hit: "걸리는 시간 표시" },
   { k: "시간", old: "가능한 날이 나올 때까지 문의", now: "희망 시간 3개를 한 번에 전달", hit: "한 번에" },
@@ -27,7 +27,7 @@ export const VERSUS: Record<Side, { k: string; old: string; now: string; hit: st
   owner: [
   { k: "문의", old: "시술 중에 DM 답장", now: "디자인과 시간이 정해진 요청 접수", hit: "시간이 정해진 요청" },
   { k: "안내", old: "손님마다 같은 설명 반복", now: "상품 정보로 미리 안내", hit: "미리 안내" },
-  { k: "일정", old: "수첩과 카톡을 번갈아 확인", now: "모든 일정을 한곳에서 확인", hit: "한곳에서" },
+  { k: "일정", old: "DM과 카톡을 번갈아 확인", now: "모든 일정을 한곳에서 확인", hit: "한곳에서" },
   { k: "매출", old: "월말에 직접 계산", now: "월별, 상품별 자동 집계", hit: "자동 집계" },
   ],
 };

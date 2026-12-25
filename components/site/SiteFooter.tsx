@@ -56,26 +56,26 @@ export default function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-brand-ink px-5 pt-16 pb-10 text-white md:px-10 md:pt-24">
+    <footer className="bg-brand-ink px-5 pt-10 pb-6 text-white md:pb-10 md:px-10 md:pt-24">
       <div className="mx-auto max-w-[80rem]">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <div>
+        <div className="grid gap-7 md:gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="max-md:flex max-md:items-center max-md:gap-4">
             <Link href={HOME_PATH} aria-label="파츠 홈" className="inline-flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_MARK} alt="" aria-hidden="true" className="h-8 w-8 rounded-[0.5rem] ring-1 ring-white/15" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_WORDMARK_WHITE} alt="PATZ" className="h-5 w-auto" />
             </Link>
-            <p className="mt-4 max-w-[17.5rem] text-[0.875rem] leading-[1.7] break-keep text-white/55">
+            <p className="max-w-[17.5rem] text-[0.875rem] md:mt-4 leading-[1.7] break-keep text-white/55">
               네일 디자인 추천, 네일샵 예약
             </p>
           </div>
 
-          <nav aria-label="하단 메뉴" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <nav aria-label="하단 메뉴" className="grid grid-cols-[repeat(3,auto)] justify-between gap-3 md:grid-cols-3 md:justify-stretch md:gap-8">
             {cols.map((c) => (
               <div key={c.title}>
                 <p className="text-[0.8125rem] font-semibold text-white/40">{c.title}</p>
-                <ul className="mt-4 flex flex-col gap-2.5 text-[0.9375rem]">
+                <ul className="mt-3 flex flex-col gap-2.5 text-[0.875rem] whitespace-nowrap md:mt-4 md:text-[0.9375rem]">
                   {c.links.map((l) => (
                     <li key={l.label}>
                       {l.href ? (
@@ -99,8 +99,8 @@ export default function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
-          <dl className="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem] leading-[1.6] text-white/50">
+        <div className="mt-7 border-t border-white/10 pt-6 md:mt-14 md:pt-8">
+          <dl className="flex flex-wrap gap-x-6 gap-y-1 text-[0.8125rem] md:gap-y-2 leading-[1.6] text-white/50">
             {biz.map(([k, v]) => (
               <div key={k} className="flex gap-1.5">
                 <dt>{k}</dt>
@@ -116,7 +116,7 @@ export default function SiteFooter() {
               </div>
             ))}
           </dl>
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem] text-white/80">
+          <ul className="mt-5 flex flex-wrap gap-x-4 md:mt-7 md:gap-x-6 gap-y-2 text-[0.875rem] text-white/80">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer" className={`hover:text-white ${l.label.startsWith("개인정보") ? "font-bold text-white" : ""}`}>
@@ -125,7 +125,7 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[0.75rem] text-white/35">© {new Date().getFullYear()} PATZ. All rights reserved.</p>
+          <p className="mt-4 text-[0.75rem] md:mt-6 text-white/35">© {new Date().getFullYear()} PATZ. All rights reserved.</p>
         </div>
       </div>
     </footer>

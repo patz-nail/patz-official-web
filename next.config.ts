@@ -30,7 +30,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Only `next dev` reads this: lets a phone on the same Wi-Fi open the preview.
-  allowedDevOrigins: ["192.168.*.*", "172.*.*.*", "10.*.*.*"],
+  allowedDevOrigins: ["*.local", "192.168.*.*", "172.*.*.*", "10.*.*.*"],
   async redirects() {
     // The design candidates lived under /try until 2026-12-21; shared links still work.
     return [{ source: "/try/:path*", destination: "/", permanent: false }];

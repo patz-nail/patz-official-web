@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Movie from "./Movie";
+import Stack from "./Stack";
 import { OWNER_STEPS, STEPS, type Side } from "./content";
 import { AppIcon, Cta, Flow, Glow, Screen, css, useScrub, useSeen, useStops } from "./kit";
 
@@ -144,7 +145,7 @@ export function RingsQ() {
           ))}
         </div>
         <div className="q-steps">
-          <h2>디자인 찾기부터<br />예약 요청까지</h2>
+          <h2>디자인 찾기부터 <br />예약 요청까지</h2>
           <ol>
             {steps.map((s, i) => (
               <li key={s.k} data-on={i === on || undefined}>
@@ -155,6 +156,7 @@ export function RingsQ() {
           </ol>
         </div>
       </div>
+      <Stack list={STEPS} on={on} title="디자인 찾기부터 예약 요청까지" tags />
     </section>
   );
 }
@@ -166,6 +168,7 @@ const DWELL = 900;
 export function StepsQ() {
   const steps = OWNER_STEPS;
   const [{ on, t }, set] = useState({ on: 0, t: 0 });
+  const [at, setAt] = useState(0); // the step the scroll is at: what a phone shows
   const now = useRef(0); // the step on show
   const goal = useRef(0); // where scrolling wants to be
   const stop = useRef(0);
@@ -181,11 +184,12 @@ export function StepsQ() {
   }
   const pick = (n: number) => { goal.current = n; if (n !== now.current) show(n); };
   const ref = useScrub((p) => {
-    const at = Math.min(steps.length - 1, Math.floor(p * steps.length));
+    const to = Math.min(steps.length - 1, Math.floor(p * steps.length));
     const was = stop.current;
-    if (at === was) return;
-    stop.current = at;
-    goal.current = at > was ? Math.max(now.current, at) : Math.min(now.current, at);
+    if (to === was) return;
+    stop.current = to;
+    setAt(to);
+    goal.current = to > was ? Math.max(now.current, to) : Math.min(now.current, to);
     chase();
   });
   useEffect(() => () => window.clearTimeout(rest.current), []);
@@ -205,6 +209,7 @@ export function StepsQ() {
           <div key={s.k} data-on={i === on || undefined} aria-hidden={i !== on}><Movie name={s.video} alt={s.alt} on={i === on} onEnd={() => pick((i + 1) % steps.length)} onTime={i === on ? (x) => set((o) => ({ ...o, t: x })) : undefined} /></div>
         ))}</div>
       </div>
+      <Stack list={OWNER_STEPS} on={at} title="예약 승인부터 정산까지" />
     </section>
   );
 }
