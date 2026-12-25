@@ -10,7 +10,7 @@ type Card = {
   label: string; // "블로그", "네일 가이드"
   title: string;
   picture: string; // under public/
-  photo?: boolean; // a photo fills the right side; a 3D object stands free
+  photo?: boolean; // a photo is a rounded card; a 3D object stands free
   night?: boolean; // the owners' side of the site is dark
 };
 
@@ -47,7 +47,7 @@ export async function articleCard({ label, title, picture, photo, night }: Card)
     file("assets/og", night ? "night.jpg" : "day.jpg"),
     file("public/brand/patz-mark.svg"),
     file("public/brand", night ? "patz-wordmark-white.svg" : "patz-wordmark.svg"),
-    file("public", picture).then((b) => (photo ? sharp(b).resize(470, 630, { fit: "cover" }).jpeg({ quality: 90 }) : sharp(b).resize(420, 420, { fit: "inside" }).png()).toBuffer()), // the renderer cannot read webp
+    file("public", picture).then((b) => (photo ? sharp(b).resize(740, 880, { fit: "cover" }).jpeg({ quality: 90 }) : sharp(b).resize(420, 420, { fit: "inside" }).png()).toBuffer()), // the renderer cannot read webp
   ]);
   if (!font) throw new Error("assets/fonts/Pretendard-Bold.otf is missing");
 
@@ -65,7 +65,7 @@ export async function articleCard({ label, title, picture, photo, night }: Card)
           <div style={{ display: "flex", marginTop: 34, flexDirection: "column", fontSize: size, lineHeight: 1.28 }}>{split(title, 640 / size).map((l) => <div key={l} style={{ display: "flex", whiteSpace: "nowrap" }}>{l}</div>)}</div>
         </div>
         {photo ? (
-          <img src={uri("jpeg", art)} width={470} height={630} style={{ position: "absolute", right: 0, top: 0, borderRadius: "44px 0 0 44px" }} />
+          <img src={uri("jpeg", art)} width={370} height={440} style={{ position: "absolute", right: 72, top: 95, borderRadius: 28 }} />
         ) : (
           <div style={{ display: "flex", position: "absolute", right: 40, top: 115, width: 400, height: 400, alignItems: "center", justifyContent: "center" }}>
             <img src={uri("png", art)} width={400} height={400} style={{ objectFit: "contain" }} />
