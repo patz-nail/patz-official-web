@@ -1,4 +1,5 @@
 // Brief: briefs/04-faq-cta-footer.md
+import Link from "next/link";
 import { LOGO_FOOTER } from "@/lib/figma-assets";
 
 const NAV_LINKS: { label: string; href: string }[] = [
@@ -86,18 +87,18 @@ export default function Footer() {
           © 2026 patz. All rights reserved. · 최종 업데이트 2026.06
         </p>
         <div className="flex gap-6 md:gap-[40px]">
-          <a
-            href="#"
+          <Link
+            href="/legal/privacy"
             className="text-[12px] font-extralight text-iron-600 transition-colors hover:text-iron-400 md:text-[16px] md:tracking-[-1px]"
           >
             개인정보처리방침
-          </a>
-          <a
-            href="#"
+          </Link>
+          <Link
+            href="/legal/service"
             className="text-[12px] font-extralight text-iron-600 transition-colors hover:text-iron-400 md:text-[16px] md:tracking-[-1px]"
           >
             이용약관
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

@@ -38,9 +38,11 @@ export const HOME_PATH = "/";
 
 // The same public documents the app and the App Store listing link to.
 export const LEGAL_LINKS = [
-  { label: "이용약관", href: "https://plastic-sunscreen-833.notion.site/PATZ-418033c1a76b80d0aabdc78ea5bc4168" },
-  { label: "개인정보 처리방침", href: "https://plastic-sunscreen-833.notion.site/418033c1a76b80189653eae616633583" },
-  { label: "위치기반서비스 이용약관", href: "https://plastic-sunscreen-833.notion.site/418033c1a76b8028b616e763c1318def" },
+  { label: "이용약관", href: "/legal/service" },
+  { label: "개인정보 처리방침", href: "/legal/privacy" },
+  { label: "위치기반서비스 이용약관", href: "/legal/location" },
+  { label: "커뮤니티 이용약관", href: "/legal/community" },
+  { label: "입점샵 이용약관", href: "/legal/partner" },
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com/patz.kr/";

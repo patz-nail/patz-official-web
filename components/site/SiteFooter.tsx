@@ -119,9 +119,9 @@ export default function SiteFooter() {
           <ul className="mt-5 flex flex-wrap gap-x-4 md:mt-7 md:gap-x-6 gap-y-2 text-[0.875rem] text-white/80">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className={`hover:text-white ${l.label.startsWith("개인정보") ? "font-bold text-white" : ""}`}>
+                <Link href={l.href} prefetch={false} className={`hover:text-white ${l.label.startsWith("개인정보") ? "font-bold text-white" : ""}`}>
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
