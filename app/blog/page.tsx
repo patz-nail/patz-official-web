@@ -5,7 +5,7 @@ import { PostCard, ReadCta, fromPost } from "@/components/blog/BlogParts";
 import { GuideTile } from "@/components/blog/GuideParts";
 import { POSTS, type BlogCategory } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, SHARE_IMAGE } from "@/lib/constants";
 
 const TITLE = "파츠 블로그 | 네일 정보와 네일샵 운영";
 const DESC = "젤네일 유지 기간, 타샵 제거, 사진 예약 방법과 네일샵 예약 관리 방법을 소개해요.";
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: "/blog" },
-  openGraph: { type: "website", url: "/blog", title: TITLE, description: DESC, siteName: SITE_NAME, locale: "ko_KR" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
+  openGraph: { type: "website", url: "/blog", title: TITLE, description: DESC, siteName: SITE_NAME, locale: "ko_KR", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [SHARE_IMAGE] },
 };
 
 const GROUPS: { cat: BlogCategory; title: string; sub: string }[] = [

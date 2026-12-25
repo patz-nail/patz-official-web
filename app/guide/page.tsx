@@ -4,7 +4,7 @@ import { Frame, JsonLd } from "@/components/SubpageShell";
 import { ReadCta } from "@/components/blog/BlogParts";
 import { GuideTile } from "@/components/blog/GuideParts";
 import { GUIDES } from "@/lib/guides";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, SHARE_IMAGE } from "@/lib/constants";
 
 const TITLE = "네일 가이드";
 const DESCRIPTION =
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     canonical: "/guide",
     types: { "application/rss+xml": [{ url: "/rss.xml", title: "PATZ 네일 가이드" }] },
   },
-  openGraph: { type: "website", url: "/guide", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", url: "/guide", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 const jsonLd = {

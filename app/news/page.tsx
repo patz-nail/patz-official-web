@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Frame, JsonLd } from "@/components/SubpageShell";
 import { ReadCta } from "@/components/blog/BlogParts";
 import { fmtDate } from "@/lib/blog";
-import { INSTAGRAM_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { INSTAGRAM_URL, SITE_NAME, SITE_URL, SHARE_IMAGE } from "@/lib/constants";
 import { NEWS } from "@/lib/news";
 
 const TITLE = "소식";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/news" },
-  openGraph: { type: "website", url: "/news", title: TITLE, description: DESCRIPTION, siteName: SITE_NAME, locale: "ko_KR" },
+  openGraph: { type: "website", url: "/news", title: TITLE, description: DESCRIPTION, siteName: SITE_NAME, locale: "ko_KR", images: [SHARE_IMAGE] },
 };
 
 const jsonLd = {

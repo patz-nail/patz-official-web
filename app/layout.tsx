@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SHARE_IMAGE } from "@/lib/constants";
 
 const TITLE = "파츠(PATZ) | 네일 디자인 추천, 네일샵 예약";
 
@@ -44,11 +44,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: TITLE,
     description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   robots: {
     index: true,

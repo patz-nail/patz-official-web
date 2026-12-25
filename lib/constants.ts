@@ -21,6 +21,11 @@ export const LOGO_MARK = "/brand/patz-mark.svg";
 export const LOGO_WORDMARK = "/brand/patz-wordmark.svg";
 export const LOGO_WORDMARK_WHITE = "/brand/patz-wordmark-white.svg";
 
+// The picture that comes with a shared link (KakaoTalk and others), 1200 x 630. A page that sets its own
+// `openGraph` has to pass this too, because it replaces the one from app/layout.tsx.
+// Give a new picture a new file name, so that no service keeps showing the old one.
+export const SHARE_IMAGE = { url: "/brand/patz-share.png", width: 1200, height: 630, alt: "파츠 앱 화면과 문구: 마음에 드는 네일, 사진 보고 예약하세요" };
+
 // 파츠 파트너 웹. 모든 '입점 바로가기' 버튼이 여기로 가요.
 export const PARTNER_SIGNUP_URL = "https://partner.patz.kr";
 // Not decided yet — leave null and the button shows '곧 열려요'.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Insta, Kakao } from "@/components/try/next/kit";
 import { Frame, JsonLd } from "@/components/SubpageShell";
 import { TEAM } from "@/lib/team";
-import { INSTAGRAM_URL, KAKAO_CHAT_URL, SITE_NAME_KO, SITE_URL } from "@/lib/constants";
+import { INSTAGRAM_URL, KAKAO_CHAT_URL, SITE_NAME_KO, SITE_URL, SHARE_IMAGE } from "@/lib/constants";
 import { fmtDate } from "@/lib/blog";
 import { NEWS } from "@/lib/news";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/team" },
-  openGraph: { type: "website", url: "/team", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", url: "/team", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 const jsonLd = {
