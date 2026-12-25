@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { still } from "./kit";
 
-// A row of cards. On phones it is swiped sideways, so dots and two arrows under it say how many there are and where you are.
+// A row of cards. On phones it is swiped sideways, so an arrow in the gap on each side leads to the next card.
 export default function Rail({ className, n, label, children }: { className: string; n: number; label: string; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
@@ -27,7 +27,6 @@ export default function Rail({ className, n, label, children }: { className: str
     <div className="rl">
       <div ref={row} className={className}>{children}</div>
       <div className="rl-nav" role="group" aria-label={`${label} 넘기기`}>
-        <span aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} data-on={i === at || undefined} />)}</span>
         <button type="button" aria-label="이전 카드" disabled={at === 0} onClick={() => go(at - 1)}><Arrow /></button>
         <button type="button" aria-label="다음 카드" disabled={at === n - 1} onClick={() => go(at + 1)}><Arrow /></button>
       </div>

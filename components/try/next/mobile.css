@@ -9,7 +9,7 @@
   .nx-home h2 { font-size: 1.875rem; line-height: 1.25; }
 
   .q-pin, .q-how-pin { display: none; } .q-rings, .q-how { height: 220svh; }
-  :is(.mi-tabs, .vo-row)::-webkit-scrollbar { display: none; }
+  .mi-tabs::-webkit-scrollbar { display: none; }
 
   /* ---- steps: a pile of cards ---- */
   .st { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: 5.25rem 1rem 5.5rem; overflow: hidden; } .st > h2 { padding: 0 0.25rem; font-size: min(1.625rem, 6.6vw); }
@@ -45,14 +45,14 @@
   .mg-sky { top: calc(10.75rem + var(--ph) / 2); } .mg-sky :is(i, b) { transform: translate(calc(var(--x) * var(--g) * 0.95vw), calc(var(--y) * var(--g) * 0.5svh)); }
   .mg ul { width: auto; grid-template-columns: repeat(3, 1fr); gap: 0.625rem; } .mg ul li { grid-template-columns: 1fr; justify-items: center; align-content: start; align-items: start; text-align: center; } .mg ul img { grid-row: auto; width: 2.5rem; } .mg ul b { margin-top: 0.25rem; font-size: 0.9375rem; } .mg ul span { margin-top: 0.125rem; font-size: 0.8125rem; line-height: 1.4; }
 
-  /* ---- reviews and features: swipe as well ---- */
-  .vo { padding-block: 3.5rem 1rem; } .vo-row { position: relative; width: auto; margin-top: 1.5rem; padding-inline: var(--px); animation: none; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: 0 var(--px); overscroll-behavior-x: contain; scrollbar-width: none; } .vo ul { flex: none; padding: 0 0.625rem 0 0; } .vo li { width: min(100vw - 3.75rem, 23rem); min-height: 15.5rem; scroll-snap-align: start; }
+  /* ---- reviews drift by as on desktop; features are swiped ---- */
+  .vo { padding-block: 3.5rem 1rem; } .vo-row { margin-top: 1.5rem; animation-duration: 36s; } .vo li { width: min(100vw - 5.5rem, 21rem); min-height: 15.5rem; }
   /* big cards stand in one row you swipe, each no taller than the screen */
   .ev-big, .ev-link { display: flex; gap: 0.75rem; margin-inline: calc(var(--px) * -1); padding-inline: var(--px); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: 0 var(--px); overscroll-behavior-x: contain; scrollbar-width: none; } :is(.ev-big, .ev-link)::-webkit-scrollbar { display: none; } :is(.ev-big, .ev-link) > article { flex: none; width: min(100vw - 3.75rem, 23rem); scroll-snap-align: start; }
   .ev-big article { height: clamp(18rem, var(--room) - 7rem, 28rem); gap: 1.125rem; padding: 1.375rem 1.375rem 0; } .ev-link > article { align-content: space-between; gap: 0.75rem; padding: 1rem 1.125rem 1.125rem; }
   .ev-big .ev-vac { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; justify-items: stretch; align-items: center; height: clamp(18rem, var(--room) - 7rem, 28rem); gap: 0.75rem; padding: 1.375rem; } .ev-big .ev-vac > div:last-child { justify-self: stretch; gap: 0.5rem; } .ev-vac ul { gap: 0.375rem; } .ev-vac li { padding: 0.5rem 0.25rem; border-radius: 0.75rem; font-size: 0.8125rem; } .ev-vac li b { font-size: 0.9375rem; } .ev-ping { gap: 0.625rem; padding: 0.5rem 0.75rem; } .ev-ping > :is(i, .src) { width: 2rem; height: 2rem; border-radius: 0.5625rem; } #all-guest .ev-big .ev-ping p { font-size: 0.875rem; }
-  .rl-nav { display: flex; align-items: center; gap: 0.875rem; margin-top: 0.75rem; } .rl-nav span { display: flex; gap: 0.375rem; } .rl-nav button:first-of-type { order: -1; } .rl-nav i { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: color-mix(in srgb, currentColor 24%, transparent); transition: width 0.3s var(--ease-out), background 0.3s; } .rl-nav [data-on] { width: 1.5rem; background: #d4124f; }
-  .rl-nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #15173d; color: #fff; transition: opacity 0.3s; } .rl-nav button:disabled { opacity: 0.25; } .rl-nav svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .rl-nav button:first-of-type svg { rotate: 180deg; }
+  /* an arrow sits in the gap on each side of the card in view */
+  .rl { position: relative; } .rl-nav { display: block; } .rl-nav button { position: absolute; z-index: 1; top: 50%; right: calc(1.625rem - var(--px) - 1.25rem); translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #15173d; box-shadow: 0 0 0 2px #fff, 0 6px 16px -6px rgb(21 23 61 / 0.5); color: #fff; transition: opacity 0.25s, visibility 0.25s; } .rl-nav button:first-of-type { right: auto; left: calc(0.25rem - var(--px)); } .rl-nav button:disabled { opacity: 0; visibility: hidden; } .rl-nav svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .rl-nav button:first-of-type svg { rotate: 180deg; }
   .ev-link h4 { font-size: 1.25rem; } .ev-link p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.5; }
   .ev-link .ev-sync > div { padding: 0.75rem; } .ev-link .ev-sync b { margin-bottom: 0.5rem; font-size: 0.9375rem; } .ev-link .ev-sync ul { gap: 0.25rem; } .ev-link .ev-sync > div:first-child li { height: 2.25rem; }
   .ev-link .ev-phone { padding: 0.625rem 0.875rem 0.875rem; } .ev-link .ev-phone b { padding-block: 0.375rem; } .ev-link .ev-phone strong { padding: 0.75rem 1rem 0.5rem; font-size: 1.125rem; } .ev-link .ev-phone dl { gap: 0.25rem; padding: 0 1rem; } .ev-link .ev-phone span { height: 2.125rem; margin: 0.625rem 1rem 0.75rem; }
