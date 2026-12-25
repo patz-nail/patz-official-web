@@ -4,7 +4,7 @@ export const APP_STORE_URL =
 
 // Canonical production origin — used for metadataBase, canonical URLs, Open Graph,
 // sitemap, robots and JSON-LD. No trailing slash.
-export const SITE_URL = "https://patz.kr";
+export const SITE_URL = "https://www.patz.kr";
 
 export const SITE_NAME = "PATZ";
 export const SITE_NAME_KO = "파츠";
